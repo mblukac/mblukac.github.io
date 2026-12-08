@@ -63,19 +63,19 @@
 
 ## 3. Active Working Papers (High-Level Summaries)
 
-1. **Teams in Silico** — Martin Lukac & Kai Krautter (Harvard Business School) · Working paper (2026)
+1. **Teams in Silico** — Martin Lukac & Kai Krautter (Harvard Business School), Working paper (2026)
    - *Question:* Can multi-agent LLM teams assigned validated Big Five personality profiles reproduce established human team-science findings across hundreds of simulated three-person teams and thousands of multi-round discussions?
    - *High-level takeaway:* Across five models, simulated teams reliably recover directional theory checks—including key null effects—while matching human effect sizes only selectively; a teammate-blind control isolates what actually comes from inter-agent interaction.
 
-2. **Forecasting Human Choice Shares with Decision Models** — Martin Lukac · Working draft (Target: TMLR)
+2. **Forecasting Human Choice Shares with Decision Models** — Martin Lukac, Working draft (Target: TMLR)
    - *Question:* How accurately do 25 dedicated decision-model APIs and 6 general-purpose chat LLMs forecast empirical human choice shares across three incentivised behavioural experiments (strategic games, lotteries, and delayed payments)?
    - *High-level takeaway:* Leading decision models outperform general-purpose chat LLMs and simple cross-fitted behavioural baselines across all three tasks, yet systematically understate preference strength in risky and intertemporal choices—and several shift sharply when option order is reversed.
 
-3. **Passion or Pretense? Authentic Passion as an Imperfect but Consequential Interpersonal Signal** — Martin Lukac & Kai Krautter (Harvard Business School, equal contribution) · Working draft (Target: JCSS)
+3. **Passion or Pretense? Authentic Passion as an Imperfect but Consequential Interpersonal Signal** — Martin Lukac & Kai Krautter (Harvard Business School, equal contribution), Working draft (Target: JCSS)
    - *Question:* Pairs a 500-participant UK speech study (authentic passion, faked passion, routine speech) with an out-of-domain test on real startup founder pitches and investor decisions from *The Pitch*.
    - *High-level takeaway:* Genuine passion shows up more clearly in meaning-oriented, communal language than in vocal intensity—faking tends to sound louder and less stable, and extraverts are more often misread as performing. Applied unchanged to founder pitches, predicted authentic passion correlates with real investor commitments.
 
-4. **Who gets a ticket and who goes first? AI decision models for timely human review of mental health conversations** — Martin Lukac · Working draft (Target: JORS)
+4. **Who gets a ticket and who goes first? AI decision models for timely human review of mental health conversations** — Martin Lukac, Working draft (Target: JORS)
    - *Question:* Discrete-event queueing simulation evaluating six AI decision models on clinician-rated and expert-annotated mental health conversations replayed under realistic crisis-service arrival rates at matched human reviewer capacity (originated from earlier crisis-triage prototyping with PsySafe).
    - *High-level takeaway:* When human reviewer capacity is scarce, who gets flagged (the admission threshold) typically moves timely access far more than reordering the queue. Strong offline ranking does not guarantee timely alerts mid-conversation, and score-based priority can lift average access while quietly delaying high-risk self-harm cases.
 

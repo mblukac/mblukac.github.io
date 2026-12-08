@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title,
-  description = 'Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and creator of the AI Engineering for Social Scientists workshop.'
+  description = 'Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and creator of the AI Engineering for Social & Behavioural Scientists workshop.'
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://mblukac.github.io').toString();
@@ -86,7 +86,7 @@ const structuredData = {
 ---
 
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en-GB" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
@@ -100,7 +100,7 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalUrl} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <title>{title}</title>

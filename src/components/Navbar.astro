@@ -11,7 +11,7 @@ const navItems = [
 ];
 ---
 
-<header class="fixed top-0 inset-x-0 h-[72px] bg-ink/92 backdrop-blur-md border-b border-ink-border z-50">
+<header id="site-header" class="fixed top-0 inset-x-0 h-[72px] bg-ink/92 backdrop-blur-md border-b border-ink-border z-50">
   <div class="page-gutter h-full flex items-center justify-between gap-6">
     <!-- ML Swiss Ligature Mark + Wordmark -->
     <a href="/" class="flex items-center gap-3 group whitespace-nowrap flex-shrink-0">
@@ -56,6 +56,7 @@ const navItems = [
       type="button"
       aria-label="Toggle navigation menu"
       aria-expanded="false"
+      aria-controls="mobile-menu"
       class="lg:hidden h-10 w-10 flex-shrink-0 border border-ink-border-strong flex items-center justify-center text-ink-text hover:bg-ink-elevated transition-colors cursor-pointer"
     >
       <svg id="mobile-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,7 +71,8 @@ const navItems = [
   <!-- Tablet & Mobile Architectural Drawer -->
   <div
     id="mobile-menu"
-    class="hidden lg:hidden bg-ink border-b border-ink-border divide-y divide-ink-border shadow-2xl"
+    hidden
+    class="hidden lg:hidden bg-ink border-b border-ink-border-strong divide-y divide-ink-border shadow-2xl"
   >
     {navItems.map((item) => {
       const isActive = item.match !== '' && currentPath === item.match;
@@ -96,28 +98,64 @@ const navItems = [
   </div>
 </header>
 
+<!-- Mobile & Tablet Drawer Backdrop Scrim -->
+<div
+  id="mobile-menu-backdrop"
+  hidden
+  aria-hidden="true"
+  class="hidden lg:hidden fixed inset-0 top-[72px] bg-ink/75 backdrop-blur-sm z-40"
+></div>
+
 <script>
+  const headerEl = document.getElementById('site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
   const iconOpen = document.getElementById('mobile-icon-open');
   const iconClose = document.getElementById('mobile-icon-close');
 
   if (toggleBtn && mobileMenu && iconOpen && iconClose) {
+    const isMenuOpen = () => !mobileMenu.classList.contains('hidden');
+
+    const setMenuOpen = (open: boolean) => {
+      mobileMenu.classList.toggle('hidden', !open);
+      mobileMenu.hidden = !open;
+      if (backdrop) {
+        backdrop.classList.toggle('hidden', !open);
+        backdrop.hidden = !open;
+      }
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
+    };
+
     toggleBtn.addEventListener('click', () => {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      mobileMenu.classList.toggle('hidden', isOpen);
-      iconOpen.classList.toggle('hidden', !isOpen);
-      iconClose.classList.toggle('hidden', isOpen);
-      toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+      setMenuOpen(!isMenuOpen());
+    });
+
+    backdrop?.addEventListener('click', () => {
+      setMenuOpen(false);
     });
 
     mobileMenu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
-        toggleBtn.setAttribute('aria-expanded', 'false');
+        setMenuOpen(false);
       });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && isMenuOpen()) {
+        setMenuOpen(false);
+        toggleBtn.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!isMenuOpen()) return;
+      const target = event.target as Node | null;
+      if (target && headerEl && !headerEl.contains(target)) {
+        setMenuOpen(false);
+      }
     });
   }
 </script>

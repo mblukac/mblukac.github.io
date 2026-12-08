@@ -17,7 +17,7 @@ const { title, description, date, updatedDate } = Astro.props;
       <div class="mb-12 pb-8 border-b border-ink-border">
         <div class="text-kicker text-ink-subtle mb-4">
           <time datetime={date.toISOString()}>
-            {date.toLocaleDateString('en-us', {
+            {date.toLocaleDateString('en-GB', {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
@@ -25,9 +25,9 @@ const { title, description, date, updatedDate } = Astro.props;
           </time>
           {updatedDate && (
             <span class="ml-3">
-              · Updated{' '}
+              / Updated{' '}
               <time datetime={updatedDate.toISOString()}>
-                {updatedDate.toLocaleDateString('en-us', {
+                {updatedDate.toLocaleDateString('en-GB', {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric',

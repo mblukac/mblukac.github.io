@@ -25,7 +25,7 @@ const flankCapabilities = [
     summary: 'Calibrated autonomous execution vs. human escalation with counsel and product.',
     points: [
       'End-to-end eval suites anchored to legal standards',
-      'Explicit escalation gates for high-judgment clauses',
+      'Explicit escalation gates for high-judgement clauses',
       'Full execution auditability & traceability'
     ],
     tags: ['E2E Evals', 'Human-in-the-Loop', 'Audit Trails']
@@ -40,7 +40,7 @@ const flankCapabilities = [
       'Engineering hiring & team scaling',
       'Enterprise security, compliance & due diligence'
     ],
-    tags: ['Architecture', 'Hiring', 'Security', 'Due Diligence']
+    tags: ['Architecture', 'Hiring', 'Security']
   }
 ];
 
@@ -173,7 +173,7 @@ const axioms = [
 
 <Layout
   title="Martin Lukac, PhD — CTO at Flank, Researcher & Instructor"
-  description="Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and creator of the AI Engineering for Social Scientists workshop."
+  description="Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and creator of the AI Engineering for Social & Behavioural Scientists workshop."
 >
   <Navbar />
 
@@ -210,7 +210,7 @@ const axioms = [
             </h1>
 
             <p class="text-base sm:text-lg md:text-xl font-light text-ink-muted max-w-xl leading-[1.7]">
-              CTO at <a href="#flank" class="text-ink-text border-b border-flank hover:text-flank transition-colors">Flank</a> building autonomous legal agents, empirical researcher studying how AI forecasts and simulates human behaviour, and creator of the <a href="#teaching" class="text-ink-text border-b border-course hover:text-course transition-colors">AI Engineering for Social Scientists</a> workshop, recently taught at Harvard IQSS.
+              CTO at <a href="#flank" class="text-ink-text border-b border-flank hover:text-flank transition-colors">Flank</a> building autonomous legal agents, empirical researcher studying how AI forecasts and simulates human behaviour, and creator of the <a href="#teaching" class="text-ink-text border-b border-course hover:text-course transition-colors">AI Engineering for Social &amp; Behavioural Scientists</a> workshop, recently taught at Harvard IQSS.
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -500,8 +500,8 @@ const axioms = [
                   <h3 class="text-subhead text-paper-text">{paper.title}</h3>
                 </div>
 
-                <!-- Fixed-height native exhibition plate -->
-                <div class={`corner-frame corner-frame-light border border-paper-border p-4 md:p-6 flex items-center justify-center h-[240px] sm:h-[300px] ${paper.imageBg}`}>
+                <!-- Responsive native exhibition plate -->
+                <div class={`corner-frame corner-frame-light border border-paper-border p-3 sm:p-5 flex items-center justify-center h-auto min-h-[150px] sm:h-[320px] ${paper.imageBg}`}>
                   <img
                     src={paper.image}
                     alt={paper.imageAlt}
@@ -514,7 +514,7 @@ const axioms = [
                   <p class="text-sm md:text-base text-paper-muted leading-relaxed">
                     {paper.question}
                   </p>
-                  <div class="border-l-2 border-paper-text pl-5 py-2.5 bg-paper/75">
+                  <div class="border-l-2 border-paper-text px-5 py-3 bg-paper/75">
                     <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper-subtle block mb-1.5">
                       HIGH-LEVEL FINDING
                     </span>
@@ -570,7 +570,7 @@ const axioms = [
               AI Engineering for Social &amp; Behavioural Scientists
             </h2>
             <p class="text-base md:text-lg font-light text-ink-muted max-w-xl leading-relaxed">
-              A three-session applied course taking empirical researchers from ad-hoc prompting to validated measurement pipelines, decision models, and multi-agent simulations.
+              A five-session hands-on course taking empirical researchers from ad-hoc prompting to reproducible collection, validated measurement, decision models, and multi-agent simulations.
             </p>
           </div>
 
@@ -628,7 +628,7 @@ const axioms = [
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-ink-border">
-              <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle">ALSO TAUGHT AT LSE &amp; MAX PLANCK</span>
+              <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle">ALSO TAUGHT AT LSE &amp; OXFORD</span>
               <a
                 href="/teaching"
                 class="font-mono text-xs uppercase tracking-[0.12em] text-ink-text hover:text-course transition-colors whitespace-nowrap"
@@ -696,7 +696,7 @@ const axioms = [
               </div>
               <div class="p-5 border-t border-paper-border space-y-1 font-mono text-[11px] uppercase tracking-[0.09em]">
                 <div class="text-paper-text">READING: STREVENS — THE KNOWLEDGE MACHINE</div>
-                <div class="text-paper-subtle">LONDON ↔ BERLIN / PhD KU LEUVEN / EX-LSE &amp; OXFORD</div>
+                <div class="text-paper-subtle">LONDON ↔ BERLIN / PhD KU LEUVEN / EX-LSE FELLOW &amp; OXFORD INET</div>
               </div>
             </div>
           </div>
@@ -711,7 +711,7 @@ const axioms = [
                 My route into AI engineering wasn’t straight through a single lab or a single startup. It came from studying how messy human institutions actually work—labour markets, survey experiments, welfare queues, small teams—and seeing how quickly brittle AI demos break the moment real counsel, clinicians, or customers touch them.
               </p>
               <p class="text-base text-paper-muted leading-[1.75]">
-                Shipping production agents as a CTO makes my empirical research sharper; auditing simulations and teaching workshops such as Harvard IQSS keeps my engineering honest.
+                Building production agents as a CTO sharpens my research; empirical work and teaching across disciplines give my engineering a wider grasp of the world and keener judgement.
               </p>
             </div>
 

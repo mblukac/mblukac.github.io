@@ -165,6 +165,11 @@
     outline-offset: 3px;
   }
 
+  .bg-paper *:focus-visible,
+  .bg-paper-surface *:focus-visible {
+    outline-color: #0B0D10;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * {
       animation-duration: 0.01ms !important;
@@ -173,6 +178,22 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+/* Ensure native [hidden] always overrides Tailwind display utilities */
+[hidden] {
+  display: none !important;
+}
+
+/* WCAG AA >= 4.5:1 vermilion override on light paper surfaces (#F3F3F0 and #FFFFFF) */
+.bg-paper,
+.bg-paper-surface {
+  --color-course: #B53D19;
+}
+
+.bg-paper .text-course,
+.bg-paper-surface .text-course {
+  color: #B53D19;
 }
 
 /* Crisp Palantir corner registration brackets */

@@ -12,7 +12,7 @@ For the complete single-file Markdown dossier (all roles, course modules, 4 acti
 - [Teaching & Speaking](https://mblukac.github.io/teaching/): *AI Engineering for Social & Behavioural Scientists* guest workshop (Harvard IQSS, Nov 2026), Hearth simulation sandbox, LSE/MPIDR teaching, and speaking archive.
 - [About](https://mblukac.github.io/about/): Full industry and academic track record (Flank AI, Gradient Labs, Koios AI, QuantCo, LSE, Oxford INET) and education (KU Leuven PhD + L-STAT; KU Leuven/LISER MSc).
 
-## Flagship Work & Open Artifacts
+## Flagship Work & Open Artefacts
 
 - [Flank AI](https://flank.ai): Autonomous legal workflows for enterprise in-house teams (CTO; previously Head of Engineering & AI and AI Lead).
 - [Hearth](https://github.com/mblukac/hearth): Open-source 20-agent pixel-art village simulation separating decision-model action selection (89 actions) from language-model reflection in a Python rules engine.

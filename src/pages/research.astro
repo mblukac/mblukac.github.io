@@ -81,7 +81,7 @@ const workingPapers = [
     image: '/images/research/triage-heatmaps.png',
     imageBg: 'bg-white',
     imageAlt: 'Contour heat plots comparing timely clinical review across admission thresholds, queue overtaking leads, and arrival rates on MindGuard and CRADLE',
-    caption: 'Timely review across arrival rates (1×–8×): teal and brown show gains and losses vs. tuned FIFO—moving horizontally across admission thresholds drives far larger changes than vertical queue priority.',
+    caption: 'Timely review across arrival rates (1×–8×): teal and brown show gains and losses vs. tuned first-in, first-out (FIFO)—moving horizontally across admission thresholds drives far larger changes than vertical queue priority.',
     overview:
       'Uses a discrete-event queueing simulation to evaluate six AI decision models on clinician-rated and expert-annotated mental health conversations replayed under realistic crisis-service arrival rates at matched human reviewer capacity.',
     takeaway:
@@ -301,7 +301,7 @@ const preprints = [
                 </div>
 
                 <figure class="space-y-4 my-auto">
-                  <div class={`corner-frame corner-frame-light border border-paper-border p-5 md:p-7 flex items-center justify-center min-h-[240px] sm:min-h-[300px] ${paper.imageBg}`}>
+                  <div class={`corner-frame corner-frame-light border border-paper-border p-3 sm:p-5 md:p-7 flex items-center justify-center min-h-[150px] sm:min-h-[280px] ${paper.imageBg}`}>
                     <img
                       src={paper.image}
                       alt={paper.imageAlt}
@@ -353,7 +353,7 @@ const preprints = [
                   {paper.footnote && (
                     <p class="font-mono text-[11px] text-paper-subtle">
                       {paper.footnote}{' '}
-                      <a href="https://github.com/mblukac/psysafe-ai" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4">
+                      <a href="https://github.com/mblukac/psysafe-ai" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4 whitespace-nowrap">
                         PsySafe repo ↗
                       </a>
                     </p>
@@ -492,7 +492,7 @@ const preprints = [
     <section id="tools" class="bg-paper text-paper-text border-b border-paper-border">
       <div class="page-gutter band-pad">
         <div class="pb-12 border-b border-paper-border space-y-3">
-          <span class="text-kicker text-paper-subtle block">SECTION 02.3 // SHIPPED RESEARCH ARTIFACTS</span>
+          <span class="text-kicker text-paper-subtle block">SECTION 02.3 // SHIPPED RESEARCH ARTEFACTS</span>
           <h2 class="text-section text-paper-text">Open Tools &amp; Preprints</h2>
         </div>
 
@@ -516,7 +516,7 @@ const preprints = [
               </a>
             </div>
 
-            <div class="border border-paper-border bg-white p-4">
+            <div class="bg-white">
               <img
                 src="/images/research/conjoint-power-tool.png"
                 alt="Conjoint Experiments Power Analysis Tool Shiny interface"
@@ -541,7 +541,7 @@ const preprints = [
             <div class="space-y-5">
               <span class="font-mono text-[11px] uppercase tracking-[0.13em] text-paper-subtle block">MULTI-AGENT TEACHING LAB</span>
               <h3 class="text-subhead text-paper-text">Hearth</h3>
-              <div class="border border-paper-border bg-[#F5F3EE]">
+              <div class="bg-[#F5F3EE]">
                 <img
                   src="/images/teaching/hearth-village.png"
                   alt="Hearth pixel-art village simulation interface"
@@ -600,7 +600,7 @@ const preprints = [
       <div class="page-gutter py-16 md:py-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
         <div class="space-y-2 min-w-0">
           <span class="text-kicker text-course block">NEXT SECTION // 03 TEACHING &amp; SPEAKING</span>
-          <h3 class="text-xl md:text-2xl font-light text-ink-text">AI Engineering for Social Scientists Workshop, Hearth &amp; Talks</h3>
+          <h3 class="text-xl md:text-2xl font-light text-ink-text">AI Engineering for Social &amp; Behavioural Scientists Workshop, Hearth &amp; Talks</h3>
         </div>
         <a
           href="/teaching"

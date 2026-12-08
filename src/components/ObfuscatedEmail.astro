@@ -57,10 +57,10 @@ const copyBtnClasses =
     {mode !== 'link' && <span aria-hidden="true">→</span>}
   </button>
 
-  <span data-contact-revealed class={revealedClasses}>
+  <span data-contact-revealed hidden class={revealedClasses}>
     <a data-contact-mailto class="underline underline-offset-4 hover:opacity-80"></a>
     <button type="button" data-contact-copy class={copyBtnClasses}>
-      COPIED
+      COPY
     </button>
   </span>
 </span>
@@ -113,7 +113,10 @@ const copyBtnClasses =
         mailtoLink.href = buildScheme() + assembled;
       }
 
+      trigger.hidden = true;
+      trigger.classList.remove('inline-flex');
       trigger.classList.add('hidden');
+      revealed.hidden = false;
       revealed.classList.remove('hidden');
       revealed.classList.add('inline-flex');
       await copyAddress();
