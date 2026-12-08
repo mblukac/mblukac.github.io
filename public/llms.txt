@@ -1,0 +1,26 @@
+# Martin Lukac, PhD
+
+> CTO at Flank AI (Berlin & London), empirical computational social science and behavioural AI researcher, and instructor of *AI Engineering for Social & Behavioural Scientists* at Harvard IQSS, MIT, and Harvard Medical School.
+
+For the complete single-file Markdown dossier (all roles, course modules, 4 active working papers, 8 peer-reviewed publications, 4 SocArXiv preprints, and open tools), fetch:
+- [Full Dossier](https://mblukac.github.io/llms-full.txt): Complete structured Markdown reference in one request.
+
+## Primary Pages
+
+- [Home](https://mblukac.github.io/): Overview of Flank AI leadership, active research explorer, Harvard/MIT course, Hearth sandbox, and operating principles.
+- [Research](https://mblukac.github.io/research/): Active working papers with high-level takeaways, complete peer-reviewed publication record (2019–2026), SocArXiv preprints, and open tools.
+- [Teaching & Speaking](https://mblukac.github.io/teaching/): *AI Engineering for Social & Behavioural Scientists* (Harvard IQSS Nov 2026; MIT & Harvard Medical School Feb 2027), Hearth simulation sandbox, LSE/MPIDR teaching, and speaking archive.
+- [About](https://mblukac.github.io/about/): Full industry and academic track record (Flank AI, Gradient Labs, Koios AI, QuantCo, LSE, Oxford INET) and education (KU Leuven PhD + L-STAT; KU Leuven/LISER MSc).
+
+## Flagship Work & Open Artifacts
+
+- [Flank AI](https://flank.ai): Autonomous legal workflows for enterprise in-house teams (CTO; previously Head of Engineering & AI and AI Lead).
+- [Hearth](https://github.com/mblukac/hearth): Open-source 20-agent pixel-art village simulation separating decision-model action selection (89 actions) from language-model reflection in a Python rules engine.
+- [Conjoint Experiments: Power Analysis Tool](https://mblukac.shinyapps.io/conjoints-power-shiny/): Interactive Shiny application for statistical power, Type S, and Type M error in conjoint survey designs (with Alberto Stefanelli).
+
+## Profiles
+
+- [GitHub](https://github.com/mblukac)
+- [LinkedIn](https://linkedin.com/in/mblukac)
+- [Google Scholar](https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en)
+- [ORCID](https://orcid.org/0000-0002-1747-3168)

@@ -2,202 +2,615 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+
+const pillars = [
+  {
+    code: 'PILLAR 01',
+    title: 'Evaluating & Governing AI in Human Loops',
+    description:
+      'Testing how AI systems behave inside operational constraints—from enterprise legal workflows to capacity-constrained mental health triage queues, where offline rankings diverge from timely human outcomes.'
+  },
+  {
+    code: 'PILLAR 02',
+    title: 'Simulating & Predicting Human Behaviour',
+    description:
+      'Auditing whether language models and dedicated decision models faithfully forecast human choice shares, reproduce team dynamics, and distinguish genuine from performed psychological signals in voice and text.'
+  },
+  {
+    code: 'PILLAR 03',
+    title: 'Causal Inference, Networks & Labour Markets',
+    description:
+      'Methodological and empirical research on statistical power in conjoint experiments, online platform reputation dynamics, welfare attitudes, and cross-national labour market segmentation.'
+  }
+];
+
+const workingPapers = [
+  {
+    index: 'WP 01',
+    status: 'WORKING PAPER (2026)',
+    title: 'Teams in Silico',
+    authors: 'Martin Lukac & Kai Krautter',
+    coauthorHref: 'https://kaikrautter.github.io/',
+    coauthorName: 'Kai Krautter',
+    affiliation: 'Harvard Business School',
+    image: '/images/research/teams-in-silico.png',
+    imageBg: 'bg-[#F5F3EE]',
+    imageAlt: 'Teams in Silico experimental pipeline: three-member Big Five profiles entering multi-round discussions scored on effectiveness, creativity, and conflict',
+    caption: 'Experimental design: manipulating team Big Five profiles across multi-round discussions and benchmarking against human team-science meta-analyses.',
+    overview:
+      'Tests whether multi-agent LLM teams assigned validated Big Five profiles reproduce established human team-science findings across hundreds of simulated three-person teams and thousands of multi-round discussions.',
+    takeaway:
+      'Across five models, simulated teams reliably recover directional theory checks—including key null effects—while matching human effect sizes only selectively; a teammate-blind control isolates what actually comes from inter-agent interaction.'
+  },
+  {
+    index: 'WP 02',
+    status: 'WORKING DRAFT — TARGET: TMLR',
+    title: 'Forecasting Human Choice Shares with Decision Models',
+    authors: 'Martin Lukac',
+    image: '/images/research/forecast-calibration.png',
+    imageBg: 'bg-white',
+    imageAlt: 'Predicted versus observed human choice shares across strategic games, showing individual game scatter and binned calibration',
+    caption: 'Predicted versus observed human choice shares across one-shot strategic games (individual situations left; binned calibration right).',
+    overview:
+      'Benchmarks 25 dedicated decision-model APIs alongside 6 general-purpose chat LLMs against empirical human choice shares across three incentivised behavioural experiments: strategic games, lotteries, and delayed payments.',
+    takeaway:
+      'Leading decision models outperform general-purpose chat LLMs and simple cross-fitted behavioural baselines across all three tasks, yet systematically understate preference strength in risky and intertemporal choices—and several shift sharply when option order is reversed.'
+  },
+  {
+    index: 'WP 03',
+    status: 'WORKING DRAFT — TARGET: JCSS',
+    title: 'Passion or Pretense? Authentic Passion as an Imperfect but Consequential Interpersonal Signal',
+    authors: 'Martin Lukac & Kai Krautter',
+    coauthorHref: 'https://kaikrautter.github.io/',
+    coauthorName: 'Kai Krautter',
+    affiliation: 'Harvard Business School, equal contribution',
+    image: '/images/research/passion-framework.png',
+    imageBg: 'bg-white',
+    imageAlt: 'Conceptual diagram separating experienced, expressed (language and voice), and perceived passion across authentic and performed routes',
+    caption: 'Conceptual model distinguishing passion expression from authenticity: observers infer felt passion indirectly through language and voice.',
+    overview:
+      'Pairs a 500-participant UK speech study comparing authentic passion, faked passion, and routine speech with an out-of-domain field test on real startup founder pitches and investor decisions from The Pitch.',
+    takeaway:
+      'Genuine passion shows up more clearly in meaning-oriented, communal language than in vocal intensity—faking tends to sound louder and less stable, and extraverts are more often misread as performing. Applied unchanged to founder pitches, predicted authentic passion correlates with real investor commitments.'
+  },
+  {
+    index: 'WP 04',
+    status: 'WORKING DRAFT — TARGET: JORS',
+    title: 'Who gets a ticket and who goes first? AI decision models for timely human review of mental health conversations',
+    authors: 'Martin Lukac',
+    image: '/images/research/triage-heatmaps.png',
+    imageBg: 'bg-white',
+    imageAlt: 'Contour heat plots comparing timely clinical review across admission thresholds, queue overtaking leads, and arrival rates on MindGuard and CRADLE',
+    caption: 'Timely review across arrival rates (1×–8×): teal and brown show gains and losses vs. tuned FIFO—moving horizontally across admission thresholds drives far larger changes than vertical queue priority.',
+    overview:
+      'Uses a discrete-event queueing simulation to evaluate six AI decision models on clinician-rated and expert-annotated mental health conversations replayed under realistic crisis-service arrival rates at matched human reviewer capacity.',
+    takeaway:
+      'When reviewer capacity is scarce, who gets flagged (the admission threshold) typically moves timely access far more than reordering the queue. Strong offline ranking does not guarantee timely alerts mid-conversation, and score-based priority can lift average access while quietly delaying high-risk self-harm cases.',
+    footnote: 'Originated from earlier crisis-triage prototyping with PsySafe.'
+  }
+];
+
+const publications = [
+  {
+    year: '2026',
+    title: 'Web-based surveys',
+    authors: 'Lukac, M., & Kosnáč, P.',
+    venue: 'Encyclopedia of Measurement in Social Sciences (2nd ed.), Academic Press',
+    summary:
+      'Synthesises modern web-based survey methodology, addressing sampling error, measurement validity, and digital data collection design across the social sciences.',
+    links: [
+      { label: 'Chapter', href: 'https://www.sciencedirect.com/science/chapter/referencework/abs/pii/B9780443266294000848?via%3Dihub' }
+    ]
+  },
+  {
+    year: '2025',
+    title: 'Personality traits, trust in institutions and interpersonal relationships: Insights from Slovakia',
+    authors: 'Cigáneková, V., & Lukáč, M.',
+    venue: 'Politics in Central Europe, 21(3), 433–455',
+    summary:
+      'Examines how Big Five personality traits relate to interpersonal and institutional trust using nationally representative World Values Survey data from Slovakia.',
+    links: [
+      { label: 'PDF', href: 'https://www.politicsincentraleurope.eu/images/_PCE/2025/PCE_21-3/Ciganekova_et_al_PCE_21_2025_3.pdf' }
+    ]
+  },
+  {
+    year: '2024',
+    title: 'Speech-based personality prediction using deep learning with acoustic and linguistic embeddings',
+    authors: 'Lukac, M.',
+    venue: 'Scientific Reports, 14, 30149',
+    summary:
+      'Demonstrates that combining pretrained acoustic and linguistic embeddings from short ~90-second voice clips predicts Big Five personality traits across over 2,000 speakers.',
+    links: [
+      { label: 'Paper (Nature)', href: 'https://www.nature.com/articles/s41598-024-81047-0' }
+    ]
+  },
+  {
+    year: '2021',
+    title: 'Reputation systems and recruitment in online labor markets: insights from an agent-based model',
+    authors: 'Lukac, M., & Grow, A.',
+    venue: 'Journal of Computational Social Science, 4(1), 207–229',
+    summary:
+      'Uses an empirically validated agent-based model to show how online freelance reputation systems amplify winner-takes-all inequality even as they reduce information asymmetry.',
+    links: [
+      { label: 'Springer', href: 'https://link.springer.com/article/10.1007/s42001-020-00072-x' },
+      { label: 'Open Access', href: 'https://rdcu.be/b523B' },
+      { label: 'Replication code on GitHub', href: 'https://github.com/mblukac/reputation-olm-abm', icon: 'github' }
+    ]
+  },
+  {
+    year: '2021',
+    title: 'Welfare solidarities in the age of mass migration: evidence from European Social Survey 2016',
+    authors: 'Gugushvili, D., Ravazzini, L., Ochsner, M., Lukac, M., et al.',
+    venue: 'Acta Politica, 56(2), 351–375',
+    summary:
+      'Identifies four distinct latent patterns of welfare and migration solidarity across Europe, moving beyond simplistic binary welfare-chauvinism accounts.',
+    links: [
+      { label: 'Springer', href: 'https://link.springer.com/article/10.1057/s41269-020-00191-3' }
+    ]
+  },
+  {
+    year: '2021',
+    title: 'Perceived welfare deservingness of needy people in transition countries',
+    authors: 'Gugushvili, D., Lukac, M., & van Oorschot, W.',
+    venue: 'Global Social Policy, 21(2), 234–257',
+    summary:
+      'Compares public perceptions of welfare deservingness across post-communist transition countries using comparative Life in Transition Survey data.',
+    links: [
+      { label: 'SAGE', href: 'https://journals.sagepub.com/doi/full/10.1177/1468018121989520' }
+    ]
+  },
+  {
+    year: '2020',
+    title: 'The social configuration of labour market divides: An analysis of Germany, Belgium and Italy',
+    authors: 'Doerflinger, N., Pulignano, V., & Lukac, M.',
+    venue: 'European Journal of Industrial Relations, 26(2), 207–223',
+    summary:
+      'Moves past dualist insider–outsider models to map five distinct European employment segments shaped by national labour market institutions.',
+    links: [
+      { label: 'SAGE', href: 'https://journals.sagepub.com/doi/full/10.1177/0959680119861505' }
+    ]
+  },
+  {
+    year: '2019',
+    title: 'Developing a cross-national comparative framework for studying labour market segmentation',
+    authors: 'Lukac, M., Doerflinger, N., & Pulignano, V.',
+    venue: 'Social Indicators Research, 145(1), 233–255',
+    summary:
+      'Introduces a latent-class measurement framework for cross-national labour market segmentation that explicitly accounts for measurement non-equivalence across countries.',
+    links: [
+      { label: 'Springer', href: 'https://link.springer.com/article/10.1007/s11205-019-02101-3' }
+    ]
+  }
+];
+
+const preprints = [
+  {
+    year: '2025',
+    title: 'Challenges in personalising AI: From uniformity to uniqueness',
+    authors: 'Lukac, M.',
+    summary:
+      'Examines the tension between standardised model alignment and authentic user-level personalisation in human-facing AI systems.'
+  },
+  {
+    year: '2021',
+    title: 'Do generous unemployment benefits facilitate transition into more-secure labour market positions? Insights from a multilevel latent Markov model',
+    authors: 'Otto, A., & Lukac, M.',
+    summary:
+      'Models longitudinal labour market trajectories across European welfare regimes to assess whether benefit generosity supports transitions into more secure employment.'
+  },
+  {
+    year: '2021',
+    title: 'Two worlds of online labour markets: Exploring segmentation using finite mixture models and a network of skill co-occurrence',
+    authors: 'Lukac, M.',
+    summary:
+      'Combines finite mixture modelling with skill co-occurrence networks to reveal structural segmentation between low- and high-wage online freelance tiers.'
+  },
+  {
+    year: '2020',
+    title: 'Subjects, trials, and levels: Statistical power in conjoint experiments',
+    authors: 'Stefanelli, A., & Lukac, M.',
+    summary:
+      'Provides a systematic simulation analysis of statistical power, Type S, and Type M error in conjoint survey designs, accompanied by an interactive power calculator.',
+    links: [
+      { label: 'SocArXiv', href: 'https://osf.io/preprints/socarxiv/spkcy/' },
+      { label: 'Shiny Tool', href: 'https://mblukac.shinyapps.io/conjoints-power-shiny/' }
+    ]
+  }
+];
 ---
 
-<Layout title="Research - Martin Lukac">
+<Layout
+  title="Research — Martin Lukac, PhD"
+  description="Empirical research by Martin Lukac, PhD: four active working papers on multi-agent simulation, decision-model choice forecasting, vocal authenticity, and mental health triage, plus eight peer-reviewed publications and open tools."
+>
   <Navbar />
-  
-  <main class="pt-32 pb-20 px-4 relative overflow-hidden">
-    <div class="max-w-container-narrow mx-auto relative z-10">
-      <h1 class="text-h2 text-text-primary mb-20">Research</h1>
 
-      <!-- Philosophy Section: Neutral/Calm -->
-      <section class="section-padding" data-particle-color="#6B7785" data-particle-speed="0.5">
-        <p class="text-body-large text-text-secondary leading-relaxed mb-16 max-w-3xl">
-          My research philosophy centers on the <span class="text-text-primary font-medium">rigorous deployment of AI in high-stakes environments</span>. Whether automating legal workflows at <span class="text-flank font-medium">Flank</span> or supporting mental health at <span class="text-sentra font-medium">Sentra</span>, I believe that safety and reliability are not afterthoughts but core design constraints.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <!-- Flank: Red/Active -->
-          <div class="p-8 bg-bg-surface/80 backdrop-blur-sm rounded-xl border border-border" data-particle-color="#E27B7B" data-particle-speed="2">
-            <h3 class="text-h4 text-text-primary mb-4">Agentic Reliability</h3>
-            <p class="text-body text-text-secondary leading-relaxed">
-              Moving beyond stochastic outputs to auditable, protocol-driven actions. In legal tech, this means ensuring agents can handle objections and draft documents with precision and traceability.
+  <main class="pt-[72px]">
+    <!-- =========================================================
+         OBSIDIAN HEADER + 3-PILLAR RESEARCH AGENDA
+         ========================================================= -->
+    <section class="bg-ink text-ink-text border-b border-ink-border bg-grid-obsidian">
+      <div class="page-gutter band-pad">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-10 pb-14 border-b border-ink-border">
+          <div class="max-w-2xl space-y-5 min-w-0">
+            <span class="text-kicker text-ink-subtle block">02 // EMPIRICAL RESEARCH DOSSIER</span>
+            <h1 class="text-monumental text-ink-text">Research</h1>
+            <p class="text-base sm:text-lg md:text-xl font-light text-ink-muted leading-[1.7]">
+              Studying how AI systems forecast, simulate, and interact with human behaviour—connecting computational social science methodology with the realities of production deployment.
             </p>
           </div>
 
-          <!-- Sentra: Blue/Steady -->
-          <div class="p-8 bg-bg-surface/80 backdrop-blur-sm rounded-xl border border-border" data-particle-color="#4A90E2" data-particle-speed="1">
-            <h3 class="text-h4 text-text-primary mb-4">Safety in Practice</h3>
-            <p class="text-body text-text-secondary leading-relaxed">
-              Implementing concrete guardrails for vulnerability and risk. For <span class="text-sentra font-medium">Sentra</span> and <span class="text-psysafe font-medium">PsySafe</span>, this involves detecting crisis signals and ensuring safe handoffs, bridging the gap between theoretical alignment and clinical reality.
-            </p>
-          </div>
-
-          <!-- Societal: Green/Slow -->
-          <div class="p-8 bg-bg-surface/80 backdrop-blur-sm rounded-xl border border-border md:col-span-2" data-particle-color="#7EC699" data-particle-speed="0.3">
-            <h3 class="text-h4 text-text-primary mb-4">Societal Impact</h3>
-            <p class="text-body text-text-secondary leading-relaxed">
-              Grounded in my background in computational social science, I study how these deployments affect labor markets and human well-being, ensuring technology serves as a force for improvement rather than displacement.
-            </p>
+          <div class="flex flex-wrap items-center gap-3 flex-shrink-0">
+            <a
+              href="https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 border border-ink-border-strong text-ink-text hover:bg-ink-text hover:text-ink font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+            >
+              <span>Google Scholar</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://orcid.org/0000-0002-1747-3168"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-5 py-3 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+            >
+              <span>ORCID</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
-      </section>
 
-      <!-- Recent Publications: White/Standard -->
-      <section class="section-padding" data-particle-color="#E8EEF2" data-particle-speed="1">
-        <h2 class="text-h2 text-text-primary mb-12">Recent Publications</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="bg-bg-surface/80 backdrop-blur-sm p-10 rounded-xl border border-border hover:border-border-hover transition-colors h-full flex flex-col justify-center">
-            <h3 class="text-h3 text-text-primary mb-4">
-              <a href="https://www.nature.com/articles/s41598-024-81047-0" class="hover:text-flank transition-colors">
-                Scientific Reports: Personality Prediction from Voice
+        <!-- Open 3-Column Research Agenda -->
+        <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
+          {pillars.map((pillar) => (
+            <div class="flex flex-col gap-3.5 min-w-0">
+              <span class="font-mono text-[11px] uppercase tracking-[0.13em] text-ink-subtle">{pillar.code}</span>
+              <h2 class="text-lg font-medium text-ink-text">{pillar.title}</h2>
+              <p class="text-sm md:text-base text-ink-muted leading-relaxed">{pillar.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STARK SWISS PAPER: 4 FULL-WIDTH EDITORIAL WORKING-PAPER PLATES
+         ========================================================= -->
+    <section id="working-papers" class="bg-paper text-paper-text border-b border-paper-border">
+      <div class="page-gutter band-pad">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-paper-border">
+          <div class="space-y-3 min-w-0">
+            <span class="text-kicker text-course block">SECTION 02.1 // ACTIVE MANUSCRIPTS</span>
+            <h2 class="text-section text-paper-text">Working Papers</h2>
+          </div>
+          <p class="font-mono text-xs uppercase tracking-[0.1em] text-paper-subtle">
+            4 ACTIVE STUDIES — HIGH-LEVEL FINDINGS &amp; FIGURES
+          </p>
+        </div>
+
+        <div class="mt-14 space-y-12 md:space-y-16">
+          {workingPapers.map((paper) => (
+            <article class="border border-paper-border bg-paper-surface grid grid-cols-1 lg:grid-cols-12">
+              <!-- Left: Visual Exhibition Plate -->
+              <div class="lg:col-span-6 min-w-0 p-7 md:p-10 border-b lg:border-b-0 lg:border-r border-paper-border flex flex-col justify-between gap-6 bg-paper/45">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.13em]">
+                  <span class="text-paper-text font-medium">{paper.index}</span>
+                  <span class="text-course text-right">{paper.status}</span>
+                </div>
+
+                <figure class="space-y-4 my-auto">
+                  <div class={`corner-frame corner-frame-light border border-paper-border p-5 md:p-7 flex items-center justify-center min-h-[240px] sm:min-h-[300px] ${paper.imageBg}`}>
+                    <img
+                      src={paper.image}
+                      alt={paper.imageAlt}
+                      class="w-full h-auto max-h-[380px] object-contain"
+                      decoding="async"
+                    />
+                  </div>
+                  <figcaption class="font-mono text-[11px] text-paper-subtle leading-relaxed">
+                    FIG. — {paper.caption}
+                  </figcaption>
+                </figure>
+              </div>
+
+              <!-- Right: Paper Narrative & Key Takeaway -->
+              <div class="lg:col-span-6 min-w-0 p-7 md:p-11 flex flex-col justify-between gap-8">
+                <div class="space-y-5">
+                  <div class="space-y-2.5">
+                    <h3 class="text-subhead text-paper-text">{paper.title}</h3>
+                    <p class="font-mono text-xs text-paper-subtle">
+                      {paper.coauthorHref ? (
+                        <>
+                          Martin Lukac &amp;{' '}
+                          <a href={paper.coauthorHref} target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4 hover:opacity-70">
+                            {paper.coauthorName}
+                          </a>
+                          {paper.affiliation && <span> ({paper.affiliation})</span>}
+                        </>
+                      ) : (
+                        paper.authors
+                      )}
+                    </p>
+                  </div>
+
+                  <p class="text-base text-paper-muted leading-[1.75]">
+                    {paper.overview}
+                  </p>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="border-l-2 border-paper-text bg-paper p-5 md:p-6">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper-subtle block mb-2">
+                      HIGH-LEVEL TAKEAWAY
+                    </span>
+                    <p class="text-sm text-paper-text leading-relaxed">
+                      {paper.takeaway}
+                    </p>
+                  </div>
+
+                  {paper.footnote && (
+                    <p class="font-mono text-[11px] text-paper-subtle">
+                      {paper.footnote}{' '}
+                      <a href="https://github.com/mblukac/psysafe-ai" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4">
+                        PsySafe repo ↗
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OBSIDIAN: PEER-REVIEWED PUBLICATIONS LEDGER (ALL 8)
+         ========================================================= -->
+    <section id="publications" class="bg-ink text-ink-text border-b border-ink-border">
+      <div class="page-gutter band-pad">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-ink-border">
+          <div class="space-y-3 min-w-0">
+            <span class="text-kicker text-ink-subtle block">SECTION 02.2 // PEER-REVIEWED RECORD</span>
+            <h2 class="text-section text-ink-text">Publications &amp; Book Chapters</h2>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-[0.12em] text-ink-subtle">
+            2019 — 2026 (8 PUBLISHED WORKS)
+          </span>
+        </div>
+
+        <!-- Featured Spotlight: Nature Scientific Reports (2024) -->
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 border border-ink-border bg-ink-surface">
+          <div class="lg:col-span-8 min-w-0 p-8 md:p-11 flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-ink-border">
+            <div class="space-y-5">
+              <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-flank block">
+                FEATURED PAPER // NATURE PORTFOLIO
+              </span>
+              <h3 class="text-subhead text-ink-text">
+                <a href="https://www.nature.com/articles/s41598-024-81047-0" target="_blank" rel="noopener noreferrer" class="hover:text-flank transition-colors">
+                  Speech-based personality prediction using deep learning with acoustic and linguistic embeddings
+                </a>
+              </h3>
+              <p class="text-base text-ink-muted leading-[1.75] max-w-2xl">
+                Published in <em>Scientific Reports</em> (2024), combining pretrained acoustic and linguistic embeddings from short ~90-second voice clips across more than 2,000 speakers to measure how voice carries Big Five personality signal.
+              </p>
+            </div>
+            <div>
+              <a
+                href="https://www.nature.com/articles/s41598-024-81047-0"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 px-6 py-3.5 bg-ink-text text-ink hover:bg-white font-mono text-xs uppercase tracking-[0.12em] transition-colors"
+              >
+                <span>Read in Scientific Reports</span>
+                <span aria-hidden="true">↗</span>
               </a>
-            </h3>
-            <p class="text-body-large text-text-secondary mb-6">
-              Our latest work published in Nature Portfolio's Scientific Reports demonstrates the validity of deep learning models in inferring Big Five personality traits from short audio clips.
-            </p>
-            <a href="https://www.nature.com/articles/s41598-024-81047-0" class="text-flank font-semibold hover:underline text-body-large mt-auto">Read the paper →</a>
+            </div>
           </div>
-          <div class="hidden md:block h-full">
-            <img src="/images/photos/IMG_1091.jpg" alt="Martin Lukac presenting research" class="w-full h-full object-cover object-center rounded-2xl shadow-2xl" />
+
+          <div class="lg:col-span-4 min-w-0 p-8 md:p-11 bg-ink flex flex-col justify-between gap-6 font-mono">
+            <div class="space-y-5">
+              <div class="pb-4 border-b border-ink-border">
+                <span class="text-[10px] uppercase tracking-[0.14em] text-ink-subtle block mb-1">JOURNAL</span>
+                <span class="text-sm text-ink-text">Scientific Reports, 14, 30149</span>
+              </div>
+              <div class="pb-4 border-b border-ink-border">
+                <span class="text-[10px] uppercase tracking-[0.14em] text-ink-subtle block mb-1">DATASET SCALE</span>
+                <span class="text-sm text-ink-text">2,045 Speakers (90s Clips)</span>
+              </div>
+              <div>
+                <span class="text-[10px] uppercase tracking-[0.14em] text-ink-subtle block mb-1">ORIGIN</span>
+                <span class="text-sm text-ink-text">Koios AI Research Programme</span>
+              </div>
+            </div>
+            <span class="text-[10px] uppercase tracking-[0.14em] text-ink-subtle">OPEN ACCESS / PEER REVIEWED</span>
           </div>
         </div>
-      </section>
 
-      <!-- Ongoing Research -->
-      <section class="section-padding" data-particle-color="#E27B7B" data-particle-speed="0.6">
-        <h2 class="text-h2 text-text-primary mb-8">Ongoing Research</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="bg-bg-surface/50 backdrop-blur-sm p-8 rounded-xl border border-border">
-            <h3 class="text-h3 text-text-primary mb-4">Team in Silico</h3>
-            <p class="text-body text-text-secondary leading-relaxed">
-              Exploring whether LLMs can faithfully reproduce human personality traits and behavioral patterns in simulated experimental settings. Investigating the validity and limits of using AI agents as stand-ins for human subjects in social science research by simulating problem solving, creativity, and conflict in small teams. Collaborative project with <a href="https://kaikrautter.github.io/" class="text-flank hover:underline">Kai Krautter</a>.
-            </p>
+        <!-- Structured Tabular Ledger of All 8 Publications -->
+        <div class="mt-14 border-t border-ink-border divide-y divide-ink-border">
+          {publications.map((pub, idx) => (
+            <article class="py-9 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-baseline hover:bg-ink-surface/70 md:px-4 transition-colors">
+              <div class="md:col-span-2 flex items-center gap-3 font-mono text-xs">
+                <span class="text-ink-subtle">{String(idx + 1).padStart(2, '0')}</span>
+                <span class="text-ink-text font-medium">{pub.year}</span>
+              </div>
+
+              <div class="md:col-span-6 min-w-0 space-y-2.5">
+                <h3 class="text-lg font-medium text-ink-text leading-snug">
+                  <a href={pub.links[0].href} target="_blank" rel="noopener noreferrer" class="hover:text-flank transition-colors">
+                    {pub.title}
+                  </a>
+                </h3>
+                <p class="font-mono text-xs text-ink-subtle">
+                  <span class="text-ink-muted">{pub.authors}</span> — <span class="italic font-sans">{pub.venue}</span>
+                </p>
+                <p class="text-sm md:text-base text-ink-muted leading-relaxed pt-0.5">
+                  {pub.summary}
+                </p>
+              </div>
+
+              <div class="md:col-span-4 flex flex-wrap md:flex-nowrap items-center md:justify-end gap-2 pt-1">
+                {pub.links.map((link) => (
+                  link.icon === 'github' ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={link.label}
+                      title={link.label}
+                      class="inline-flex items-center justify-center px-3 py-2 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong transition-colors flex-shrink-0"
+                    >
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 013.003-.404c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+                      </svg>
+                    </a>
+                  ) : (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-[11px] uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
+                    >
+                      <span>{link.label}</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STARK SWISS PAPER: OPEN TOOLS & SOCARXIV PREPRINTS
+         ========================================================= -->
+    <section id="tools" class="bg-paper text-paper-text border-b border-paper-border">
+      <div class="page-gutter band-pad">
+        <div class="pb-12 border-b border-paper-border space-y-3">
+          <span class="text-kicker text-paper-subtle block">SECTION 02.3 // SHIPPED RESEARCH ARTIFACTS</span>
+          <h2 class="text-section text-paper-text">Open Tools &amp; Preprints</h2>
+        </div>
+
+        <!-- Open Tools Split (generous separation, no cramped fused box) -->
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- Conjoint Power Calculator -->
+          <div class="lg:col-span-7 min-w-0 border border-paper-border bg-paper-surface p-7 md:p-10 flex flex-col justify-between gap-7">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div class="space-y-1.5 min-w-0">
+                <span class="font-mono text-[11px] uppercase tracking-[0.13em] text-course block">INTERACTIVE SHINY APPLICATION</span>
+                <h3 class="text-subhead text-paper-text">Conjoint Experiments: Power Analysis Tool</h3>
+              </div>
+              <a
+                href="https://mblukac.shinyapps.io/conjoints-power-shiny/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3 bg-paper-text text-paper-surface hover:bg-black font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap flex-shrink-0"
+              >
+                <span>Launch App</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="border border-paper-border bg-white p-4">
+              <img
+                src="/images/research/conjoint-power-tool.png"
+                alt="Conjoint Experiments Power Analysis Tool Shiny interface"
+                class="w-full h-auto block"
+                decoding="async"
+              />
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-paper-border">
+              <p class="text-sm text-paper-muted leading-relaxed">
+                Built with Alberto Stefanelli so experimental social scientists can calculate statistical power, Type S, and Type M error before fielding conjoint survey designs.
+              </p>
+              <div class="flex items-center gap-5 font-mono text-xs uppercase tracking-[0.1em] whitespace-nowrap flex-shrink-0">
+                <a href="https://osf.io/preprints/socarxiv/spkcy/" target="_blank" rel="noopener noreferrer" class="text-paper-text hover:underline">Paper ↗</a>
+                <a href="https://github.com/mblukac/conjoints-power-shiny" target="_blank" rel="noopener noreferrer" class="text-paper-text hover:underline">GitHub ↗</a>
+              </div>
+            </div>
           </div>
-          <div class="bg-bg-surface/50 backdrop-blur-sm p-8 rounded-xl border border-border">
-            <h3 class="text-h3 text-text-primary mb-4">Passion vs. Pretense</h3>
-            <p class="text-body text-text-secondary leading-relaxed">
-              Investigating the interaction between passion expression and voice, specifically focusing on distinguishing authentic from faked passion. This is a collaborative project with <a href="https://kaikrautter.github.io/" class="text-flank hover:underline">Kai Krautter</a>.
-            </p>
-          </div>
-          <div class="bg-bg-surface/50 backdrop-blur-sm p-8 rounded-xl border border-border md:col-span-2">
-            <h3 class="text-h3 text-text-primary mb-4">AI Automation & Social Cohesion</h3>
-            <p class="text-body text-text-secondary leading-relaxed md:max-w-3xl">
-              Agent-based simulation of how AI automation will reshape Europe's labor market (2025–2035), modeling worker flows across occupational categories under different AI exposure scenarios. Translates labor market outcomes—unemployment, duration, polarization—into measures of social cohesion erosion (trust, fairness, belonging, civic participation).
-            </p>
+
+          <!-- Hearth Companion Plate -->
+          <div class="lg:col-span-5 min-w-0 border border-paper-border bg-paper-surface p-7 md:p-10 flex flex-col justify-between gap-7">
+            <div class="space-y-5">
+              <span class="font-mono text-[11px] uppercase tracking-[0.13em] text-paper-subtle block">MULTI-AGENT TEACHING LAB</span>
+              <h3 class="text-subhead text-paper-text">Hearth</h3>
+              <div class="border border-paper-border bg-[#F5F3EE]">
+                <img
+                  src="/images/teaching/hearth-village.png"
+                  alt="Hearth pixel-art village simulation interface"
+                  class="w-full h-auto block"
+                  decoding="async"
+                />
+              </div>
+              <p class="text-sm md:text-base text-paper-muted leading-relaxed">
+                An open-source 20-agent pixel-art village separating structured decision-model actions (89 options) from language-model reflection inside a rule-enforcing Python engine.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-4 border-t border-paper-border font-mono text-xs uppercase tracking-[0.1em]">
+              <a href="https://github.com/mblukac/hearth" target="_blank" rel="noopener noreferrer" class="text-paper-text hover:underline">GitHub ↗</a>
+              <a href="/teaching" class="text-course hover:underline">Course Lab →</a>
+            </div>
           </div>
         </div>
-      </section>
 
-      <!-- Selected Speaking -->
-      <section class="pb-20" data-particle-color="#7EC699" data-particle-speed="0.4">
-        <h2 class="text-h2 text-text-primary mb-12">Selected Speaking</h2>
-        
-        <div class="space-y-8">
-          <!-- 2025 -->
-          <div class="group">
-            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
-              <span class="text-flank font-mono font-medium min-w-[60px]">2025</span>
-              <div class="flex-1">
-                <h3 class="text-h4 text-text-primary group-hover:text-flank transition-colors">
-                  <a href="https://www.oii.ox.ac.uk/" class="hover:underline">Oxford Internet Institute</a>
-                </h3>
-                <p class="text-body text-text-secondary mt-1">Start your own startup! workshop (Hosted by <a href="https://www.oii.ox.ac.uk/people/profiles/fabian-braesemann/" class="text-flank hover:underline">Fabian Braesemann</a>)</p>
-              </div>
-              <span class="text-meta text-text-tertiary">Oxford</span>
-            </div>
+        <!-- SocArXiv Preprints Table -->
+        <div class="mt-20">
+          <div class="flex items-center justify-between pb-5 border-b border-paper-border">
+            <h3 class="text-kicker text-paper-text">SOCARXIV PREPRINTS (4)</h3>
+            <span class="font-mono text-[11px] text-paper-subtle">2020 — 2025</span>
           </div>
 
-          <!-- 2024 -->
-          <div class="group">
-            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
-              <span class="text-text-tertiary font-mono font-medium min-w-[60px]">2024</span>
-              <div class="flex-1">
-                <h3 class="text-h4 text-text-primary group-hover:text-flank transition-colors">
-                  <a href="https://www.lse.ac.uk/study-at-lse/executive-education/programmes/data-science-and-ai-for-executives" class="hover:underline">LSE Executive Education</a>
-                </h3>
-                <p class="text-body text-text-secondary mt-1">Guest Lecturer: Data Science and AI for Executives (Spring & Autumn)</p>
-              </div>
-              <span class="text-meta text-text-tertiary">London</span>
-            </div>
-          </div>
-
-          <!-- 2023 -->
-          <div class="group">
-            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
-              <span class="text-text-tertiary font-mono font-medium min-w-[60px]">2023</span>
-              <div class="flex-1">
-                <h3 class="text-h4 text-text-primary group-hover:text-flank transition-colors">
-                  <a href="https://www.lse.ac.uk/study-at-lse/executive-education/programmes/data-science-and-ai-for-executives" class="hover:underline">LSE Executive Education</a>
-                </h3>
-                <p class="text-body text-text-secondary mt-1">Guest Lecturer: Data Science for Executives</p>
-              </div>
-              <span class="text-meta text-text-tertiary">London</span>
-            </div>
-          </div>
-
-          <!-- 2020 -->
-          <div class="group">
-            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
-              <span class="text-text-tertiary font-mono font-medium min-w-[60px]">2020</span>
-              <div class="flex-1">
-                <h3 class="text-h4 text-text-primary group-hover:text-flank transition-colors">Conference on Digital Experimentation (CODE) @ MIT</h3>
-                <p class="text-body text-text-secondary mt-1">Discovering heterogeneity of treatment effects in conjoint experiments</p>
-              </div>
-              <span class="text-meta text-text-tertiary">Online</span>
-            </div>
-          </div>
-
-          <!-- 2019 -->
-          <div class="group">
-            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
-              <span class="text-text-tertiary font-mono font-medium min-w-[60px]">2019</span>
-              <div class="flex-1">
-                <h3 class="text-h4 text-text-primary group-hover:text-flank transition-colors">International Conference for Computational Social Science (IC2S2)</h3>
-                <p class="text-body text-text-secondary mt-1">Probing causal inference in the face of interference: simulations of social networks</p>
-              </div>
-              <span class="text-meta text-text-tertiary">Amsterdam</span>
-            </div>
-          </div>
-
-          <div class="group">
-            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
-              <span class="text-text-tertiary font-mono font-medium min-w-[60px]">2019</span>
-              <div class="flex-1">
-                <h3 class="text-h4 text-text-primary group-hover:text-flank transition-colors">Rostock Retreat</h3>
-                <p class="text-body text-text-secondary mt-1">Reputation systems and recruitment in online labor markets</p>
-              </div>
-              <span class="text-meta text-text-tertiary">Rostock</span>
-            </div>
-          </div>
-
-          <!-- 2018 -->
-          <div class="group">
-            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
-              <span class="text-text-tertiary font-mono font-medium min-w-[60px]">2018</span>
-              <div class="flex-1">
-                <h3 class="text-h4 text-text-primary group-hover:text-flank transition-colors">Complex Networks and their Applications</h3>
-                <p class="text-body text-text-secondary mt-1">Reputation systems and recruitment in online labor markets</p>
-              </div>
-              <span class="text-meta text-text-tertiary">Cambridge</span>
-            </div>
-          </div>
-
-          <div class="group">
-            <div class="flex flex-col md:flex-row md:items-baseline gap-2 md:gap-8">
-              <span class="text-text-tertiary font-mono font-medium min-w-[60px]">2018</span>
-              <div class="flex-1">
-                <h3 class="text-h4 text-text-primary group-hover:text-flank transition-colors">Industrial Relations Conference in Europe (IREC)</h3>
-                <p class="text-body text-text-secondary mt-1">Developing a cross-national comparative framework for studying labour market segmentation</p>
-              </div>
-              <span class="text-meta text-text-tertiary">Leuven</span>
-            </div>
+          <div class="divide-y divide-paper-border border-b border-paper-border">
+            {preprints.map((item) => (
+              <article class="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline">
+                <span class="md:col-span-2 font-mono text-xs text-paper-subtle">{item.year} / SOCARXIV</span>
+                <div class="md:col-span-8 min-w-0 space-y-2">
+                  <h4 class="text-base md:text-lg font-medium text-paper-text leading-snug">{item.title}</h4>
+                  <p class="font-mono text-xs text-paper-subtle">{item.authors}</p>
+                  <p class="text-sm md:text-base text-paper-muted leading-relaxed">{item.summary}</p>
+                </div>
+                <div class="md:col-span-2 flex flex-wrap md:justify-end gap-3">
+                  {item.links && item.links.map((link) => (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="font-mono text-[11px] uppercase tracking-[0.1em] text-paper-text border-b border-paper-text hover:opacity-70 whitespace-nowrap"
+                    >
+                      {link.label} ↗
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-    </div>
+    <!-- Bottom Obsidian Cross-Link to Teaching -->
+    <section class="bg-ink text-ink-text">
+      <div class="page-gutter py-16 md:py-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+        <div class="space-y-2 min-w-0">
+          <span class="text-kicker text-course block">NEXT SECTION // 03 TEACHING &amp; SPEAKING</span>
+          <h3 class="text-xl md:text-2xl font-light text-ink-text">AI Engineering for Social Scientists (Harvard IQSS, MIT, HMS) &amp; Talks</h3>
+        </div>
+        <a
+          href="/teaching"
+          class="inline-flex items-center gap-3 px-6 py-3.5 bg-ink-text text-ink hover:bg-white font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap flex-shrink-0"
+        >
+          <span>View Teaching &amp; Talks</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <Footer />

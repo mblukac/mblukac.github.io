@@ -1,27 +1,123 @@
 ---
-import Button from './Button.astro';
+import BrandMark from './BrandMark.astro';
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const navItems = [
-  { label: 'Work', href: '/#work' },
-  { label: 'Writing', href: '/writing' },
-  { label: 'Research', href: '/research' },
-  { label: 'About', href: '/about' },
+  { index: '01', label: 'Flank', href: '/#flank', match: '' },
+  { index: '02', label: 'Research', href: '/research', match: '/research' },
+  { index: '03', label: 'Teaching', href: '/teaching', match: '/teaching' },
+  { index: '04', label: 'About', href: '/about', match: '/about' },
 ];
 ---
 
-<nav class="fixed top-0 w-full h-20 bg-bg-primary/95 backdrop-blur-md border-b border-border z-50">
-  <div class="max-w-container-wide mx-auto px-8 h-full flex items-center justify-between">
-    <a href="/" class="text-lg font-bold text-text-primary hover:text-flank transition-colors">
-      Martin Lukac, PhD
+<header class="fixed top-0 inset-x-0 h-[72px] bg-ink/92 backdrop-blur-md border-b border-ink-border z-50">
+  <div class="page-gutter h-full flex items-center justify-between gap-6">
+    <!-- ML Swiss Ligature Mark + Wordmark -->
+    <a href="/" class="flex items-center gap-3 group whitespace-nowrap flex-shrink-0">
+      <BrandMark class="w-7 h-7 text-ink-text group-hover:opacity-80 transition-opacity" />
+      <span class="flex items-baseline gap-2">
+        <span class="text-sm font-medium tracking-[0.05em] uppercase text-ink-text">Martin Lukac</span>
+        <span class="hidden sm:inline font-mono text-[11px] text-ink-subtle tracking-[0.08em]">/ PhD</span>
+      </span>
     </a>
 
-    <div class="hidden md:flex items-center gap-8">
-        <a href="/#work" class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Work</a>
-        <a href="/about" class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">About</a>
-        <a href="/research" class="text-sm font-medium text-text-secondary hover:text-text-primary transition-colors">Research</a>
-        <Button href="https://github.com/mblukac/psysafe-ai" variant="psysafe" size="sm">
-          PsySafe
-        </Button>
-      </div>
+    <!-- Desktop Numbered Monospace Navigation (lg+ only so 768px tablet never wraps) -->
+    <nav class="hidden lg:flex items-center h-full flex-shrink-0">
+      {navItems.map((item) => {
+        const isActive = item.match !== '' && currentPath === item.match;
+        return (
+          <a
+            href={item.href}
+            aria-current={isActive ? 'page' : undefined}
+            class={`h-full px-5 flex items-center gap-2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.13em] border-l border-ink-border transition-colors ${
+              isActive
+                ? 'bg-ink-elevated text-ink-text border-b-2 border-b-ink-text'
+                : 'text-ink-muted hover:text-ink-text hover:bg-ink-surface'
+            }`}
+          >
+            <span class="text-ink-subtle">{item.index}</span>
+            <span>{item.label}</span>
+          </a>
+        );
+      })}
+      <a
+        href="/#contact"
+        class="h-full px-6 flex items-center gap-2 whitespace-nowrap bg-ink-text text-ink hover:bg-white font-mono text-[11px] font-medium uppercase tracking-[0.13em] transition-colors"
+      >
+        <span>Contact</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </nav>
+
+    <!-- Tablet & Mobile Menu Trigger (< 1024px) -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      class="lg:hidden h-10 w-10 flex-shrink-0 border border-ink-border-strong flex items-center justify-center text-ink-text hover:bg-ink-elevated transition-colors cursor-pointer"
+    >
+      <svg id="mobile-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg id="mobile-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
   </div>
-</nav>
+
+  <!-- Tablet & Mobile Architectural Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden bg-ink border-b border-ink-border divide-y divide-ink-border shadow-2xl"
+  >
+    {navItems.map((item) => {
+      const isActive = item.match !== '' && currentPath === item.match;
+      return (
+        <a
+          href={item.href}
+          class={`flex items-center justify-between px-6 py-4 font-mono text-xs uppercase tracking-[0.14em] transition-colors ${
+            isActive ? 'bg-ink-elevated text-ink-text' : 'text-ink-muted hover:text-ink-text hover:bg-ink-surface'
+          }`}
+        >
+          <span><span class="text-ink-subtle mr-3">{item.index}</span>{item.label}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      );
+    })}
+    <a
+      href="/#contact"
+      class="flex items-center justify-between px-6 py-4 bg-ink-text text-ink font-mono text-xs font-medium uppercase tracking-[0.14em]"
+    >
+      <span>05 Contact</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('mobile-icon-open');
+  const iconClose = document.getElementById('mobile-icon-close');
+
+  if (toggleBtn && mobileMenu && iconOpen && iconClose) {
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', isOpen);
+      iconOpen.classList.toggle('hidden', !isOpen);
+      iconClose.classList.toggle('hidden', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+</script>

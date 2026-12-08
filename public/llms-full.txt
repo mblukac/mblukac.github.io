@@ -1,0 +1,145 @@
+# Martin Lukac, PhD — Complete Dossier
+
+> Chief Technology Officer at Flank AI (London & Berlin), computational social scientist and behavioural AI researcher, and designer/instructor of *AI Engineering for Social & Behavioural Scientists* (Harvard IQSS, MIT, Harvard Medical School).
+
+- Website: https://mblukac.github.io/
+- Flank AI: https://flank.ai
+- GitHub: https://github.com/mblukac
+- LinkedIn: https://linkedin.com/in/mblukac
+- Google Scholar: https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en
+- ORCID: https://orcid.org/0000-0002-1747-3168
+- Contact: Direct email is revealed interactively via the contact section on https://mblukac.github.io/#contact (also reachable via LinkedIn).
+
+---
+
+## 1. Current Leadership — Flank AI
+
+- **Role progression:** AI Lead (June 2025) → Head of Engineering & AI (January 2026) → Chief Technology Officer (March 2026 – Present)
+- **Locations:** Berlin & London
+- **Platform:** Agentic legal workflows for enterprise in-house legal teams, built in Python and TypeScript (Node.js) covering contract redlining, objection handling, document drafting, and enterprise intake integrations.
+- **Evaluation & Governance:** Designed end-to-end workflow evaluation harnesses alongside legal counsel and product teams to calibrate where agents act autonomously versus escalate for lawyer review.
+- **Leadership Scope:** Engineering and AI strategy, technical architecture, hiring, enterprise security & compliance, and technical due diligence.
+
+---
+
+## 2. Teaching & Speaking
+
+### Flagship Course: AI Engineering for Social & Behavioural Scientists
+- **Role:** Course Designer & Instructor (2026 – Present)
+- **Cohorts:**
+  - Harvard Institute for Quantitative Social Science (IQSS) — November 2026 (in-person & online; delivered)
+  - MIT — February 2027 (upcoming)
+  - Harvard Medical School — February 2027 (upcoming)
+- **Core thesis:** AI engineering is building reliable systems around a model (prompts, schemas, pipelines, evaluation), not training one from scratch.
+- **Five-stage curriculum:**
+  1. **Reach** — Moving from ad-hoc chat prompts to structured API calls, JSON schemas, and reproducible agent harnesses.
+  2. **Collect** — Multimodal data collection across web, text, audio, and survey pipelines.
+  3. **Measure** — Embeddings, LLM annotation, decision models, and held-out validation / bias correction.
+  4. **Simulate** — Silicon samples, multi-agent team discussions, and rule-grounded agent societies.
+  5. **Ship** — Turning methods into lightweight open-source interactive tools that researchers actually adopt.
+
+### Open-Source Teaching Lab: Hearth
+- **Repository:** https://github.com/mblukac/hearth
+- **Architecture:** A 20-agent pixel-art village sandbox ("a village where one model decides and another speaks"). A dedicated decision model picks each villager's next move from 89 structured actions; a language model generates inner reflections and dialogue; a Python environment engine enforces physical rules, resources, movement, and external shocks (storms, taxes, unexpected events). Explicitly designed as an inspectable teaching sandbox rather than a validated model of human behaviour.
+
+### University & Executive Teaching
+- **LSE Executive Education (2023–2024, London):** Guest Lecturer, *Data Science and AI for Executives* (Spring & Autumn cohorts).
+- **Oxford AI Society (2024, Oxford):** Mentor for applied AI student projects.
+- **London School of Economics (LSE), Dept. of Methodology (2020–2021, London):** Fellow in Computational Social Science. Taught >100 MSc Applied Social Data Science students across *Data for Data Scientists*, *Social Network Analysis*, and *Applied Regression Analysis*. Nominated for the university-wide Teacher's Award.
+- **Max Planck Institute for Demographic Research (MPIDR) (2019, Rostock):** Guest Instructor, Agent-Based Modelling.
+- **KU Leuven (2019, Leuven):** Teaching Assistant, Quantitative Research Methods.
+
+### Selected Speaking
+- **2026 — Harvard IQSS (Cambridge, MA & Online):** *AI Engineering for Social Scientists: LLMs as data-collection partners, measurement instruments, and synthetic observations*
+- **2025 — Oxford Internet Institute (Oxford):** *Start your own startup!* workshop (hosted by Fabian Braesemann)
+- **2024 — LSE Executive Education (London):** *Data Science and AI for Executives* (Spring & Autumn)
+- **2023 — LSE Executive Education (London):** *Data Science for Executives*
+- **2020 — Conference on Digital Experimentation (CODE) @ MIT (Online):** *Discovering heterogeneity of treatment effects in conjoint experiments*
+- **2019 — IC2S2 (Amsterdam):** *Probing causal inference in the face of interference: simulations of social networks*
+- **2019 — Rostock Retreat, MPIDR (Rostock):** *Reputation systems and recruitment in online labor markets*
+- **2018 — Complex Networks and their Applications (Cambridge):** *Reputation systems and recruitment in online labor markets*
+- **2018 — IREC (Leuven):** *Developing a cross-national comparative framework for studying labour market segmentation*
+
+---
+
+## 3. Active Working Papers (High-Level Summaries)
+
+1. **Teams in Silico** — Martin Lukac & Kai Krautter (Harvard Business School) · Working paper (2026)
+   - *Question:* Can multi-agent LLM teams assigned validated Big Five personality profiles reproduce established human team-science findings across hundreds of simulated three-person teams and thousands of multi-round discussions?
+   - *High-level takeaway:* Across five models, simulated teams reliably recover directional theory checks—including key null effects—while matching human effect sizes only selectively; a teammate-blind control isolates what actually comes from inter-agent interaction.
+
+2. **Forecasting Human Choice Shares with Decision Models** — Martin Lukac · Working draft (Target: TMLR)
+   - *Question:* How accurately do 25 dedicated decision-model APIs and 6 general-purpose chat LLMs forecast empirical human choice shares across three incentivised behavioural experiments (strategic games, lotteries, and delayed payments)?
+   - *High-level takeaway:* Leading decision models outperform general-purpose chat LLMs and simple cross-fitted behavioural baselines across all three tasks, yet systematically understate preference strength in risky and intertemporal choices—and several shift sharply when option order is reversed.
+
+3. **Passion or Pretense? Authentic Passion as an Imperfect but Consequential Interpersonal Signal** — Martin Lukac & Kai Krautter (Harvard Business School, equal contribution) · Working draft (Target: JCSS)
+   - *Question:* Pairs a 500-participant UK speech study (authentic passion, faked passion, routine speech) with an out-of-domain test on real startup founder pitches and investor decisions from *The Pitch*.
+   - *High-level takeaway:* Genuine passion shows up more clearly in meaning-oriented, communal language than in vocal intensity—faking tends to sound louder and less stable, and extraverts are more often misread as performing. Applied unchanged to founder pitches, predicted authentic passion correlates with real investor commitments.
+
+4. **Who gets a ticket and who goes first? AI decision models for timely human review of mental health conversations** — Martin Lukac · Working draft (Target: JORS)
+   - *Question:* Discrete-event queueing simulation evaluating six AI decision models on clinician-rated and expert-annotated mental health conversations replayed under realistic crisis-service arrival rates at matched human reviewer capacity (originated from earlier crisis-triage prototyping with PsySafe).
+   - *High-level takeaway:* When human reviewer capacity is scarce, who gets flagged (the admission threshold) typically moves timely access far more than reordering the queue. Strong offline ranking does not guarantee timely alerts mid-conversation, and score-based priority can lift average access while quietly delaying high-risk self-harm cases.
+
+---
+
+## 4. Peer-Reviewed Publications & Book Chapters (8)
+
+1. **Lukac, M., & Kosnáč, P. (2026).** Web-based surveys. *Encyclopedia of Measurement in Social Sciences* (2nd ed.), Academic Press.
+   - Link: https://www.sciencedirect.com/science/chapter/referencework/abs/pii/B9780443266294000848?via%3Dihub
+   - Summary: Synthesises modern web-based survey methodology, addressing sampling error, measurement validity, and digital data collection design.
+
+2. **Cigáneková, V., & Lukáč, M. (2025).** Personality traits, trust in institutions and interpersonal relationships: Insights from Slovakia. *Politics in Central Europe*, 21(3), 433–455.
+   - PDF: https://www.politicsincentraleurope.eu/images/_PCE/2025/PCE_21-3/Ciganekova_et_al_PCE_21_2025_3.pdf
+   - Summary: Examines how Big Five personality traits relate to interpersonal and institutional trust using World Values Survey data from Slovakia.
+
+3. **Lukac, M. (2024).** Speech-based personality prediction using deep learning with acoustic and linguistic embeddings. *Scientific Reports*, 14, 30149.
+   - Link: https://www.nature.com/articles/s41598-024-81047-0
+   - Summary: Demonstrates that combining pretrained acoustic and linguistic embeddings from ~90-second voice clips predicts Big Five personality traits across over 2,000 speakers.
+
+4. **Lukac, M., & Grow, A. (2021).** Reputation systems and recruitment in online labor markets: insights from an agent-based model. *Journal of Computational Social Science*, 4(1), 207–229.
+   - Paper: https://link.springer.com/article/10.1007/s42001-020-00072-x
+   - Open Access: https://rdcu.be/b523B
+   - Replication Code: https://github.com/mblukac/reputation-olm-abm
+   - Summary: Empirically validated agent-based model showing how online freelance reputation systems amplify winner-takes-all inequality even as information asymmetry falls.
+
+5. **Gugushvili, D., Ravazzini, L., Ochsner, M., Lukac, M., et al. (2021).** Welfare solidarities in the age of mass migration: evidence from European Social Survey 2016. *Acta Politica*, 56(2), 351–375.
+   - Paper: https://link.springer.com/article/10.1057/s41269-020-00191-3
+   - Summary: Identifies four latent patterns of welfare and migration solidarity across Europe beyond binary welfare-chauvinism accounts.
+
+6. **Gugushvili, D., Lukac, M., & van Oorschot, W. (2021).** Perceived welfare deservingness of needy people in transition countries. *Global Social Policy*, 21(2), 234–257.
+   - Paper: https://journals.sagepub.com/doi/full/10.1177/1468018121989520
+   - Summary: Compares public perceptions of welfare deservingness across post-communist transition countries using Life in Transition Survey data.
+
+7. **Doerflinger, N., Pulignano, V., & Lukac, M. (2020).** The social configuration of labour market divides: An analysis of Germany, Belgium and Italy. *European Journal of Industrial Relations*, 26(2), 207–223.
+   - Paper: https://journals.sagepub.com/doi/full/10.1177/0959680119861505
+   - Summary: Maps five distinct European employment segments shaped by national labour market institutions beyond dualist insider–outsider models.
+
+8. **Lukac, M., Doerflinger, N., & Pulignano, V. (2019).** Developing a cross-national comparative framework for studying labour market segmentation. *Social Indicators Research*, 145(1), 233–255.
+   - Paper: https://link.springer.com/article/10.1007/s11205-019-02101-3
+   - Summary: Introduces a latent-class measurement framework for cross-national labour market segmentation correcting for measurement non-equivalence.
+
+---
+
+## 5. SocArXiv Preprints & Open Research Tools
+
+- **Conjoint Experiments: Power Analysis Tool** (with Alberto Stefanelli):
+  - Live Shiny App: https://mblukac.shinyapps.io/conjoints-power-shiny/
+  - GitHub: https://github.com/mblukac/conjoints-power-shiny
+  - Preprint (2020): *Subjects, trials, and levels: Statistical power in conjoint experiments* — https://osf.io/preprints/socarxiv/spkcy/
+- **Lukac, M. (2025).** *Challenges in personalising AI: From uniformity to uniqueness.* (SocArXiv)
+- **Otto, A., & Lukac, M. (2021).** *Do generous unemployment benefits facilitate transition into more-secure labour market positions? Insights from a multilevel latent Markov model.* (SocArXiv)
+- **Lukac, M. (2021).** *Two worlds of online labour markets: Exploring segmentation using finite mixture models and a network of skill co-occurrence.* (SocArXiv)
+
+---
+
+## 6. Career Track & Education
+
+- **Flank AI (Jun 2025 – Present, Berlin & London):** CTO (Mar 2026–), previously Head of Engineering & AI (Jan 2026) and AI Lead (Jun 2025).
+- **Harvard IQSS / MIT / Harvard Medical School (2026 – Present):** Course Designer & Instructor, *AI Engineering for Social & Behavioural Scientists*.
+- **Gradient Labs (Sep 2024 – Feb 2025, London):** AI Engineer. Production customer-support agents for regulated banks/fintechs; Python auto-eval cutting human review by 85% at 97% recall; FCA-regulated guardrails (>97% recall on complaints and customer vulnerability).
+- **Koios AI (Apr 2023 – Jun 2025, London):** Co-Founder & Chief Scientist. Voice-AI startup; raised £440k pre-seed led by [Seedcamp](https://seedcamp.com/); 2,045-participant voice study and production Big Five speech models (*Scientific Reports*, 2024).
+- **QuantCo (Aug 2021 – Aug 2024, London & Berlin):** Research Data Scientist. Led a team of five data scientists on causal inference on survival outcomes (DAGs, matching, meta-learners), RCT design, and steering policy optimisation for a German statutory health insurer (~8.3M insured members).
+- **London School of Economics (LSE) (Aug 2020 – Aug 2021, London):** Fellow in Computational Social Science, Department of Methodology.
+- **University of Oxford, INET (2019 – 2021, Oxford):** Associate, Institute for New Economic Thinking. Research on AI automation and labour markets using occupational proximity networks, GNNs, and embeddings.
+- **KU Leuven (2016 – 2021, Leuven, Belgium):** PhD in Computational Social Science. Dissertation: *Computational Approaches to Measuring Labor Market Segmentation*. Built a measure of labour market segmentation and tested its equivalence across Europe on large-scale survey data; programmed an agent-based model of recruitment under reputation systems; analysed web-scraped platform data. Completed the full coursework of the MSc in Statistics at the Leuven Statistics Research Centre (L-STAT).
+- **KU Leuven & LISER (2014 – 2015, Leuven, Belgium):** MSc in Social Policy Analysis. Dissertation: *The Effects of Democratic Institutionalization and Satisfaction with Democracy on Subjective Well-Being in Europe: Comparing Random and Fixed Effect Multilevel Approaches*. Joint degree of KU Leuven and the Luxembourg Institute of Socio-Economic Research (LISER).

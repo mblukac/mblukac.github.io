@@ -1,0 +1,424 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
+
+const cohorts = [
+  { date: 'NOV 2026', institution: 'Harvard IQSS', mode: 'In-Person & Online', status: 'DELIVERED', live: true },
+  { date: 'FEB 2027', institution: 'MIT', mode: 'Cambridge, MA', status: 'UPCOMING', live: false },
+  { date: 'FEB 2027', institution: 'Harvard Medical School', mode: 'Boston, MA', status: 'UPCOMING', live: false }
+];
+
+const syllabusLabs = [
+  {
+    num: '01',
+    title: 'Reach',
+    lab: 'Structured API calls, JSON schemas, and reproducible agent harnesses.'
+  },
+  {
+    num: '02',
+    title: 'Collect',
+    lab: 'Multimodal data collection across web, text, audio, and survey pipelines.'
+  },
+  {
+    num: '03',
+    title: 'Measure',
+    lab: 'Embeddings, LLM annotation, decision models, and held-out bias correction.'
+  },
+  {
+    num: '04',
+    title: 'Simulate',
+    lab: 'Silicon samples, multi-agent team discussions, and Hearth village runs.'
+  },
+  {
+    num: '05',
+    title: 'Ship',
+    lab: 'Deploying lightweight interactive tools so methods live beyond the PDF.'
+  }
+];
+
+const teachingHistory = [
+  {
+    period: '2026 – PRESENT',
+    institution: 'Harvard IQSS (Upcoming: MIT & Harvard Medical School)',
+    role: 'Course Designer & Instructor — AI Engineering for Social & Behavioural Scientists',
+    detail:
+      'Three-session intensive course and open lab series on building reliable, validated LLM pipelines and agent simulations for empirical research. Taught at Harvard IQSS (Nov 2026); upcoming cohorts at MIT and Harvard Medical School (Feb 2027).',
+    location: 'CAMBRIDGE, MA & ONLINE',
+    featured: true
+  },
+  {
+    period: '2023 – 2024',
+    institution: 'London School of Economics (LSE) Executive Education',
+    href: 'https://www.lse.ac.uk/study-at-lse/executive-education/programmes/data-science-and-ai-for-executives',
+    role: 'Guest Lecturer — Data Science and AI for Executives',
+    detail:
+      'Delivered applied sessions across Spring and Autumn cohorts on deploying AI systems, evaluation discipline, and organisational governance.',
+    location: 'LONDON'
+  },
+  {
+    period: '2024',
+    institution: 'Oxford AI Society',
+    role: 'Mentor — Applied AI Projects',
+    detail:
+      'Advised student researchers and builders on experimental evaluation, system architecture, and translating research prototypes into usable tools.',
+    location: 'OXFORD'
+  },
+  {
+    period: '2020 – 2021',
+    institution: 'London School of Economics (LSE), Dept. of Methodology',
+    role: 'Fellow in Computational Social Science',
+    detail:
+      'Taught >100 MSc Applied Social Data Science students across Data for Data Scientists, Social Network Analysis, and Applied Regression Analysis. Nominated for the university-wide Teacher’s Award.',
+    location: 'LONDON'
+  },
+  {
+    period: '2019',
+    institution: 'Max Planck Institute for Demographic Research (MPIDR)',
+    role: 'Guest Instructor — Agent-Based Modelling',
+    detail:
+      'Taught computational simulation methods and empirical calibration of agent-based models in social science research.',
+    location: 'ROSTOCK'
+  },
+  {
+    period: '2019',
+    institution: 'KU Leuven',
+    role: 'Teaching Assistant — Quantitative Research Methods',
+    detail:
+      'Led graduate lab sessions in statistical modelling, R workflows, and comparative social science methodology.',
+    location: 'LEUVEN'
+  }
+];
+
+const speaking = [
+  {
+    year: '2026',
+    venue: 'Harvard IQSS',
+    href: 'https://www.iq.harvard.edu/',
+    talk: 'AI Engineering for Social Scientists: LLMs as data-collection partners, measurement instruments, and synthetic observations',
+    location: 'CAMBRIDGE, MA & ONLINE',
+    accent: true
+  },
+  {
+    year: '2025',
+    venue: 'Oxford Internet Institute',
+    href: 'https://www.oii.ox.ac.uk/',
+    talk: 'Start your own startup! workshop (hosted by Fabian Braesemann)',
+    location: 'OXFORD'
+  },
+  {
+    year: '2024',
+    venue: 'LSE Executive Education',
+    href: 'https://www.lse.ac.uk/study-at-lse/executive-education/programmes/data-science-and-ai-for-executives',
+    talk: 'Guest Lecture: Data Science and AI for Executives (Spring & Autumn)',
+    location: 'LONDON'
+  },
+  {
+    year: '2023',
+    venue: 'LSE Executive Education',
+    href: 'https://www.lse.ac.uk/study-at-lse/executive-education/programmes/data-science-and-ai-for-executives',
+    talk: 'Guest Lecture: Data Science for Executives',
+    location: 'LONDON'
+  },
+  {
+    year: '2020',
+    venue: 'Conference on Digital Experimentation (CODE) @ MIT',
+    talk: 'Discovering heterogeneity of treatment effects in conjoint experiments',
+    location: 'ONLINE'
+  },
+  {
+    year: '2019',
+    venue: 'International Conference for Computational Social Science (IC2S2)',
+    talk: 'Probing causal inference in the face of interference: simulations of social networks',
+    location: 'AMSTERDAM'
+  },
+  {
+    year: '2019',
+    venue: 'Rostock Retreat (MPIDR)',
+    talk: 'Reputation systems and recruitment in online labor markets',
+    location: 'ROSTOCK'
+  },
+  {
+    year: '2018',
+    venue: 'Complex Networks and their Applications',
+    talk: 'Reputation systems and recruitment in online labor markets',
+    location: 'CAMBRIDGE'
+  },
+  {
+    year: '2018',
+    venue: 'Industrial Relations Conference in Europe (IREC)',
+    talk: 'Developing a cross-national comparative framework for studying labour market segmentation',
+    location: 'LEUVEN'
+  }
+];
+---
+
+<Layout
+  title="Teaching & Speaking — Martin Lukac, PhD"
+  description="AI Engineering for Social & Behavioural Scientists (Harvard IQSS, MIT, Harvard Medical School), the open-source Hearth simulation lab, university teaching, and selected talks."
+>
+  <Navbar />
+
+  <main class="pt-[72px]">
+    <!-- =========================================================
+         OBSIDIAN: FLAGSHIP COURSE HERO & COHORT LEDGER
+         ========================================================= -->
+    <section class="bg-ink text-ink-text border-b border-ink-border bg-grid-obsidian">
+      <div class="page-gutter band-pad">
+        <div class="max-w-2xl space-y-5 pb-14 border-b border-ink-border">
+          <span class="text-kicker text-course block">03 // TEACHING, WORKSHOPS &amp; SPEAKING</span>
+          <h1 class="text-monumental text-ink-text">Teaching &amp; Speaking</h1>
+          <p class="text-base sm:text-lg md:text-xl font-light text-ink-muted leading-[1.7]">
+            Teaching social and behavioural scientists how to engineer reliable AI systems around models—and speaking on deploying, evaluating, and governing autonomous agents in practice.
+          </p>
+        </div>
+
+        <!-- Flagship Course Grid -->
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-7 min-w-0">
+            <div class="corner-frame border border-ink-border bg-[#14151A]">
+              <img
+                src="/images/teaching/course-hero.png"
+                alt="AI Engineering for Social Scientists title slide at Harvard IQSS"
+                class="w-full h-auto block"
+                loading="eager"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 min-w-0 space-y-7">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.13em]">
+                <span class="text-course">FLAGSHIP COURSE</span>
+                <span class="text-ink-subtle">COURSE SITE IN PROGRESS</span>
+              </div>
+              <h2 class="text-subhead text-ink-text">AI Engineering for Social &amp; Behavioural Scientists</h2>
+              <p class="text-base text-ink-muted leading-[1.7]">
+                Three hands-on sessions for PhD students, postdocs, and faculty moving from fragile chat prompting to reproducible multimodal collection, validated measurement, decision models, and multi-agent simulation.
+              </p>
+            </div>
+
+            <!-- Open Hairline Cohort Ledger -->
+            <div class="border-t border-b border-ink-border divide-y divide-ink-border">
+              <div class="py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle">
+                COHORT SCHEDULE
+              </div>
+              {cohorts.map((c) => (
+                <div class="py-3.5 flex items-center justify-between gap-3">
+                  <div class="flex items-baseline gap-4 min-w-0">
+                    <span class="font-mono text-[11px] text-ink-subtle flex-shrink-0">{c.date}</span>
+                    <div class="min-w-0">
+                      <div class="text-sm font-medium text-ink-text truncate">{c.institution}</div>
+                      <div class="font-mono text-[10px] text-ink-subtle">{c.mode}</div>
+                    </div>
+                  </div>
+                  <span class={`font-mono text-[10px] tracking-[0.12em] flex-shrink-0 ${c.live ? 'text-live' : 'text-course'}`}>
+                    [{c.status}]
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div class="pt-2">
+              <ObfuscatedEmail mode="outline" theme="dark" label="INQUIRE ABOUT WORKSHOPS OR TALKS" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STARK SWISS PAPER: CURRICULUM SPLIT & HEARTH
+         ========================================================= -->
+    <section class="bg-paper text-paper-text border-b border-paper-border">
+      <div class="page-gutter band-pad space-y-24 md:space-y-32">
+        <!-- Curriculum Architecture: Split 12-Col Slide + Hands-On Lab Deliverables -->
+        <div class="space-y-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-paper-border">
+            <div class="space-y-3 min-w-0">
+              <span class="text-kicker text-course block">SECTION 03.1 // COURSE ARCHITECTURE</span>
+              <h2 class="text-section text-paper-text">Three jobs for a model in research.</h2>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-[0.1em] text-paper-subtle">
+              HARVARD IQSS OVERVIEW (5 HANDS-ON LABS)
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div class="lg:col-span-7 min-w-0 border border-paper-border bg-[#F5F3EE] p-4 md:p-6">
+              <img
+                src="/images/teaching/course-arc.png"
+                alt="Three jobs for a model in your research: Reach, Collect, Measure, Simulate, Ship"
+                class="w-full h-auto block border border-paper-border/50"
+                decoding="async"
+              />
+            </div>
+
+            <div class="lg:col-span-5 min-w-0 divide-y divide-paper-border border-t border-b border-paper-border">
+              <div class="py-3.5">
+                <span class="font-mono text-[11px] uppercase tracking-[0.13em] text-paper-subtle">
+                  WHAT PARTICIPANTS BUILD IN EACH MODULE
+                </span>
+              </div>
+              {syllabusLabs.map((item) => (
+                <div class="py-4.5 flex items-baseline gap-4">
+                  <span class="font-mono text-xs text-course font-medium flex-shrink-0">{item.num}</span>
+                  <div class="min-w-0">
+                    <h3 class="text-sm font-semibold text-paper-text inline mr-2">{item.title}</h3>
+                    <span class="text-sm text-paper-muted leading-relaxed">{item.lab}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Hearth Open-Source Lab -->
+        <div id="hearth" class="space-y-12">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-paper-border">
+            <div class="space-y-3 min-w-0">
+              <span class="text-kicker text-paper-subtle block">SECTION 03.2 // OPEN-SOURCE SIMULATION LAB</span>
+              <h2 class="text-section text-paper-text">Hearth</h2>
+            </div>
+            <a
+              href="https://github.com/mblukac/hearth"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-3 px-6 py-3.5 bg-paper-text text-paper-surface hover:bg-black font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap self-start md:self-auto flex-shrink-0"
+            >
+              <span>HEARTH ON GITHUB</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div class="lg:col-span-7 min-w-0 p-4 md:p-6 bg-[#F5F3EE] border border-paper-border">
+              <img
+                src="/images/teaching/hearth-village.png"
+                alt="Hearth pixel-art village simulation showing 20 agents, inner monologue, and structured action choices"
+                class="w-full h-auto block border border-paper-border/60"
+                decoding="async"
+              />
+            </div>
+
+            <div class="lg:col-span-5 min-w-0 space-y-7">
+              <div class="space-y-4">
+                <span class="font-mono text-[11px] uppercase tracking-[0.13em] text-course block">
+                  DUAL-MODEL ARCHITECTURE — 20 AGENTS, 89 ACTIONS
+                </span>
+                <h3 class="text-subhead text-paper-text">A village where one model decides and another speaks.</h3>
+                <p class="text-base text-paper-muted leading-[1.7]">
+                  Built as a hands-on lab for the <em>Simulate</em> module. Twenty villagers live in a pixel-art town with backstories, memories, relationships, and needs—responding when you inject external shocks like a storm, a new tax, or an approaching creature.
+                </p>
+              </div>
+
+              <div class="divide-y divide-paper-border border-t border-b border-paper-border text-sm">
+                <div class="py-4">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-course block mb-1">01 DECISION LAYER</span>
+                  <span class="text-paper-text">A dedicated decision model selects each villager’s move from 89 bounded actions.</span>
+                </div>
+                <div class="py-4">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper-subtle block mb-1">02 LANGUAGE LAYER</span>
+                  <span class="text-paper-text">An LLM generates inner reflection and spoken dialogue conditioned on the chosen move.</span>
+                </div>
+                <div class="py-4">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper-subtle block mb-1">03 RULES ENGINE</span>
+                  <span class="text-paper-text">A Python simulation loop enforces time, resources, movement, and rejects illegal actions.</span>
+                </div>
+              </div>
+
+              <p class="font-mono text-[11px] text-paper-subtle border-l-2 border-paper-text pl-4">
+                NOTE: An inspectable teaching sandbox for agent architecture—not a validated model of human behaviour.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OBSIDIAN: UNIVERSITY TEACHING & SPEAKING ARCHIVE
+         ========================================================= -->
+    <section class="bg-ink text-ink-text">
+      <div class="page-gutter band-pad space-y-24 md:space-y-32">
+        <!-- University & Executive Teaching -->
+        <div>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-ink-border">
+            <div class="space-y-3 min-w-0">
+              <span class="text-kicker text-ink-subtle block">SECTION 03.3 // COURSES &amp; MENTORSHIP</span>
+              <h2 class="text-section text-ink-text">University &amp; Executive Teaching</h2>
+            </div>
+            <span class="font-mono text-xs text-ink-subtle uppercase tracking-[0.12em]">2019 — PRESENT</span>
+          </div>
+
+          <div class="divide-y divide-ink-border border-b border-ink-border">
+            {teachingHistory.map((item) => (
+              <article class={`py-9 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-baseline md:px-4 transition-colors ${
+                item.featured ? 'bg-ink-surface/80' : 'hover:bg-ink-surface/50'
+              }`}>
+                <span class={`md:col-span-2 font-mono text-xs ${item.featured ? 'text-course font-medium' : 'text-ink-subtle'}`}>
+                  {item.period}
+                </span>
+                <div class="md:col-span-8 min-w-0 space-y-2">
+                  <h3 class="text-lg font-medium text-ink-text">{item.role}</h3>
+                  {item.href ? (
+                    <a href={item.href} target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-flank hover:underline inline-block">
+                      {item.institution} ↗
+                    </a>
+                  ) : (
+                    <div class={`font-mono text-xs ${item.featured ? 'text-course' : 'text-ink-muted'}`}>
+                      {item.institution}
+                    </div>
+                  )}
+                  <p class="text-sm md:text-base text-ink-muted leading-relaxed pt-1">{item.detail}</p>
+                </div>
+                <span class="md:col-span-2 md:text-right font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
+                  {item.location}
+                </span>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <!-- Speaking Archive -->
+        <div>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-ink-border">
+            <div class="space-y-3 min-w-0">
+              <span class="text-kicker text-ink-subtle block">SECTION 03.4 // CONFERENCES &amp; INVITED TALKS</span>
+              <h2 class="text-section text-ink-text">Selected Speaking</h2>
+            </div>
+            <span class="font-mono text-xs text-ink-subtle uppercase tracking-[0.12em]">2018 — 2026</span>
+          </div>
+
+          <div class="divide-y divide-ink-border border-b border-ink-border">
+            {speaking.map((talk) => (
+              <div class="py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline hover:bg-ink-surface/50 md:px-4 transition-colors">
+                <span class={`md:col-span-2 font-mono text-xs ${talk.accent ? 'text-course font-medium' : 'text-ink-subtle'}`}>
+                  {talk.year}
+                </span>
+                <div class="md:col-span-8 min-w-0 space-y-1.5">
+                  <h3 class="text-base md:text-lg font-medium text-ink-text">
+                    {talk.href ? (
+                      <a href={talk.href} target="_blank" rel="noopener noreferrer" class="hover:text-course transition-colors">
+                        {talk.venue} <span class="font-mono text-xs text-ink-subtle">↗</span>
+                      </a>
+                    ) : (
+                      talk.venue
+                    )}
+                  </h3>
+                  <p class="text-sm md:text-base text-ink-muted">{talk.talk}</p>
+                </div>
+                <span class="md:col-span-2 md:text-right font-mono text-[11px] uppercase tracking-[0.1em] text-ink-subtle">
+                  {talk.location}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

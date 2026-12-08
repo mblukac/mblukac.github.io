@@ -1,29 +1,122 @@
 ---
 import '../styles/global.css';
-import FloatingBackground from '../components/FloatingBackground.astro';
 
 interface Props {
-	title: string;
+  title: string;
+  description?: string;
 }
 
-const { title } = Astro.props;
+const {
+  title,
+  description = 'Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and instructor of AI Engineering for Social Scientists at Harvard IQSS and MIT.'
+} = Astro.props;
+
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://mblukac.github.io').toString();
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://mblukac.github.io/#person',
+      name: 'Martin Lukac',
+      honorificSuffix: 'PhD',
+      url: 'https://mblukac.github.io/',
+      image: 'https://mblukac.github.io/images/profile_headshot.jpg',
+      jobTitle: 'Chief Technology Officer',
+      description:
+        'CTO at Flank building autonomous legal AI workflows, empirical computational social science and behavioural AI researcher, and instructor of AI Engineering for Social & Behavioural Scientists at Harvard IQSS, MIT, and Harvard Medical School.',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Flank AI',
+        url: 'https://flank.ai'
+      },
+      alumniOf: [
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'KU Leuven'
+        }
+      ],
+      affiliation: [
+        {
+          '@type': 'Organization',
+          name: 'Harvard Institute for Quantitative Social Science (IQSS)'
+        },
+        {
+          '@type': 'CollegeOrUniversity',
+          name: 'London School of Economics and Political Science (LSE)'
+        },
+        {
+          '@type': 'Organization',
+          name: 'Institute for New Economic Thinking (INET), University of Oxford'
+        }
+      ],
+      homeLocation: [
+        { '@type': 'Place', name: 'London, United Kingdom' },
+        { '@type': 'Place', name: 'Berlin, Germany' }
+      ],
+      knowsAbout: [
+        'AI Engineering',
+        'Autonomous AI Agents',
+        'Workflow Evaluation and Governance',
+        'Computational Social Science',
+        'Behavioural AI',
+        'Decision Models',
+        'Multi-Agent Simulations',
+        'Causal Inference',
+        'Speech-Based Personality Prediction',
+        'Conjoint Experimental Power Analysis'
+      ],
+      sameAs: [
+        'https://github.com/mblukac',
+        'https://linkedin.com/in/mblukac',
+        'https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en',
+        'https://orcid.org/0000-0002-1747-3168',
+        'https://flank.ai'
+      ]
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://mblukac.github.io/#website',
+      url: 'https://mblukac.github.io/',
+      name: 'Martin Lukac, PhD',
+      description,
+      publisher: {
+        '@id': 'https://mblukac.github.io/#person'
+      }
+    }
+  ]
+};
 ---
 
 <!doctype html>
 <html lang="en" class="scroll-smooth">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content="Martin Lukac - AI Practitioner-Researcher" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-	</head>
-	<body class="bg-bg-base text-text-primary antialiased font-sans overflow-x-hidden selection:bg-flank selection:text-white">
-    <FloatingBackground count={60} />
-		<slot />
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="text/markdown" title="LLM-readable profile summary" href="/llms.txt" />
+    <link rel="alternate" type="text/plain" title="Full LLM-readable dossier" href="/llms-full.txt" />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-ink text-ink-text antialiased font-sans overflow-x-hidden min-h-screen flex flex-col">
+    <slot />
+  </body>
 </html>

@@ -1,29 +1,56 @@
 ---
+import BrandMark from './BrandMark.astro';
+import ObfuscatedEmail from './ObfuscatedEmail.astro';
 ---
 
-<footer class="bg-bg-surface py-12 border-t border-border mt-auto">
-  <div class="max-w-container-standard mx-auto px-8 flex flex-col items-center gap-8">
-    <nav class="flex gap-6">
-      <a href="/#work" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Work</a>
-      <a href="/about" class="text-sm text-text-secondary hover:text-text-primary transition-colors">About</a>
-      <a href="/research" class="text-sm text-text-secondary hover:text-text-primary transition-colors">Research</a>
-    </nav>
-    <a href="https://github.com/mblukac/psysafe-ai" class="text-sm text-text-secondary hover:text-psysafe transition-colors font-medium">PsySafe</a>
+<footer class="bg-ink border-t border-ink-border text-ink-text mt-auto">
+  <div class="page-gutter">
+    <div class="grid grid-cols-1 md:grid-cols-12 border-b border-ink-border">
+      <!-- Identity Block -->
+      <div class="md:col-span-5 py-16 md:py-20 md:pr-12 md:border-r border-ink-border space-y-5">
+        <div class="flex items-center gap-3">
+          <BrandMark class="w-6 h-6 text-ink-text" />
+          <span class="text-sm font-medium uppercase tracking-[0.06em]">Martin Lukac, PhD</span>
+        </div>
+        <p class="text-sm text-ink-muted max-w-sm leading-relaxed">
+          CTO at Flank. Computational social scientist &amp; behavioural AI researcher. Instructor at Harvard IQSS, MIT, and Harvard Medical School.
+        </p>
+        <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle pt-1">
+          LONDON ↔ BERLIN
+        </p>
+      </div>
 
-    <div class="flex gap-6">
-      <a href="https://github.com/mblukac" target="_blank" rel="noopener noreferrer" class="text-text-tertiary hover:text-text-primary transition-colors">
-        GitHub
-      </a>
-      <a href="https://linkedin.com/in/mblukac" target="_blank" rel="noopener noreferrer" class="text-text-tertiary hover:text-text-primary transition-colors">
-        LinkedIn
-      </a>
-      <a href="mailto:hello@martinlukac.com" class="text-text-tertiary hover:text-text-primary transition-colors">
-        Email
-      </a>
+      <!-- Navigation Column -->
+      <div class="md:col-span-3 py-12 md:py-20 md:px-10 border-t md:border-t-0 md:border-r border-ink-border">
+        <span class="text-kicker text-ink-subtle block mb-6">Directory</span>
+        <nav class="flex flex-col gap-4">
+          <a href="/#flank" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">01 Flank &amp; Work</a>
+          <a href="/research" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">02 Research</a>
+          <a href="/teaching" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">03 Teaching &amp; Talks</a>
+          <a href="/about" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">04 About</a>
+        </nav>
+      </div>
+
+      <!-- External Channels -->
+      <div class="md:col-span-4 py-12 md:py-20 md:pl-10 border-t md:border-t-0 border-ink-border">
+        <span class="text-kicker text-ink-subtle block mb-6">Channels</span>
+        <div class="flex flex-col gap-4 items-start">
+          <a href="https://flank.ai" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-flank transition-colors">Flank AI ↗</a>
+          <a href="https://github.com/mblukac" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">GitHub ↗</a>
+          <a href="https://linkedin.com/in/mblukac" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">LinkedIn ↗</a>
+          <a href="https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">Google Scholar ↗</a>
+          <ObfuscatedEmail mode="link" theme="dark" label="Direct Email →" />
+        </div>
+      </div>
     </div>
 
-    <div class="text-text-tertiary text-sm">
-      &copy; <span id="footer-year"></span> Martin Lukac
+    <!-- Bottom Colophon -->
+    <div class="py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
+      <span>&copy; <span id="footer-year"></span> Martin Lukac</span>
+      <div class="flex flex-wrap items-center gap-5">
+        <span>Production AI, Empirical Science, Teaching</span>
+        <a href="/llms.txt" class="text-ink-muted hover:text-ink-text transition-colors">llms.txt</a>
+      </div>
     </div>
   </div>
 </footer>

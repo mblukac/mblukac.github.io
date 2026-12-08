@@ -2,154 +2,812 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import WorkScrollSection from '../components/WorkScrollSection.astro';
-import Button from '../components/Button.astro';
+import PalantirGridCanvas from '../components/PalantirGridCanvas.astro';
+import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
 
-const projects = [
+const flankCapabilities = [
   {
-    title: 'Flank',
-    description: 'Agentic legal workflows for law firms and in-house teams',
-    items: [
-      'CTO leading engineering and AI strategy for autonomous legal agents',
-      'Redesigned document review and objection handling, achieving 96% accuracy in identifying objections and flagging provisions requiring human judgment',
-      'Built fully autonomous agent handling multi-step protocols, direct counterparty communication, obstacle navigation (e.g., OOO replies), and boundary enforcement',
-      'Design evaluation systems for accuracy, auditability, and alignment with professional standards'
+    code: '01.A',
+    domain: 'AGENT SYSTEMS',
+    title: 'Production Legal Agents',
+    summary: 'Architected multi-step agents executing end-to-end legal workflows in production.',
+    points: [
+      'Contract redlining, objection handling & drafting',
+      'Direct counterparty comms & edge-case recovery',
+      'Enterprise legal intake & system integrations'
     ],
-    status: 'In production',
-    href: 'https://flank.ai',
-    variant: 'flank' as const
+    tags: ['Python', 'TypeScript', 'Node.js', 'Agent Orchestration']
   },
   {
-    title: 'Sentra',
-    description: 'AI mental health companion for veterans and first responders',
-    items: [
-      'Co-founded and built first prototype for AI-powered mental health companion in crisis-adjacent populations',
-      'Pilot results: 82% of participants rated responses as highly relevant; 64% reported immediate stress relief; zero cases of increased anxiety',
-      'Implemented suicide intent detection with immediate human handoff protocol',
-      'Developed fully personalized conversational system with user-based knowledge graph guided by latest PTSD research',
-      'Partner with Wounded Warrior Project and UK Ministry of Defence'
+    code: '01.B',
+    domain: 'EVALS & GOVERNANCE',
+    title: 'Workflow Evals & Autonomy Boundaries',
+    summary: 'Calibrated autonomous execution vs. human escalation with counsel and product.',
+    points: [
+      'End-to-end eval suites anchored to legal standards',
+      'Explicit escalation gates for high-judgment clauses',
+      'Full execution auditability & traceability'
     ],
-    status: 'Pilot',
-    href: 'https://getsentra.ai',
-    variant: 'sentra' as const
+    tags: ['E2E Evals', 'Human-in-the-Loop', 'Audit Trails']
   },
   {
-    title: 'PsySafe',
-    description: 'Open toolkit for mental health crisis response in chatbots',
-    items: [
-      'Risk detection patterns and escalation protocols for mental health crises',
-      'Policy templates for harm reduction and refusal behaviors',
-      'Ethics-based initiative exploring LLM-based detectors for mental health risk and ethical response pathways',
-      'Used by practitioners building crisis-sensitive AI systems'
+    code: '01.C',
+    domain: 'TECHNICAL LEADERSHIP',
+    title: 'Engineering Strategy & Scale',
+    summary: 'Scaled engineering and AI execution from AI Lead to CTO across Berlin & London.',
+    points: [
+      'Technical architecture & AI roadmap ownership',
+      'Engineering hiring & team scaling',
+      'Enterprise security, compliance & due diligence'
     ],
-    status: 'Open source',
-    href: 'https://github.com/mblukac/psysafe-ai',
-    variant: 'psysafe' as const
+    tags: ['Architecture', 'Hiring', 'Security', 'Due Diligence']
   }
 ];
 
-const writing = [
+const flankPipeline = [
+  { step: '01', label: 'Legal Intake & Docs', sub: 'Contracts, playbooks, threads' },
+  { step: '02', label: 'Agentic Execution', sub: 'Python / TS — redline & draft' },
+  { step: '03', label: 'Workflow Evals', sub: 'Counsel-calibrated checks' }
+];
+
+const researchDossier = [
   {
-    title: 'Why LLM Applications Fail in Production',
-    meta: 'LinkedIn · Oct 2024',
-    summary: "Most AI reliability problems aren't about the model—they're about unclear requirements and missing eval harnesses.",
-    href: '#'
+    id: 'teams',
+    index: '01',
+    shortTitle: 'Teams in Silico',
+    tag: 'MULTI-AGENT SIMULATION — w/ KAI KRAUTTER (HBS)',
+    status: 'WORKING PAPER (2026)',
+    title: 'Teams in Silico: Multi-Agent LLM Teams vs. Human Team Science',
+    image: '/images/research/teams-in-silico.png',
+    imageBg: 'bg-[#F5F3EE]',
+    imageAlt: 'Teams in Silico simulation pipeline and experimental design across three-member Big Five team profiles',
+    question:
+      'Can multi-agent LLM teams assigned validated Big Five personality profiles reproduce established human team-science findings across hundreds of teams and thousands of multi-round discussions?',
+    takeaway:
+      'Across five models, simulated teams reliably recover directional theory checks—including key null effects—while matching human effect sizes only selectively; a teammate-blind control isolates what actually stems from inter-agent interaction.'
   },
   {
-    title: 'The Ethics of Crisis Response in AI',
-    meta: 'Medium · Sep 2024',
-    summary: 'How to design refusal behaviors that don\'t abandon the user in their moment of need.',
-    href: '#'
+    id: 'forecast',
+    index: '02',
+    shortTitle: 'Forecasting Human Choice Shares',
+    tag: 'DECISION MODELS — TARGET: TMLR',
+    status: 'WORKING DRAFT (31 MODELS)',
+    title: 'Forecasting Human Choice Shares with Decision Models',
+    image: '/images/research/forecast-calibration.png',
+    imageBg: 'bg-white',
+    imageAlt: 'Predicted versus observed human choice shares and binned calibration plot',
+    question:
+      'How accurately do 25 dedicated decision-model APIs and 6 general-purpose chat LLMs forecast empirical human choice shares across strategic games, lotteries, and delayed payments?',
+    takeaway:
+      'Leading decision models beat chat LLMs and simple cross-fitted behavioural baselines on all three tasks, yet systematically understate preference strength on risky and intertemporal choices—and some swing sharply when option order is reversed.'
+  },
+  {
+    id: 'passion',
+    index: '03',
+    shortTitle: 'Passion or Pretense?',
+    tag: 'MULTIMODAL VOICE & TEXT — w/ KAI KRAUTTER (HBS)',
+    status: 'WORKING DRAFT — TARGET: JCSS',
+    title: 'Passion or Pretense? Authentic Passion as an Interpersonal Signal',
+    image: '/images/research/passion-framework.png',
+    imageBg: 'bg-white',
+    imageAlt: 'Conceptual diagram of experienced, expressed, and perceived passion across language and voice',
+    question:
+      'Can multimodal models distinguish genuine passion from performed passion in speech—and does inferred authenticity predict real-world investor commitments in founder pitches?',
+    takeaway:
+      'Genuine passion appears more in meaning-oriented, communal language than in vocal volume—faking sounds louder and less stable, and extraverts are often misread as performing. Applied unchanged to The Pitch, predicted authentic passion correlates with real investor commitments.'
+  },
+  {
+    id: 'triage',
+    index: '04',
+    shortTitle: 'Who Gets a Ticket & Who Goes First?',
+    tag: 'OPERATIONAL TRIAGE — TARGET: JORS',
+    status: 'WORKING DRAFT (QUEUE SIMULATION)',
+    title: 'Who gets a ticket and who goes first? AI decision models for mental health triage',
+    image: '/images/research/triage-heatmaps.png',
+    imageBg: 'bg-white',
+    imageAlt: 'Contour heat plots comparing timely clinical review across admission thresholds, queue overtaking leads, and arrival rates',
+    question:
+      'Under realistic crisis-service arrival patterns and fixed human reviewer hours, what drives timely access to clinical review: who enters the queue or how the queue is ordered?',
+    takeaway:
+      'When reviewer capacity is scarce, admission thresholds typically move timely access far more than queue priority. Offline ranking does not guarantee timely mid-chat alerts, and score-based priority can lift average access while delaying high-risk self-harm cases.'
+  }
+];
+
+const featuredPublications = [
+  {
+    year: '2026',
+    venue: 'Encyclopedia of Measurement',
+    title: 'Web-based surveys',
+    href: 'https://www.sciencedirect.com/science/chapter/referencework/abs/pii/B9780443266294000848?via%3Dihub'
+  },
+  {
+    year: '2025',
+    venue: 'Politics in Central Europe',
+    title: 'Personality traits, institutional & interpersonal trust',
+    href: 'https://www.politicsincentraleurope.eu/images/_PCE/2025/PCE_21-3/Ciganekova_et_al_PCE_21_2025_3.pdf'
+  },
+  {
+    year: '2024',
+    venue: 'Nature Scientific Reports',
+    title: 'Speech-based personality prediction via deep learning',
+    href: 'https://www.nature.com/articles/s41598-024-81047-0'
+  },
+  {
+    year: '2021',
+    venue: 'J. Computational Social Science',
+    title: 'Reputation systems in online labor markets (ABM)',
+    href: 'https://link.springer.com/article/10.1007/s42001-020-00072-x'
+  }
+];
+
+const courseCohorts = [
+  { date: 'NOV 2026', institution: 'Harvard IQSS', status: 'DELIVERED', active: true },
+  { date: 'FEB 2027', institution: 'MIT', status: 'UPCOMING', active: false },
+  { date: 'FEB 2027', institution: 'Harvard Medical School', status: 'UPCOMING', active: false }
+];
+
+const courseStages = ['01 REACH', '02 COLLECT', '03 MEASURE', '04 SIMULATE', '05 SHIP'];
+
+const axioms = [
+  {
+    num: '01',
+    claim: 'AI engineering isn’t training models.',
+    note: 'It is building reliable schemas, pipelines, boundaries, and evaluations around them.'
+  },
+  {
+    num: '02',
+    claim: 'Recovering the nulls matters as much as the hits.',
+    note: 'A simulation or eval harness that confirms every hypothesis teaches you nothing.'
+  },
+  {
+    num: '03',
+    claim: 'Offline rankings don’t clear real queues.',
+    note: 'In legal workflows and crisis triage alike, operational constraints decide real-world impact.'
+  },
+  {
+    num: '04',
+    claim: 'Don’t throw papers over the wall.',
+    note: 'Ship interactive tools, simulation sandboxes, and reproducible code people actually use.'
   }
 ];
 ---
 
-<Layout title="Martin Lukac - AI Practitioner-Researcher">
+<Layout
+  title="Martin Lukac, PhD — CTO at Flank, Researcher & Instructor"
+  description="Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and instructor of AI Engineering for Social Scientists at Harvard IQSS and MIT."
+>
   <Navbar />
-  
-  <main>
-    <!-- Hero Section -->
-    <section class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden" data-particle-color="#4A90E2" data-particle-speed="0.5">
-      <div class="max-w-container mx-auto px-4 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <!-- Main Content - Centered -->
-          <div class="lg:col-span-7 flex flex-col gap-6">
-            <h1 class="text-display text-text-primary">
-              Building <span class="text-flank">AI Agency</span> <br />
-              in <span class="text-sentra">High-Stakes</span> Domains
+
+  <main class="pt-[72px]">
+    <!-- =========================================================
+         BAND 00: MONUMENTAL OBSIDIAN HERO
+         ========================================================= -->
+    <section class="relative bg-ink text-ink-text overflow-hidden border-b border-ink-border">
+      <PalantirGridCanvas />
+
+      <!-- Top Operational Telemetry Bar -->
+      <div class="relative z-10 border-b border-ink-border">
+        <div class="page-gutter py-3.5 flex items-center justify-between gap-4 text-kicker text-ink-subtle">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-1.5 h-1.5 bg-live inline-block signal-dot flex-shrink-0"></span>
+            <span class="text-ink-text truncate">CTO @ FLANK</span>
+            <span class="hidden md:inline text-ink-border-strong">/</span>
+            <span class="hidden md:inline truncate">COMPUTATIONAL SOCIAL SCIENTIST</span>
+          </div>
+          <div class="flex items-center gap-3 flex-shrink-0">
+            <span>LONDON ↔ BERLIN</span>
+            <span class="hidden xl:inline text-ink-border-strong">|</span>
+            <span class="hidden xl:inline text-ink-muted">HARVARD IQSS / MIT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Hero Grid (generous Palantir vertical air) -->
+      <div class="relative z-10 page-gutter py-20 md:py-28 lg:py-36">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
+          <!-- Left: Monumental Headline & Thesis -->
+          <div class="lg:col-span-7 min-w-0 space-y-9">
+            <h1 class="text-monumental text-ink-text">
+              Production AI systems.<br />
+              <span class="text-ink-muted">Empirical human science.</span>
             </h1>
-            <p class="text-body-large text-text-secondary max-w-2xl leading-relaxed">
-              I bridge the gap between research and production. Currently deploying autonomous agents in legal tech and mental healthcare.
+
+            <p class="text-base sm:text-lg md:text-xl font-light text-ink-muted max-w-xl leading-[1.7]">
+              CTO at <a href="#flank" class="text-ink-text border-b border-flank hover:text-flank transition-colors">Flank</a> building autonomous legal agents, empirical researcher studying how AI forecasts and simulates human behaviour, and instructor of <a href="#teaching" class="text-ink-text border-b border-course hover:text-course transition-colors">AI Engineering for Social Scientists</a> at Harvard and MIT.
             </p>
-            
-            <div class="flex flex-wrap gap-4 mt-4">
-              <Button href="/about" variant="primary">About Me</Button>
-              <Button href="/research" variant="secondary">Research</Button>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a
+                href="#flank"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-ink-text text-ink hover:bg-white font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              >
+                <span>01 Flank</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                href="#research"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 border border-ink-border-strong text-ink-text hover:bg-ink-elevated font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              >
+                <span>02 Research</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#teaching"
+                class="inline-flex items-center gap-2.5 px-5 py-3.5 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              >
+                <span>03 Teaching</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
 
-          <!-- Profile Photo - Right Side -->
-          <div class="lg:col-span-5 flex justify-center lg:justify-end">
-            <div class="relative group w-64 md:w-80 lg:w-full max-w-md">
-              <!-- Subtle glow effect -->
-              <div class="absolute -inset-6 bg-gradient-to-br from-flank/10 via-sentra/10 to-psysafe/10 blur-3xl opacity-50 group-hover:opacity-70 transition-opacity duration-700"></div>
-              
-              <!-- Photo -->
-              <div class="relative aspect-[4/5] overflow-hidden rounded-3xl shadow-2xl">
-                <img 
-                  src="/images/profile_headshot.jpg" 
-                  alt="Martin Lukac, PhD" 
-                  class="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 transition-all duration-700 ease-out group-hover:scale-[1.02]"
+          <!-- Right: Editorial Portrait Frame -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="corner-frame border border-ink-border bg-ink-surface max-w-lg lg:max-w-none mx-auto">
+              <div class="aspect-[4/3] overflow-hidden relative bg-ink">
+                <img
+                  src="/images/photos/IMG_1646 (1).jpg"
+                  alt="Martin Lukac on a train between London and Berlin"
+                  class="w-full h-full object-cover object-[65%_30%] contrast-[1.04] saturate-[0.9] hover:saturate-100 transition-all duration-700"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent pointer-events-none"></div>
+              </div>
+              <div class="px-4 py-3 border-t border-ink-border flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.09em] whitespace-nowrap">
+                <span class="text-ink-text">M. LUKAC, PhD</span>
+                <span class="text-ink-subtle">BUILD / MEASURE / TEACH</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Track Strip -->
+      <div class="relative z-10 border-t border-ink-border bg-ink/88 backdrop-blur-sm">
+        <div class="page-gutter grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ink-border">
+          <a href="#flank" class="group py-8 md:py-10 md:pr-12 flex flex-col gap-3 hover:opacity-100 transition-opacity min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-kicker text-flank">01 // ENGINEERING &amp; LEADERSHIP</span>
+              <span class="font-mono text-xs text-ink-subtle group-hover:text-ink-text group-hover:translate-x-1 transition-all">→</span>
+            </div>
+            <p class="text-sm sm:text-base text-ink-text font-medium leading-relaxed">
+              CTO at Flank AI <span class="text-ink-muted font-normal">— Autonomous legal agents, workflow evals, enterprise governance</span>
+            </p>
+            <p class="font-mono text-[11px] text-ink-subtle uppercase tracking-[0.08em]">
+              PREV: GRADIENT LABS, KOIOS AI, QUANTCO
+            </p>
+          </a>
+
+          <a href="#research" class="group py-8 md:py-10 md:pl-12 flex flex-col gap-3 hover:opacity-100 transition-opacity min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-kicker text-course">02 // RESEARCH &amp; TEACHING</span>
+              <span class="font-mono text-xs text-ink-subtle group-hover:text-ink-text group-hover:translate-x-1 transition-all">→</span>
+            </div>
+            <p class="text-sm sm:text-base text-ink-text font-medium leading-relaxed">
+              Computational Social Science <span class="text-ink-muted font-normal">— Simulations, decision models, voice &amp; triage (Harvard / MIT)</span>
+            </p>
+            <p class="font-mono text-[11px] text-ink-subtle uppercase tracking-[0.08em]">
+              PREV: LSE FELLOW, OXFORD INET, KU LEUVEN PhD
+            </p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAND 01: FLANK AI — FOREFRONT PLATFORM DOSSIER (OPEN & AIRY)
+         ========================================================= -->
+    <section id="flank" class="bg-ink-surface text-ink-text border-b border-ink-border">
+      <div class="page-gutter band-pad">
+        <!-- Section Kicker & External Link -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-ink-border">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-kicker text-flank">01 // PRODUCTION SYSTEMS — FOREFRONT</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 border border-live/40 bg-live/10 font-mono text-[10px] uppercase tracking-[0.14em] text-live">
+              <span class="w-1.5 h-1.5 bg-live signal-dot"></span>
+              IN PRODUCTION
+            </span>
+          </div>
+          <a
+            href="https://flank.ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-text border border-ink-border-strong px-5 py-2.5 hover:bg-ink-text hover:text-ink transition-colors whitespace-nowrap"
+          >
+            <span>FLANK.AI</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Monumental Flank Header Split -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 py-14 md:py-16 items-end">
+          <div class="lg:col-span-7 min-w-0 space-y-6">
+            <div class="flex items-center gap-4">
+              <img src="/683c566ff5908465c8f6c6f0_slack logo (1).svg" alt="Flank logo" class="w-9 h-9 md:w-10 md:h-10 flex-shrink-0" />
+              <h2 class="text-section text-ink-text leading-none">Flank</h2>
+            </div>
+            <p class="text-lg md:text-2xl font-light text-ink-muted leading-relaxed max-w-xl">
+              Autonomous legal agents engineered for enterprise in-house teams—where every redline, objection, and escalation requires precision and auditability.
+            </p>
+          </div>
+
+          <!-- Clean Unboxed Progression Strip (no box-in-box nesting!) -->
+          <div class="lg:col-span-5 min-w-0 space-y-3">
+            <span class="text-kicker text-ink-subtle block">ROLE PROGRESSION // BERLIN &amp; LONDON</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 border-t border-b border-ink-border divide-y sm:divide-y-0 sm:divide-x divide-ink-border">
+              <div class="py-4 sm:pr-4">
+                <span class="font-mono text-[10px] text-ink-subtle block mb-1">JUN 2025</span>
+                <span class="text-sm font-medium text-ink-muted block">AI Lead</span>
+              </div>
+              <div class="py-4 sm:px-4">
+                <span class="font-mono text-[10px] text-ink-subtle block mb-1">JAN 2026</span>
+                <span class="text-sm font-medium text-ink-muted block">Head of Eng &amp; AI</span>
+              </div>
+              <div class="py-4 sm:pl-4 border-t-2 sm:border-t-2 border-t-flank">
+                <span class="font-mono text-[10px] text-flank block mb-1">MAR 2026 – NOW</span>
+                <span class="text-sm font-semibold text-ink-text block">CTO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flank Operational Architecture Diagram -->
+        <div class="border border-ink-border bg-ink p-7 md:p-10">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <span class="text-kicker text-ink-text">FLANK OPERATIONAL ARCHITECTURE</span>
+            <span class="font-mono text-[11px] text-ink-subtle">BOUNDED LEGAL AUTONOMY — PYTHON &amp; TYPESCRIPT</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 items-stretch">
+            {flankPipeline.map((node) => (
+              <div class="flex items-stretch min-w-0">
+                <div class="flex-1 min-w-0 border border-ink-border bg-ink-surface p-5 flex flex-col justify-between gap-3">
+                  <span class="font-mono text-[11px] text-ink-subtle">STAGE {node.step}</span>
+                  <span class="text-sm font-medium text-ink-text">{node.label}</span>
+                  <span class="font-mono text-[11px] text-ink-muted">{node.sub}</span>
+                </div>
+                <div class="hidden lg:flex items-center px-3 text-ink-subtle font-mono text-xs select-none" aria-hidden="true">
+                  →
+                </div>
+              </div>
+            ))}
+
+            <!-- Stage 04: Branching Decision Boundary -->
+            <div class="flex items-stretch min-w-0">
+              <div class="flex-1 min-w-0 border border-flank/60 bg-flank/8 p-5 flex flex-col justify-between gap-3">
+                <span class="font-mono text-[11px] text-flank">STAGE 04 // GATE</span>
+                <span class="text-sm font-medium text-ink-text">Decision Boundary</span>
+                <div class="pt-1 space-y-1.5 font-mono text-[10px] uppercase tracking-[0.08em]">
+                  <div class="flex items-center gap-2 text-live">
+                    <span class="w-1.5 h-1.5 bg-live inline-block flex-shrink-0"></span>
+                    <span>Autonomous Resolution</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-ink-muted">
+                    <span class="text-flank flex-shrink-0">↗</span>
+                    <span>Lawyer Escalation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scannable Technical Skill Modules (01.A / 01.B / 01.C) -->
+        <div class="mt-14 pt-12 border-t border-ink-border grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-14">
+          {flankCapabilities.map((cap) => (
+            <div class="flex flex-col justify-between gap-6 min-w-0">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between gap-2 font-mono text-[11px] tracking-[0.12em]">
+                  <span class="text-flank">{cap.code}</span>
+                  <span class="text-ink-subtle">{cap.domain}</span>
+                </div>
+
+                <h3 class="text-lg font-medium text-ink-text">{cap.title}</h3>
+
+                <p class="text-sm text-ink-muted leading-relaxed">{cap.summary}</p>
+
+                <ul class="space-y-2.5 pt-2 border-t border-ink-border">
+                  {cap.points.map((pt) => (
+                    <li class="flex items-start gap-2.5 text-sm text-ink-text/90 leading-snug">
+                      <span class="font-mono text-flank text-xs mt-0.5 flex-shrink-0" aria-hidden="true">—</span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                {cap.tags.map((tag) => (
+                  <span class="px-2.5 py-1 bg-ink border border-ink-border font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAND 02: INTERACTIVE RESEARCH DOSSIER (STARK SWISS PAPER)
+         ========================================================= -->
+    <section id="research" class="bg-paper text-paper-text border-b border-paper-border">
+      <div class="page-gutter band-pad">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-paper-border">
+          <div class="space-y-4 max-w-2xl min-w-0">
+            <span class="text-kicker text-paper-subtle block">02 // EMPIRICAL RESEARCH — 4 ACTIVE WORKING PAPERS</span>
+            <h2 class="text-section text-paper-text">
+              Auditing how AI forecasts, simulates, and triages human behaviour.
+            </h2>
+          </div>
+          <a
+            href="/research"
+            class="inline-flex items-center gap-3 px-6 py-3.5 bg-paper-text text-paper-surface hover:bg-black font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap self-start md:self-auto flex-shrink-0"
+          >
+            <span>Full Research Archive</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <!-- Palantir-Style Interactive Master–Detail Research Stage -->
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 border border-paper-border bg-paper-surface" data-research-explorer>
+          <!-- Left: Interactive Paper Selector Stack -->
+          <div class="lg:col-span-5 min-w-0 divide-y divide-paper-border border-b lg:border-b-0 lg:border-r border-paper-border flex flex-col" role="tablist" aria-label="Active working papers">
+            {researchDossier.map((paper, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tab-${paper.id}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`panel-${paper.id}`}
+                data-research-tab={paper.id}
+                class={`text-left p-6 md:p-8 flex-1 flex flex-col justify-between gap-3.5 transition-colors cursor-pointer min-w-0 ${
+                  idx === 0
+                    ? 'bg-ink text-ink-text'
+                    : 'bg-paper text-paper-text hover:bg-paper-elevated'
+                }`}
+              >
+                <div class="flex items-center justify-between gap-2 w-full">
+                  <span class={`font-mono text-[11px] tracking-[0.13em] ${idx === 0 ? 'text-ink-subtle' : 'text-paper-subtle'}`} data-tab-index>
+                    {paper.index} // WORKING PAPER
+                  </span>
+                  <span class={`font-mono text-xs ${idx === 0 ? 'text-ink-text' : 'text-paper-subtle'}`} data-tab-arrow aria-hidden="true">
+                    {idx === 0 ? '●' : '→'}
+                  </span>
+                </div>
+                <div>
+                  <h3 class="text-base md:text-lg font-medium leading-snug mb-1.5">{paper.shortTitle}</h3>
+                  <p class={`font-mono text-[10px] uppercase tracking-[0.1em] ${idx === 0 ? 'text-ink-muted' : 'text-paper-subtle'}`} data-tab-tag>
+                    {paper.tag}
+                  </p>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <!-- Right: Stark Paper Visual Exhibition Stage -->
+          <div class="lg:col-span-7 min-w-0 bg-paper-surface p-7 md:p-11 flex flex-col">
+            {researchDossier.map((paper, idx) => (
+              <article
+                id={`panel-${paper.id}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${paper.id}`}
+                data-research-panel={paper.id}
+                class={idx === 0 ? 'flex flex-col gap-7 h-full justify-between' : 'hidden flex-col gap-7 h-full justify-between'}
+              >
+                <div class="space-y-2">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.13em] text-course block">
+                    {paper.status}
+                  </span>
+                  <h3 class="text-subhead text-paper-text">{paper.title}</h3>
+                </div>
+
+                <!-- Fixed-height native exhibition plate -->
+                <div class={`corner-frame corner-frame-light border border-paper-border p-4 md:p-6 flex items-center justify-center h-[240px] sm:h-[300px] ${paper.imageBg}`}>
+                  <img
+                    src={paper.image}
+                    alt={paper.imageAlt}
+                    class="max-w-full max-h-full w-auto h-auto object-contain"
+                    decoding="async"
+                  />
+                </div>
+
+                <div class="space-y-5">
+                  <p class="text-sm md:text-base text-paper-muted leading-relaxed">
+                    {paper.question}
+                  </p>
+                  <div class="border-l-2 border-paper-text pl-5 py-2.5 bg-paper/75">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-paper-subtle block mb-1.5">
+                      HIGH-LEVEL FINDING
+                    </span>
+                    <p class="text-sm text-paper-text leading-relaxed">
+                      {paper.takeaway}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <!-- Open Peer-Reviewed Record Row -->
+        <div class="mt-16 pt-10 border-t border-paper-border">
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <span class="text-kicker text-paper-subtle">SELECTED PEER-REVIEWED RECORD (8 PUBLICATIONS, 4 PREPRINTS, SHINY TOOL)</span>
+            <a href="/research#publications" class="font-mono text-xs uppercase tracking-[0.12em] text-paper-text hover:underline whitespace-nowrap">
+              View All 8 Publications →
+            </a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+            {featuredPublications.map((pub) => (
+              <a
+                href={pub.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pt-5 border-t border-paper-border flex flex-col justify-between gap-4 hover:border-paper-text transition-colors group min-w-0"
+              >
+                <div class="flex items-center justify-between font-mono text-[11px] text-paper-subtle">
+                  <span>{pub.year}</span>
+                  <span class="group-hover:translate-x-0.5 transition-transform">↗</span>
+                </div>
+                <p class="text-sm md:text-base font-medium text-paper-text leading-snug">{pub.title}</p>
+                <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-paper-subtle">{pub.venue}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BAND 03: AI ENGINEERING COURSE & HEARTH (OBSIDIAN)
+         ========================================================= -->
+    <section id="teaching" class="bg-ink text-ink-text border-b border-ink-border">
+      <div class="page-gutter band-pad">
+        <!-- Header + Cohort Schedule Ledger -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-14 border-b border-ink-border items-end">
+          <div class="lg:col-span-7 min-w-0 space-y-5">
+            <span class="text-kicker text-course block">03 // TEACHING &amp; OPEN LABS</span>
+            <h2 class="text-section text-ink-text">
+              AI Engineering for Social &amp; Behavioural Scientists
+            </h2>
+            <p class="text-base md:text-lg font-light text-ink-muted max-w-xl leading-relaxed">
+              A three-session applied course taking empirical researchers from ad-hoc prompting to validated measurement pipelines, decision models, and multi-agent simulations.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 min-w-0">
+            <div class="border-t border-b border-ink-border divide-y divide-ink-border">
+              <div class="py-3 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.13em] text-ink-subtle">
+                <span>COHORT SCHEDULE</span>
+                <span>COURSE SITE IN PROGRESS</span>
+              </div>
+              {courseCohorts.map((c) => (
+                <div class="py-3.5 flex items-center justify-between gap-3">
+                  <div class="flex items-baseline gap-4 min-w-0">
+                    <span class="font-mono text-[11px] text-ink-subtle flex-shrink-0">{c.date}</span>
+                    <span class="text-sm font-medium text-ink-text truncate">{c.institution}</span>
+                  </div>
+                  <span class={`font-mono text-[10px] tracking-[0.12em] flex-shrink-0 ${c.active ? 'text-live' : 'text-course'}`}>
+                    [{c.status}]
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Twin Open Exhibition Columns: Course Deck + Hearth Sandbox -->
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+          <!-- Left: Harvard IQSS Deck -->
+          <div class="lg:col-span-6 min-w-0 flex flex-col justify-between gap-7">
+            <div class="space-y-6">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span class="text-course">CURRICULUM // 5 STAGES</span>
+                <span class="text-ink-subtle">HARVARD IQSS DECK</span>
+              </div>
+
+              <div class="corner-frame border border-ink-border bg-[#14151A] aspect-[16/9] overflow-hidden flex items-center justify-center">
+                <img
+                  src="/images/teaching/course-hero.png"
+                  alt="AI Engineering for Social Scientists title slide at Harvard IQSS"
+                  class="w-full h-full object-cover block"
+                  decoding="async"
                 />
               </div>
+
+              <p class="text-sm md:text-base text-ink-muted leading-relaxed">
+                <strong class="text-ink-text font-medium">Building reliable systems around models—not training one.</strong> Hands-on labs move cleanly through five operational stages:
+              </p>
+
+              <div class="flex flex-wrap gap-2">
+                {courseStages.map((stage) => (
+                  <span class="px-3 py-1.5 bg-ink-surface border border-ink-border font-mono text-[10px] tracking-[0.1em] text-ink-text">
+                    {stage}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-ink-border">
+              <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle">ALSO TAUGHT AT LSE &amp; MAX PLANCK</span>
+              <a
+                href="/teaching"
+                class="font-mono text-xs uppercase tracking-[0.12em] text-ink-text hover:text-course transition-colors whitespace-nowrap"
+              >
+                Course &amp; Talks →
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Hearth Village Sandbox -->
+          <div class="lg:col-span-6 min-w-0 flex flex-col justify-between gap-7">
+            <div class="space-y-6">
+              <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span class="text-live">OPEN-SOURCE LAB // HEARTH</span>
+                <span class="text-ink-subtle">20 AGENTS, 89 ACTIONS</span>
+              </div>
+
+              <div class="border border-ink-border bg-[#F5F3EE] aspect-[16/9] overflow-hidden flex items-center justify-center">
+                <img
+                  src="/images/teaching/hearth-village.png"
+                  alt="Hearth pixel-art 20-agent village simulation sandbox"
+                  class="w-full h-full object-contain block"
+                  decoding="async"
+                />
+              </div>
+
+              <p class="text-sm md:text-base text-ink-muted leading-relaxed">
+                <strong class="text-ink-text font-medium">A village where one model decides and another speaks.</strong> A decision model selects each villager’s action, an LLM writes inner reflection and speech, and a Python engine enforces world rules and shocks.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-ink-border">
+              <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle">SANDBOX — NOT A VALIDATED MODEL</span>
+              <a
+                href="https://github.com/mblukac/hearth"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs uppercase tracking-[0.12em] text-ink-text hover:text-live transition-colors whitespace-nowrap"
+              >
+                GitHub Repo ↗
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Introduction -->
-    <section class="section-padding px-4" data-particle-color="#6B7785" data-particle-speed="0.2">
-      <div class="max-w-container-narrow mx-auto">
-        <p class="text-h3 text-text-primary leading-relaxed">
-          I am an AI practitioner-researcher based between London and Berlin. My work focuses on <span class="text-flank font-medium border-b-2 border-flank/30">reliability</span> and <span class="text-sentra font-medium border-b-2 border-sentra/30">safety</span> in agentic systems.
-        </p>
-        <p class="text-body-large text-text-secondary mt-8 leading-relaxed">
-          Previously at <a href="https://gradient-labs.ai/" class="text-gradient font-medium hover:underline">Gradient Labs</a> and <a href="https://quantco.com" class="text-text-primary font-medium hover:underline">QuantCo</a>. I combine engineering rigor with a background in computational social science to build systems that work in the real world, not just benchmarks.
-        </p>
+    <!-- =========================================================
+         BAND 04: PERSONALITY & OPERATING AXIOMS (STARK SWISS PAPER)
+         ========================================================= -->
+    <section class="bg-paper text-paper-text border-b border-paper-border">
+      <div class="page-gutter band-pad">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
+          <!-- Left: Balanced Square Personality Portrait -->
+          <div class="lg:col-span-5 min-w-0">
+            <span class="text-kicker text-paper-subtle block mb-6">04 // PERSPECTIVE &amp; PERSONA</span>
+            <div class="corner-frame corner-frame-light border border-paper-border bg-paper-surface max-w-lg lg:max-w-none mx-auto">
+              <div class="aspect-square overflow-hidden">
+                <img
+                  src="/images/profile_headshot.jpg"
+                  alt="Martin Lukac reading Michael Strevens' The Knowledge Machine"
+                  class="w-full h-full object-cover object-[50%_18%]"
+                  decoding="async"
+                />
+              </div>
+              <div class="p-5 border-t border-paper-border space-y-1 font-mono text-[11px] uppercase tracking-[0.09em]">
+                <div class="text-paper-text">READING: STREVENS — THE KNOWLEDGE MACHINE</div>
+                <div class="text-paper-subtle">LONDON ↔ BERLIN / PhD KU LEUVEN / EX-LSE &amp; OXFORD</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Human Voice + Open Hairline Operating Axioms -->
+          <div class="lg:col-span-7 min-w-0 lg:pt-10 space-y-12">
+            <div class="space-y-6">
+              <h2 class="text-section text-paper-text">
+                I like systems that survive contact with reality.
+              </h2>
+              <p class="text-base md:text-lg text-paper-muted leading-[1.75]">
+                My route into AI engineering wasn’t straight through a single lab or a single startup. It came from studying how messy human institutions actually work—labour markets, survey experiments, welfare queues, small teams—and seeing how quickly brittle AI demos break the moment real counsel, clinicians, or customers touch them.
+              </p>
+              <p class="text-base text-paper-muted leading-[1.75]">
+                Shipping production agents as a CTO makes my empirical research sharper; auditing simulations and teaching at Harvard and MIT keeps my engineering honest.
+              </p>
+            </div>
+
+            <!-- Open 2x2 Hairline Axioms (zero heavy card boxes!) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 pt-10 border-t border-paper-border">
+              {axioms.map((ax) => (
+                <div class="space-y-2.5 min-w-0">
+                  <span class="font-mono text-[11px] text-course tracking-[0.13em] block">AXIOM {ax.num}</span>
+                  <h3 class="text-base font-semibold text-paper-text leading-snug">{ax.claim}</h3>
+                  <p class="text-sm text-paper-muted leading-relaxed">{ax.note}</p>
+                </div>
+              ))}
+            </div>
+
+            <div class="pt-2">
+              <a
+                href="/about"
+                class="inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.12em] text-paper-text border-b border-paper-text pb-1.5 hover:opacity-70 transition-opacity"
+              >
+                <span>Full Background, Career Track &amp; Education</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Current Work (Sticky Scroll) -->
-    <div id="work">
-      <WorkScrollSection projects={projects} />
-    </div>
-
-    <!-- Contact Section -->
-    <section class="section-padding px-4">
-      <div class="max-w-4xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div class="order-2 md:order-1 h-full">
-            <img src="/images/photos/IMG_1090.jpg" alt="Martin Lukac" class="w-full h-full object-cover object-center rounded-2xl shadow-2xl" />
+    <!-- =========================================================
+         BAND 05: DIRECT CONTACT (OBSIDIAN CLOSING DOSSIER)
+         ========================================================= -->
+    <section id="contact" class="bg-ink text-ink-text">
+      <div class="page-gutter band-pad">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-center">
+          <div class="lg:col-span-5 min-w-0">
+            <div class="corner-frame border border-ink-border bg-ink-surface max-w-md lg:max-w-none mx-auto group">
+              <div class="aspect-[5/4] overflow-hidden relative bg-ink">
+                <img
+                  src="/images/photos/IMG_1090.jpg"
+                  alt="Martin Lukac working on a laptop"
+                  class="w-full h-full object-cover object-[50%_36%] grayscale contrast-[1.22] brightness-[0.84] scale-[1.02] group-hover:brightness-[0.94] group-hover:scale-[1.04] transition-all duration-700 ease-out"
+                  decoding="async"
+                />
+                <!-- Subtle dark editorial vignette & bottom fade into obsidian -->
+                <div
+                  class="absolute inset-0 pointer-events-none"
+                  style="background: radial-gradient(circle at 52% 38%, transparent 32%, rgba(5, 6, 8, 0.58) 100%), linear-gradient(to top, rgba(5, 6, 8, 0.78) 0%, rgba(5, 6, 8, 0.12) 38%, transparent 65%);"
+                ></div>
+              </div>
+              <div class="px-5 py-3 border-t border-ink-border flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.13em] text-ink-subtle">
+                <span>LONDON ↔ BERLIN</span>
+                <span>DIRECT INQUIRIES</span>
+              </div>
+            </div>
           </div>
-          <div class="order-1 md:order-2 space-y-6 flex flex-col justify-center h-full">
-            <h2 class="text-h3 text-text-primary">Working on AI deployments in high-stakes domains?</h2>
-            <p class="text-body text-text-secondary">
-              Let's talk about evaluation, guardrails, or ethical deployment practices.
+
+          <div class="lg:col-span-7 min-w-0 space-y-7">
+            <span class="text-kicker text-ink-subtle block">05 // INITIATE CONTACT</span>
+            <h2 class="text-section text-ink-text">
+              Building production agents, collaborating on research, or planning a workshop?
+            </h2>
+            <p class="text-base md:text-lg font-light text-ink-muted max-w-xl leading-relaxed">
+              Always happy to talk shop on agent architecture and evaluation, behavioural AI papers, or teaching invitations.
             </p>
-            <div class="flex gap-6">
-              <a href="mailto:m.b.lukac@gmail.com" class="p-4 text-text-tertiary hover:text-sentra hover:scale-110 transition-all">
-                <span class="sr-only">Email</span>
-                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <ObfuscatedEmail mode="button" theme="dark" label="REVEAL & COPY EMAIL" />
+              <a
+                href="https://linkedin.com/in/mblukac"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3.5 border border-ink-border-strong text-ink-text hover:bg-ink-elevated font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              >
+                <span>LinkedIn</span>
+                <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://linkedin.com/in/mblukac" class="p-4 text-text-tertiary hover:text-sentra hover:scale-110 transition-all">
-                <span class="sr-only">LinkedIn</span>
-                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+              <a
+                href="https://github.com/mblukac"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3.5 border border-ink-border-strong text-ink-text hover:bg-ink-elevated font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              >
+                <span>GitHub</span>
+                <span aria-hidden="true">↗</span>
               </a>
-              <a href="https://github.com/mblukac" class="p-4 text-text-tertiary hover:text-sentra hover:scale-110 transition-all">
-                <span class="sr-only">GitHub</span>
-                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              <a
+                href="https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3.5 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              >
+                <span>Scholar</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
@@ -160,3 +818,54 @@ const writing = [
 
   <Footer />
 </Layout>
+
+<script>
+  const explorer = document.querySelector('[data-research-explorer]');
+  if (explorer) {
+    const tabs = Array.from(explorer.querySelectorAll<HTMLButtonElement>('[data-research-tab]'));
+    const panels = Array.from(explorer.querySelectorAll<HTMLElement>('[data-research-panel]'));
+
+    const activate = (id: string) => {
+      tabs.forEach((tab) => {
+        const isSelected = tab.dataset.researchTab === id;
+        tab.setAttribute('aria-selected', String(isSelected));
+        tab.classList.toggle('bg-ink', isSelected);
+        tab.classList.toggle('text-ink-text', isSelected);
+        tab.classList.toggle('bg-paper', !isSelected);
+        tab.classList.toggle('text-paper-text', !isSelected);
+        tab.classList.toggle('hover:bg-paper-elevated', !isSelected);
+
+        const idxEl = tab.querySelector('[data-tab-index]');
+        const arrowEl = tab.querySelector('[data-tab-arrow]');
+        const tagEl = tab.querySelector('[data-tab-tag]');
+        if (idxEl) {
+          idxEl.classList.toggle('text-ink-subtle', isSelected);
+          idxEl.classList.toggle('text-paper-subtle', !isSelected);
+        }
+        if (arrowEl) {
+          arrowEl.textContent = isSelected ? '●' : '→';
+          arrowEl.classList.toggle('text-ink-text', isSelected);
+          arrowEl.classList.toggle('text-paper-subtle', !isSelected);
+        }
+        if (tagEl) {
+          tagEl.classList.toggle('text-ink-muted', isSelected);
+          tagEl.classList.toggle('text-paper-subtle', !isSelected);
+        }
+      });
+
+      panels.forEach((panel) => {
+        const show = panel.dataset.researchPanel === id;
+        panel.classList.toggle('hidden', !show);
+        panel.classList.toggle('flex', show);
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.researchTab) {
+          activate(tab.dataset.researchTab);
+        }
+      });
+    });
+  }
+</script>

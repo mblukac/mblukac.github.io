@@ -1,0 +1,126 @@
+---
+interface Props {
+  mode?: 'button' | 'link' | 'outline';
+  theme?: 'dark' | 'light';
+  label?: string;
+  class?: string;
+}
+
+const {
+  mode = 'button',
+  theme = 'dark',
+  label = 'REVEAL EMAIL',
+  class: className = ''
+} = Astro.props;
+
+// Char codes shifted by +13 and reversed so zero plaintext address or mailto exists in static HTML/JS.
+const p1 = '112,110,120,130,121,59,111,59,122';
+const p2 = '122,124,112,59,121,118,110,122,116';
+
+const triggerClasses =
+  mode === 'link'
+    ? theme === 'dark'
+      ? 'font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors cursor-pointer bg-transparent border-0 p-0'
+      : 'font-mono text-xs uppercase tracking-[0.12em] text-paper-muted hover:text-paper-text transition-colors cursor-pointer bg-transparent border-0 p-0'
+    : mode === 'outline'
+    ? theme === 'dark'
+      ? 'inline-flex items-center gap-3 px-5 py-3 border border-ink-border-strong text-ink-text hover:bg-ink-text hover:text-ink font-mono text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer'
+      : 'inline-flex items-center gap-3 px-5 py-3 border border-paper-border-strong text-paper-text hover:bg-paper-text hover:text-paper-surface font-mono text-xs uppercase tracking-[0.12em] transition-colors cursor-pointer'
+    : theme === 'dark'
+    ? 'inline-flex items-center gap-3 px-6 py-3.5 bg-ink-text text-ink hover:bg-white font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer'
+    : 'inline-flex items-center gap-3 px-6 py-3.5 bg-paper-text text-paper-surface hover:bg-black font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors cursor-pointer';
+
+const revealedClasses =
+  theme === 'dark'
+    ? 'hidden items-center gap-3 font-mono text-xs bg-ink-elevated border border-ink-border-strong px-4 py-3 text-ink-text'
+    : 'hidden items-center gap-3 font-mono text-xs bg-paper-surface border border-paper-border-strong px-4 py-3 text-paper-text';
+
+const copyBtnClasses =
+  theme === 'dark'
+    ? 'font-mono text-[11px] uppercase tracking-[0.12em] text-live hover:text-ink-text transition-colors cursor-pointer pl-3 border-l border-ink-border'
+    : 'font-mono text-[11px] uppercase tracking-[0.12em] text-course hover:text-paper-text transition-colors cursor-pointer pl-3 border-l border-paper-border';
+---
+
+<span
+  class={`inline-flex items-center ${className}`}
+  data-contact-gate
+  data-p1={p1}
+  data-p2={p2}
+>
+  <button
+    type="button"
+    data-contact-trigger
+    aria-label="Reveal and copy email address"
+    class={triggerClasses}
+  >
+    <span>{label}</span>
+    {mode !== 'link' && <span aria-hidden="true">→</span>}
+  </button>
+
+  <span data-contact-revealed class={revealedClasses}>
+    <a data-contact-mailto class="underline underline-offset-4 hover:opacity-80"></a>
+    <button type="button" data-contact-copy class={copyBtnClasses}>
+      COPIED
+    </button>
+  </span>
+</span>
+
+<script>
+  function decodePart(encoded: string): string {
+    return encoded
+      .split(',')
+      .reverse()
+      .map((n) => String.fromCharCode(Number(n) - 13))
+      .join('');
+  }
+
+  function buildScheme(): string {
+    return [109, 97, 105, 108, 116, 111, 58].map((c) => String.fromCharCode(c)).join('');
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-contact-gate]').forEach((gate) => {
+    if (gate.dataset.bound === '1') return;
+    gate.dataset.bound = '1';
+
+    const trigger = gate.querySelector<HTMLButtonElement>('[data-contact-trigger]');
+    const revealed = gate.querySelector<HTMLElement>('[data-contact-revealed]');
+    const mailtoLink = gate.querySelector<HTMLAnchorElement>('[data-contact-mailto]');
+    const copyBtn = gate.querySelector<HTMLButtonElement>('[data-contact-copy]');
+
+    if (!trigger || !revealed || !mailtoLink || !copyBtn) return;
+
+    let assembled = '';
+
+    const copyAddress = async () => {
+      if (!assembled) return;
+      try {
+        await navigator.clipboard.writeText(assembled);
+        copyBtn.textContent = 'COPIED';
+        setTimeout(() => {
+          copyBtn.textContent = 'COPY';
+        }, 2200);
+      } catch {
+        copyBtn.textContent = 'COPY';
+      }
+    };
+
+    trigger.addEventListener('click', async () => {
+      if (!assembled) {
+        const u = decodePart(gate.dataset.p1 || '');
+        const d = decodePart(gate.dataset.p2 || '');
+        assembled = u + String.fromCharCode(64) + d;
+        mailtoLink.textContent = assembled;
+        mailtoLink.href = buildScheme() + assembled;
+      }
+
+      trigger.classList.add('hidden');
+      revealed.classList.remove('hidden');
+      revealed.classList.add('inline-flex');
+      await copyAddress();
+    });
+
+    copyBtn.addEventListener('click', () => {
+      copyAddress();
+    });
+  });
+</script>

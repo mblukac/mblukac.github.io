@@ -1,0 +1,9 @@
+# Allow all search engines and AI research/assistant agents
+# Machine-readable summaries for LLMs and agents:
+#   https://mblukac.github.io/llms.txt
+#   https://mblukac.github.io/llms-full.txt
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mblukac.github.io/sitemap.xml

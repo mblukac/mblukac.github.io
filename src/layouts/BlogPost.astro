@@ -10,40 +10,40 @@ const { title, description, date, updatedDate } = Astro.props;
 ---
 
 <Layout title={title} description={description}>
-	<Navbar />
-	
-	<main class="pt-32 pb-20 px-4">
-		<article class="max-w-container-narrow mx-auto prose prose-invert prose-lg" data-particle-color="#E8EEF2" data-particle-speed="0.2">
-			<div class="mb-12 text-center">
-				<div class="text-meta text-text-tertiary mb-4">
-					<time datetime={date.toISOString()}>
-						{date.toLocaleDateString('en-us', {
-							year: 'numeric',
-							month: 'long',
-							day: 'numeric',
-						})}
-					</time>
-					{updatedDate && (
-						<div class="italic">
-							Last updated on <time datetime={updatedDate.toISOString()}>
-								{updatedDate.toLocaleDateString('en-us', {
-									year: 'numeric',
-									month: 'long',
-									day: 'numeric',
-								})}
-							</time>
-						</div>
-					)}
-				</div>
-				<h1 class="text-h1 text-text-primary mb-4">{title}</h1>
-				<hr class="border-border mt-8" />
-			</div>
-			
-			<div class="text-text-secondary">
-				<slot />
-			</div>
-		</article>
-	</main>
+  <Navbar />
 
-	<Footer />
+  <main class="pt-32 pb-24 px-5 md:px-10 bg-ink text-ink-text">
+    <article class="max-w-container-narrow mx-auto prose prose-invert prose-lg">
+      <div class="mb-12 pb-8 border-b border-ink-border">
+        <div class="text-kicker text-ink-subtle mb-4">
+          <time datetime={date.toISOString()}>
+            {date.toLocaleDateString('en-us', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            })}
+          </time>
+          {updatedDate && (
+            <span class="ml-3">
+              · Updated{' '}
+              <time datetime={updatedDate.toISOString()}>
+                {updatedDate.toLocaleDateString('en-us', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </time>
+            </span>
+          )}
+        </div>
+        <h1 class="text-section text-ink-text">{title}</h1>
+      </div>
+
+      <div class="text-ink-muted leading-relaxed">
+        <slot />
+      </div>
+    </article>
+  </main>
+
+  <Footer />
 </Layout>

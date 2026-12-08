@@ -2,178 +2,332 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
 
 const timeline = [
   {
-    period: 'April 2026 – Present',
-    role: 'CTO',
-    company: 'Flank (Berlin)',
-    description: 'Leading engineering, AI strategy, and technical vision for agentic legal workflows.',
-    variant: 'flank'
+    period: 'JUN 2025 – PRESENT',
+    track: 'INDUSTRY / LEADERSHIP',
+    role: 'CTO (prev. Head of Engineering & AI, AI Lead)',
+    company: 'Flank AI — Berlin & London',
+    href: 'https://flank.ai',
+    progression: 'AI Lead (Jun 2025) → Head of Engineering & AI (Jan 2026) → CTO (Mar 2026)',
+    description:
+      'Built Flank’s agentic legal AI platform in Python and TypeScript covering contract redlining, objection handling, document drafting, and legal intake integrations. Designed end-to-end workflow evaluations with legal counsel to calibrate autonomy boundaries, and lead engineering strategy, hiring, enterprise security, and technical due diligence.',
+    highlight: true
   },
   {
-    period: 'Jan 2026 – April 2026',
-    role: 'Head of Engineering',
-    company: 'Flank',
-    description: 'Led the engineering team to scale the product and infrastructure.',
-    variant: 'flank'
+    period: '2026 – PRESENT',
+    track: 'ACADEMIA / TEACHING',
+    role: 'Course Designer & Instructor',
+    company: 'Harvard IQSS (Upcoming: MIT & Harvard Medical School)',
+    href: '/teaching',
+    description:
+      'Designed and teach AI Engineering for Social & Behavioural Scientists (Reach, Collect, Measure, Simulate, Ship) and built Hearth, an open-source 20-agent teaching simulation sandbox.',
+    highlight: true
   },
   {
-    period: 'June 2025 – Jan 2026',
-    role: 'AI Lead',
-    company: 'Flank',
-    description: 'Built core agentic legal workflows and evaluation systems.',
-    variant: 'flank'
-  },
-  {
-    period: 'March 2025 – Present',
-    role: 'Co-Founder & CTO',
-    company: 'Sentra',
-    description: 'AI mental health companion for veterans and first responders.',
-    variant: 'sentra'
-  },
-  {
-    period: 'Feb 2025 – Present',
-    role: 'Maintainer',
-    company: 'PsySafe',
-    description: 'Open toolkit for risk detection in conversational AI.',
-    variant: 'psysafe'
-  },
-  {
-    period: 'Sept 2024 – Feb 2025',
+    period: 'SEP 2024 – FEB 2025',
+    track: 'INDUSTRY / PRODUCTION AI',
     role: 'AI Engineer',
-    company: 'Gradient Labs',
+    company: 'Gradient Labs, London',
     href: 'https://gradient-labs.ai/',
-    description: 'Built automated evaluation modules and guardrails for customer support agents.',
-    variant: 'gradient'
+    description:
+      'Built production customer-support AI agents for regulated banks and fintechs. Engineered an automated Python evaluation module cutting human review by 85% at 97% recall, and led FCA-regulated guardrails achieving over 97% recall on complaints and customer vulnerability.'
   },
   {
-    period: 'April 2023 – June 2025',
+    period: 'APR 2023 – JUN 2025',
+    track: 'FOUNDER / RESEARCH',
     role: 'Co-Founder & Chief Scientist',
-    company: 'Koios AI',
-    description: 'Deep learning for personality prediction from voice; deployed models to production.'
+    company: 'Koios AI, London',
+    description:
+      'Founded a voice-AI startup and raised £440k pre-seed led by <a href="https://seedcamp.com/" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4 hover:text-course transition-colors">Seedcamp</a>. Collected a 2,045-participant naturalistic voice dataset and deployed deep-learning Big Five personality prediction models from 90-second speech clips (published in <a href="https://www.nature.com/articles/s41598-024-81047-0" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4 hover:text-course transition-colors">Scientific Reports</a>, 2024).'
   },
   {
-    period: 'Aug 2021 – Aug 2024',
+    period: 'AUG 2021 – AUG 2024',
+    track: 'INDUSTRY / CAUSAL ML',
     role: 'Research Data Scientist',
-    company: 'QuantCo',
+    company: 'QuantCo, London & Berlin',
     href: 'https://quantco.com',
-    description: 'Machine Learning for fraud detection and health insurance (Germany & UK).'
+    description:
+      'Led a team of five data scientists applying causal inference on survival outcomes (DAGs, matching, meta-learners), follow-up RCT design, and steering-policy optimisation for a German statutory health insurer’s sick-pay programme (~8.3M insured members).'
   },
   {
-    period: '2016 – 2021',
-    role: 'PhD',
-    company: 'KU Leuven',
-    description: 'Computational Social Science: Labor Market Segmentation.'
+    period: 'AUG 2020 – AUG 2021',
+    track: 'ACADEMIA / FACULTY',
+    role: 'Fellow in Computational Social Science',
+    company: 'London School of Economics (LSE), Dept. of Methodology',
+    description:
+      'Researched statistical power in conjoint experiments (building the Conjoint Power Shiny app) and taught over 100 MSc Applied Social Data Science students across Data for Data Scientists, Social Network Analysis, and Applied Regression Analysis. Nominated for the university-wide Teacher’s Award.'
+  },
+  {
+    period: '2019 – 2021',
+    track: 'ACADEMIA / RESEARCH',
+    role: 'Associate',
+    company: 'Institute for New Economic Thinking (INET), University of Oxford',
+    description:
+      'Studied AI automation exposure and labour market transitions using occupational proximity networks, graph neural networks, and embeddings.'
   }
 ];
 
-const values = [
+const education = [
   {
-    title: 'Deployed, Not Demoed',
-    description: 'Real-world lessons > lab benchmarks. I build for production environments where models meet messy reality.'
+    period: '2016 – 2021',
+    degree: 'PhD in Computational Social Science',
+    institution: 'KU Leuven — Leuven, Belgium',
+    dissertation: 'Computational Approaches to Measuring Labor Market Segmentation',
+    points: [
+      'Built a measure of labour market segmentation and tested its equivalence across Europe on large-scale survey data; programmed an agent-based model of recruitment under reputation systems; analysed web-scraped platform data.',
+      'Completed the full coursework of the MSc in Statistics at the Leuven Statistics Research Centre (L-STAT).'
+    ]
   },
   {
-    title: 'Ethics Through Practice',
-    description: "Values aren't checkboxes. Safety and fairness emerge from how systems are built, monitored, and governed."
+    period: '2014 – 2015',
+    degree: 'MSc in Social Policy Analysis',
+    institution: 'KU Leuven & LISER — Leuven, Belgium',
+    dissertation: 'The Effects of Democratic Institutionalization and Satisfaction with Democracy on Subjective Well-Being in Europe: Comparing Random and Fixed Effect Multilevel Approaches',
+    points: [
+      'Joint degree of KU Leuven and the Luxembourg Institute of Socio-Economic Research (LISER).'
+    ]
+  }
+];
+
+const principles = [
+  {
+    num: '01',
+    title: 'Capability Is Rarely the Bottleneck',
+    description:
+      'Models improve every quarter, yet trust, adoption, and outcomes still hinge on human habits, incentives, and institutional friction. Building useful AI means designing for how people actually behave, not how benchmarks assume they do.'
   },
   {
-    title: 'Open by Default',
-    description: 'Methods, tools, and hard-won insights should be shareable. Raising the field\'s floor benefits everyone.'
+    num: '02',
+    title: 'Systems Live Inside Human Loops',
+    description:
+      'Whether in legal review, regulated banking, or mental health triage, offline rankings miss what breaks in practice. Drawing the line between autonomous execution and human judgment is as much a behavioural and operational problem as a technical one.'
+  },
+  {
+    num: '03',
+    title: 'Tools Over PDFs',
+    description:
+      'Having the right answer rarely changes behaviour on its own, in everyday life or in research. Methods need to ship as usable artifacts—from simulation sandboxes like Hearth to interactive power calculators and hands-on teaching labs.'
   }
 ];
 ---
 
-<Layout title="About - Martin Lukac">
+<Layout
+  title="About — Martin Lukac, PhD"
+  description="Biography, engineering leadership, empirical research appointments, and education of Martin Lukac, PhD — CTO at Flank, computational social scientist, and Harvard IQSS / MIT instructor."
+>
   <Navbar />
-  
-  <main class="pt-32 pb-20 px-4">
-    <div class="max-w-container-narrow mx-auto">
-      <h1 class="text-h2 text-text-primary mb-12">About Me</h1>
 
-      <!-- Bio Section -->
-      <section class="section-padding" data-particle-color="#6B7785" data-particle-speed="0.5">
-        
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          <div class="md:col-span-1">
-            <div class="relative h-full">
-              <img src="/images/photos/IMG_1646 (1).jpg" alt="Martin Lukac" class="w-full h-full min-h-[400px] object-cover object-right scale-110 rounded-2xl shadow-2xl" />
-              <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-bg-base/60 to-transparent pointer-events-none"></div>
+  <main class="pt-[72px]">
+    <!-- =========================================================
+         OBSIDIAN: BIO & BALANCED EDITORIAL PORTRAIT
+         ========================================================= -->
+    <section class="bg-ink text-ink-text border-b border-ink-border bg-grid-obsidian">
+      <div class="page-gutter band-pad">
+        <div class="pb-12 border-b border-ink-border max-w-3xl space-y-4">
+          <span class="text-kicker text-ink-subtle block">04 // BIOGRAPHY &amp; TRACK RECORD</span>
+          <h1 class="text-monumental text-ink-text">About</h1>
+        </div>
+
+        <div class="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Left: Balanced Editorial Portrait -->
+          <div class="lg:col-span-5 min-w-0">
+            <div class="corner-frame border border-ink-border bg-ink-surface max-w-lg lg:max-w-none mx-auto">
+              <div class="aspect-[5/4] overflow-hidden">
+                <img
+                  src="/images/photos/IMG_8699 (1).jpg"
+                  alt="Martin Lukac working outdoors with headphones and laptop"
+                  class="w-full h-full object-cover object-[50%_20%] contrast-[1.03]"
+                />
+              </div>
+              <div class="p-5 border-t border-ink-border grid grid-cols-2 gap-4 font-mono text-[11px] uppercase tracking-[0.1em]">
+                <div>
+                  <span class="text-ink-subtle block text-[10px]">CURRENT ROLE</span>
+                  <span class="text-ink-text">CTO, Flank AI</span>
+                </div>
+                <div>
+                  <span class="text-ink-subtle block text-[10px]">BASES</span>
+                  <span class="text-ink-text">London ↔ Berlin</span>
+                </div>
+              </div>
             </div>
           </div>
-          
-          <div class="md:col-span-2 prose prose-lg prose-invert text-text-secondary">
-            <p class="text-body-large mb-6">
-              I am an AI practitioner and researcher focused on the reliability and safety of agentic systems. My work sits at the intersection of engineering and social science, building systems that are not only technically capable but also socially responsible.
+
+          <!-- Right: Dual Narrative + Open Hairline Credentials -->
+          <div class="lg:col-span-7 min-w-0 space-y-7">
+            <p class="text-2xl md:text-3xl font-light text-ink-text leading-snug tracking-[-0.02em]">
+              I build production AI systems and run empirical studies on how those systems interact with human judgment.
             </p>
-            <p class="text-body-large mb-6">
-              Currently, I am CTO at <a href="https://flank.ai" class="text-flank hover:underline">Flank</a>, where we are building autonomous agents for legal workflows. I also co-founded <a href="https://getsentra.ai" class="text-sentra hover:underline">Sentra</a>, an AI-powered mental health companion. I maintain <a href="https://github.com/mblukac/psysafe-ai" class="text-psysafe hover:underline">PsySafe</a>, an open toolkit for mental health crisis detection and response in conversational AI.
+            <p class="text-base md:text-lg font-light text-ink-muted leading-[1.75]">
+              As CTO at <a href="https://flank.ai" target="_blank" rel="noopener noreferrer" class="text-ink-text border-b border-flank hover:text-flank transition-colors">Flank</a>, I lead engineering and AI strategy for autonomous legal workflows deployed with enterprise in-house legal teams. Alongside my industry leadership, I conduct active research on multi-agent LLM team simulations, behavioural decision models, multimodal speech authenticity, and mental health triage queues—and teach <a href="/teaching" class="text-ink-text border-b border-course hover:text-course transition-colors">AI Engineering for Social &amp; Behavioural Scientists</a> at Harvard IQSS, with upcoming cohorts at MIT and Harvard Medical School.
             </p>
-            <p class="text-body-large">
-              My background is in Computational Social Science, with a focus on causal inference, social network analysis, and machine learning. This informs my approach to AI deployment—viewing these systems not in isolation, but as parts of complex human environments.
+            <p class="text-base text-ink-muted leading-[1.75]">
+              My training in computational social science and statistics (PhD, KU Leuven; Fellow, LSE; Associate, Oxford INET) shapes how I engineer software: treating AI models not as isolated benchmarks, but as components operating inside human institutions, incentives, and queues.
+            </p>
+
+            <!-- Clean Top-Ruled Credential Strip -->
+            <div class="pt-6 border-t border-ink-border grid grid-cols-2 sm:grid-cols-4 gap-6 font-mono">
+              <div class="min-w-0">
+                <span class="text-[10px] text-ink-subtle block">PRODUCTION</span>
+                <span class="text-xs text-ink-text mt-1.5 block">Flank &amp; Gradient</span>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] text-ink-subtle block">FOUNDER / DATA</span>
+                <span class="text-xs text-ink-text mt-1.5 block">Koios &amp; QuantCo</span>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] text-ink-subtle block">TEACHING</span>
+                <span class="text-xs text-ink-text mt-1.5 block">Harvard, MIT, LSE</span>
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] text-ink-subtle block">RESEARCH</span>
+                <span class="text-xs text-ink-text mt-1.5 block">4 WPs, 8 Pubs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STARK SWISS PAPER: EXPERIENCE & EDUCATION DOSSIER
+         ========================================================= -->
+    <section class="bg-paper text-paper-text border-b border-paper-border">
+      <div class="page-gutter band-pad space-y-24 md:space-y-32">
+        <!-- Experience Ledger -->
+        <div>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-paper-border">
+            <div class="space-y-3 min-w-0">
+              <span class="text-kicker text-paper-subtle block">SECTION 04.1 // INDUSTRY &amp; ACADEMIC APPOINTMENTS</span>
+              <h2 class="text-section text-paper-text">Experience</h2>
+            </div>
+            <span class="font-mono text-xs text-paper-subtle uppercase tracking-[0.12em]">2019 — PRESENT</span>
+          </div>
+
+          <div class="divide-y divide-paper-border border-b border-paper-border">
+            {timeline.map((item) => (
+              <article class={`py-10 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 items-baseline px-4 md:px-6 transition-colors ${
+                item.highlight ? 'bg-paper-surface' : 'hover:bg-paper-surface/70'
+              }`}>
+                <div class="md:col-span-3 space-y-1.5 font-mono min-w-0">
+                  <span class="text-xs font-medium text-paper-text block">{item.period}</span>
+                  <span class="text-[10px] uppercase tracking-[0.13em] text-paper-subtle block">{item.track}</span>
+                </div>
+
+                <div class="md:col-span-9 min-w-0 space-y-3">
+                  <h3 class="text-xl font-medium text-paper-text">{item.role}</h3>
+
+                  <div>
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target={item.href.startsWith('http') ? '_blank' : undefined}
+                        rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        class="font-mono text-xs uppercase tracking-[0.08em] text-course hover:underline inline-block"
+                      >
+                        {item.company} {item.href.startsWith('http') ? '↗' : '→'}
+                      </a>
+                    ) : (
+                      <div class="font-mono text-xs uppercase tracking-[0.08em] text-paper-subtle">
+                        {item.company}
+                      </div>
+                    )}
+                  </div>
+
+                  {item.progression && (
+                    <div>
+                      <span class="font-mono text-[11px] text-paper-muted bg-paper px-3.5 py-1.5 inline-block border border-paper-border">
+                        {item.progression}
+                      </span>
+                    </div>
+                  )}
+
+                  <p class="text-base text-paper-muted leading-[1.75] pt-1 max-w-3xl" set:html={item.description} />
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <!-- Tasteful muted note on 2025 exploratory prototypes -->
+          <div class="mt-10 border-l-2 border-paper-border-strong pl-5 py-1 font-mono text-xs text-paper-subtle leading-relaxed">
+            <span class="text-paper-text font-medium uppercase tracking-[0.08em]">Earlier Prototypes &amp; Pilots (2025):</span>{' '}
+            Co-founded an exploratory AI mental health companion pilot for veterans and first responders (Sentra, now winding down) and released an exploratory crisis-detection prototype (
+            <a href="https://github.com/mblukac/psysafe-ai" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4">PsySafe</a>
+            ), which motivated ongoing{' '}
+            <a href="/research" class="text-course underline underline-offset-4">queueing and triage research</a>.
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div>
+          <div class="pb-10 border-b border-paper-border space-y-3">
+            <span class="text-kicker text-paper-subtle block">SECTION 04.2 // TRAINING</span>
+            <h2 class="text-section text-paper-text">Education</h2>
+          </div>
+
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14">
+            {education.map((edu) => (
+              <div class="space-y-4 min-w-0">
+                <div class="space-y-2">
+                  <span class="font-mono text-xs text-paper-subtle block">{edu.period}</span>
+                  <h3 class="text-xl font-medium text-paper-text">{edu.degree}</h3>
+                  <div class="font-mono text-xs uppercase tracking-[0.1em] text-course">{edu.institution}</div>
+                </div>
+                <p class="text-sm text-paper-text leading-relaxed">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-paper-subtle mr-1.5">Dissertation:</span>
+                  <em>{edu.dissertation}</em>
+                </p>
+                <ul class="space-y-2.5 text-sm md:text-base text-paper-muted leading-relaxed">
+                  {edu.points.map((pt) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="font-mono text-paper-subtle text-xs mt-1 flex-shrink-0" aria-hidden="true">—</span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OBSIDIAN: OPERATING PRINCIPLES & DIRECT CONTACT
+         ========================================================= -->
+    <section class="bg-ink text-ink-text">
+      <div class="page-gutter band-pad space-y-16">
+        <div class="pb-10 border-b border-ink-border">
+          <div class="space-y-5 max-w-3xl">
+            <span class="text-kicker text-ink-subtle block">SECTION 04.3 // PERSPECTIVE</span>
+            <h2 class="text-section text-ink-text">Technical problems are becoming behavioural.</h2>
+            <p class="text-base md:text-lg font-light text-ink-muted leading-[1.75]">
+              Across health, mental health, productivity, attention, and enterprise workflows, we are rarely short on knowledge or raw technical capability. We largely know what works—the harder bottleneck is that human behaviour, habits, and institutions change slowly.
             </p>
           </div>
         </div>
-      </section>
 
-      <!-- Timeline -->
-      <section class="section-padding" data-particle-color="#4A90E2" data-particle-speed="1">
-        <h2 class="text-h2 text-text-primary mb-12">Experience</h2>
-        <div class="border-l-2 border-border pl-8 space-y-12">
-          {timeline.map((item) => (
-            <div class="relative">
-              <div class={`absolute -left-[39px] top-2 w-5 h-5 rounded-full bg-bg-base border-2 ${
-                item.variant === 'flank' ? 'border-flank' :
-                item.variant === 'sentra' ? 'border-sentra' :
-                item.variant === 'psysafe' ? 'border-psysafe' :
-                item.variant === 'gradient' ? 'border-gradient' :
-                'border-border'
-              }`}></div>
-              <span class="text-meta text-text-tertiary mb-2 block">{item.period}</span>
-              <h3 class="text-h4 text-text-primary">{item.role}</h3>
-              {item.href ? (
-                <a href={item.href} class={`font-medium mb-2 block hover:underline ${
-                  item.variant === 'flank' ? 'text-flank' :
-                  item.variant === 'sentra' ? 'text-sentra' :
-                  item.variant === 'psysafe' ? 'text-psysafe' :
-                  item.variant === 'gradient' ? 'text-gradient' :
-                  'text-text-primary'
-                }`}>{item.company}</a>
-              ) : (
-                <div class={`font-medium mb-2 ${
-                  item.variant === 'flank' ? 'text-flank' :
-                  item.variant === 'sentra' ? 'text-sentra' :
-                  item.variant === 'psysafe' ? 'text-psysafe' :
-                  item.variant === 'gradient' ? 'text-gradient' :
-                  'text-text-primary'
-                }`}>{item.company}</div>
-              )}
-              <p class="text-body text-text-secondary leading-relaxed">{item.description}</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
+          {principles.map((p) => (
+            <div class="space-y-3.5 min-w-0">
+              <span class="font-mono text-xs text-flank tracking-[0.14em] block">PRINCIPLE {p.num}</span>
+              <h3 class="text-lg font-medium text-ink-text">{p.title}</h3>
+              <p class="text-sm md:text-base text-ink-muted leading-relaxed">{p.description}</p>
             </div>
           ))}
         </div>
-      </section>
 
-      <!-- Values/Principles -->
-      <section class="pb-20" data-particle-color="#E27B7B" data-particle-speed="0.8">
-        <h2 class="text-h2 text-text-primary mb-12">Core Principles</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="bg-bg-surface p-8 rounded-xl border border-border">
-            <h3 class="text-h4 text-text-primary mb-4">Deployed Clarity</h3>
-            <p class="text-body text-text-secondary">
-              Systems should be transparent in their operation and failure modes. Ambiguity in high-stakes AI is a safety risk.
-            </p>
-          </div>
-          <div class="bg-bg-surface p-8 rounded-xl border border-border">
-            <h3 class="text-h4 text-text-primary mb-4">Human-Centric Agency</h3>
-            <p class="text-body text-text-secondary">
-              AI agents should amplify human capability, not replace human judgment in critical loops.
-            </p>
-          </div>
+        <div class="pt-10 border-t border-ink-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <p class="text-base text-ink-muted">
+            Interested in connecting on engineering leadership, empirical AI research, or workshops?
+          </p>
+          <ObfuscatedEmail mode="button" theme="dark" label="REVEAL & COPY EMAIL" />
         </div>
-      </section>
-
-    </div>
+      </div>
+    </section>
   </main>
+
   <Footer />
 </Layout>
