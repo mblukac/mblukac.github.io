@@ -1,6 +1,6 @@
 # Martin Lukac, PhD — Complete Dossier
 
-> Chief Technology Officer at Flank AI (London & Berlin), computational social scientist and behavioural AI researcher, and designer/instructor of *AI Engineering for Social & Behavioural Scientists* (Harvard IQSS, MIT, Harvard Medical School).
+> Chief Technology Officer at Flank AI (London & Berlin), computational social scientist and behavioural AI researcher, and creator of the *AI Engineering for Social & Behavioural Scientists* workshop.
 
 - Website: https://mblukac.github.io/
 - Flank AI: https://flank.ai
@@ -24,12 +24,11 @@
 
 ## 2. Teaching & Speaking
 
-### Flagship Course: AI Engineering for Social & Behavioural Scientists
-- **Role:** Course Designer & Instructor (2026 – Present)
-- **Cohorts:**
-  - Harvard Institute for Quantitative Social Science (IQSS) — November 2026 (in-person & online; delivered)
-  - MIT — February 2027 (upcoming)
-  - Harvard Medical School — February 2027 (upcoming)
+### Flagship Workshop: AI Engineering for Social & Behavioural Scientists
+- **Role:** Workshop Designer & Guest Instructor
+- **Sessions:**
+  - Harvard Institute for Quantitative Social Science (IQSS) — November 2026 (guest workshop, in-person & online; delivered)
+  - Available for institutional and lab workshops on request.
 - **Core thesis:** AI engineering is building reliable systems around a model (prompts, schemas, pipelines, evaluation), not training one from scratch.
 - **Five-stage curriculum:**
   1. **Reach** — Moving from ad-hoc chat prompts to structured API calls, JSON schemas, and reproducible agent harnesses.
@@ -135,7 +134,6 @@
 ## 6. Career Track & Education
 
 - **Flank AI (Jun 2025 – Present, Berlin & London):** CTO (Mar 2026–), previously Head of Engineering & AI (Jan 2026) and AI Lead (Jun 2025).
-- **Harvard IQSS / MIT / Harvard Medical School (2026 – Present):** Course Designer & Instructor, *AI Engineering for Social & Behavioural Scientists*.
 - **Gradient Labs (Sep 2024 – Feb 2025, London):** AI Engineer. Production customer-support agents for regulated banks/fintechs; Python auto-eval cutting human review by 85% at 97% recall; FCA-regulated guardrails (>97% recall on complaints and customer vulnerability).
 - **Koios AI (Apr 2023 – Jun 2025, London):** Co-Founder & Chief Scientist. Voice-AI startup; raised £440k pre-seed led by [Seedcamp](https://seedcamp.com/); 2,045-participant voice study and production Big Five speech models (*Scientific Reports*, 2024).
 - **QuantCo (Aug 2021 – Aug 2024, London & Berlin):** Research Data Scientist. Led a team of five data scientists on causal inference on survival outcomes (DAGs, matching, meta-learners), RCT design, and steering policy optimisation for a German statutory health insurer (~8.3M insured members).

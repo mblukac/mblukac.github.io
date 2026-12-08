@@ -5,9 +5,8 @@ import Footer from '../components/Footer.astro';
 import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
 
 const cohorts = [
-  { date: 'NOV 2026', institution: 'Harvard IQSS', mode: 'In-Person & Online', status: 'DELIVERED', live: true },
-  { date: 'FEB 2027', institution: 'MIT', mode: 'Cambridge, MA', status: 'UPCOMING', live: false },
-  { date: 'FEB 2027', institution: 'Harvard Medical School', mode: 'Boston, MA', status: 'UPCOMING', live: false }
+  { date: 'NOV 2026', institution: 'Harvard IQSS', mode: 'Guest Workshop (In-Person & Online)', status: 'DELIVERED', live: true },
+  { date: '2027', institution: 'Institutional & Lab Workshops', mode: 'Available on request', status: 'OPEN', live: false }
 ];
 
 const syllabusLabs = [
@@ -40,11 +39,11 @@ const syllabusLabs = [
 
 const teachingHistory = [
   {
-    period: '2026 – PRESENT',
-    institution: 'Harvard IQSS (Upcoming: MIT & Harvard Medical School)',
-    role: 'Course Designer & Instructor — AI Engineering for Social & Behavioural Scientists',
+    period: 'NOV 2026',
+    institution: 'Harvard IQSS (Guest Workshop)',
+    role: 'Workshop Designer & Instructor — AI Engineering for Social & Behavioural Scientists',
     detail:
-      'Three-session intensive course and open lab series on building reliable, validated LLM pipelines and agent simulations for empirical research. Taught at Harvard IQSS (Nov 2026); upcoming cohorts at MIT and Harvard Medical School (Feb 2027).',
+      'Three-session intensive guest workshop and open lab series on building reliable, validated LLM pipelines and agent simulations for empirical research, delivered in person and online at Harvard IQSS.',
     location: 'CAMBRIDGE, MA & ONLINE',
     featured: true
   },
@@ -156,7 +155,7 @@ const speaking = [
 
 <Layout
   title="Teaching & Speaking — Martin Lukac, PhD"
-  description="AI Engineering for Social & Behavioural Scientists (Harvard IQSS, MIT, Harvard Medical School), the open-source Hearth simulation lab, university teaching, and selected talks."
+  description="AI Engineering for Social & Behavioural Scientists guest workshop (Harvard IQSS), the open-source Hearth simulation lab, university teaching at LSE and MPIDR, and selected talks."
 >
   <Navbar />
 
