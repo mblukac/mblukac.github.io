@@ -1,5 +1,6 @@
 ---
 import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
 import ObfuscatedEmail from './ObfuscatedEmail.astro';
 ---
 
@@ -24,7 +25,7 @@ import ObfuscatedEmail from './ObfuscatedEmail.astro';
       <div class="md:col-span-3 py-12 md:py-20 md:px-10 border-t md:border-t-0 md:border-r border-ink-border">
         <span class="text-kicker text-ink-subtle block mb-6">Directory</span>
         <nav class="flex flex-col gap-4">
-          <a href="/#flank" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">01 Flank &amp; Work</a>
+          <a href="/#work" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">01 Work</a>
           <a href="/research" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">02 Research</a>
           <a href="/teaching" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">03 Teaching &amp; Talks</a>
           <a href="/about" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">04 About</a>
@@ -35,10 +36,22 @@ import ObfuscatedEmail from './ObfuscatedEmail.astro';
       <div class="md:col-span-4 py-12 md:py-20 md:pl-10 border-t md:border-t-0 border-ink-border">
         <span class="text-kicker text-ink-subtle block mb-6">Channels</span>
         <div class="flex flex-col gap-4 items-start">
-          <a href="https://flank.ai" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-flank transition-colors">Flank AI ↗</a>
-          <a href="https://github.com/mblukac" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">GitHub ↗</a>
-          <a href="https://linkedin.com/in/mblukac" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">LinkedIn ↗</a>
-          <a href="https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">Google Scholar ↗</a>
+          <a href="https://flank.ai" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-flank transition-colors">
+            <img src="/683c566ff5908465c8f6c6f0_slack logo (1).svg" alt="" aria-hidden="true" class="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+            <span>Flank AI ↗</span>
+          </a>
+          <a href="https://github.com/mblukac" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">
+            <Icon name="github" class="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 transition-opacity" />
+            <span>GitHub ↗</span>
+          </a>
+          <a href="https://linkedin.com/in/mblukac" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">
+            <Icon name="linkedin" class="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 transition-opacity" />
+            <span>LinkedIn ↗</span>
+          </a>
+          <a href="https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink-text transition-colors">
+            <Icon name="scholar" class="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 transition-opacity" />
+            <span>Google Scholar ↗</span>
+          </a>
           <ObfuscatedEmail mode="link" theme="dark" label="Direct Email →" />
         </div>
       </div>

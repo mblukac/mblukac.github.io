@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PalantirGridCanvas from '../components/PalantirGridCanvas.astro';
 import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 
 const flankCapabilities = [
   {
@@ -44,10 +45,10 @@ const flankCapabilities = [
   }
 ];
 
-const flankPipeline = [
-  { step: '01', label: 'Legal Intake & Docs', sub: 'Contracts, playbooks, threads' },
-  { step: '02', label: 'Agentic Execution', sub: 'Python / TS — redline & draft' },
-  { step: '03', label: 'Workflow Evals', sub: 'Counsel-calibrated checks' }
+const flankPipeline: { step: string; label: string; sub: string; icon: IconName }[] = [
+  { step: '01', label: 'Legal Intake & Docs', sub: 'Contracts, playbooks, threads', icon: 'paper' },
+  { step: '02', label: 'Agentic Execution', sub: 'Python / TS — redline & draft', icon: 'terminal' },
+  { step: '03', label: 'Workflow Evals', sub: 'Counsel-calibrated checks', icon: 'shield' }
 ];
 
 const researchDossier = [
@@ -113,30 +114,34 @@ const researchDossier = [
   }
 ];
 
-const featuredPublications = [
+const featuredPublications: { year: string; venue: string; title: string; href: string; icon: IconName }[] = [
   {
     year: '2026',
     venue: 'Encyclopedia of Measurement',
     title: 'Web-based surveys',
-    href: 'https://www.sciencedirect.com/science/chapter/referencework/abs/pii/B9780443266294000848?via%3Dihub'
+    href: 'https://www.sciencedirect.com/science/chapter/referencework/abs/pii/B9780443266294000848?via%3Dihub',
+    icon: 'book'
   },
   {
     year: '2025',
     venue: 'Politics in Central Europe',
     title: 'Personality traits, institutional & interpersonal trust',
-    href: 'https://www.politicsincentraleurope.eu/images/_PCE/2025/PCE_21-3/Ciganekova_et_al_PCE_21_2025_3.pdf'
+    href: 'https://www.politicsincentraleurope.eu/images/_PCE/2025/PCE_21-3/Ciganekova_et_al_PCE_21_2025_3.pdf',
+    icon: 'paper'
   },
   {
     year: '2024',
     venue: 'Nature Scientific Reports',
     title: 'Speech-based personality prediction via deep learning',
-    href: 'https://www.nature.com/articles/s41598-024-81047-0'
+    href: 'https://www.nature.com/articles/s41598-024-81047-0',
+    icon: 'paper'
   },
   {
     year: '2021',
     venue: 'J. Computational Social Science',
     title: 'Reputation systems in online labor markets (ABM)',
-    href: 'https://link.springer.com/article/10.1007/s42001-020-00072-x'
+    href: 'https://link.springer.com/article/10.1007/s42001-020-00072-x',
+    icon: 'paper'
   }
 ];
 
@@ -210,15 +215,15 @@ const axioms = [
             </h1>
 
             <p class="text-base sm:text-lg md:text-xl font-light text-ink-muted max-w-xl leading-[1.7]">
-              CTO at <a href="#flank" class="text-ink-text border-b border-flank hover:text-flank transition-colors">Flank</a> building autonomous legal agents, empirical researcher studying how AI forecasts and simulates human behaviour, and creator of the <a href="#teaching" class="text-ink-text border-b border-course hover:text-course transition-colors">AI Engineering for Social &amp; Behavioural Scientists</a> workshop, recently taught at Harvard IQSS.
+              CTO at <a href="#work" class="text-ink-text border-b border-flank hover:text-flank transition-colors">Flank</a> building autonomous legal agents, empirical researcher studying how AI forecasts and simulates human behaviour, and creator of the <a href="#teaching" class="text-ink-text border-b border-course hover:text-course transition-colors">AI Engineering for Social &amp; Behavioural Scientists</a> workshop, recently taught at Harvard IQSS.
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a
-                href="#flank"
+                href="#work"
                 class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-ink-text text-ink hover:bg-white font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
               >
-                <span>01 Flank</span>
+                <span>01 Work</span>
                 <span aria-hidden="true">↓</span>
               </a>
               <a
@@ -261,7 +266,7 @@ const axioms = [
       <!-- Bottom Track Strip -->
       <div class="relative z-10 border-t border-ink-border bg-ink/88 backdrop-blur-sm">
         <div class="page-gutter grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-ink-border">
-          <a href="#flank" class="group py-8 md:py-10 md:pr-12 flex flex-col gap-3 hover:opacity-100 transition-opacity min-w-0">
+          <a href="#work" class="group py-8 md:py-10 md:pr-12 flex flex-col gap-3 hover:opacity-100 transition-opacity min-w-0">
             <div class="flex items-center justify-between gap-2">
               <span class="text-kicker text-flank">01 // ENGINEERING &amp; LEADERSHIP</span>
               <span class="font-mono text-xs text-ink-subtle group-hover:text-ink-text group-hover:translate-x-1 transition-all">→</span>
@@ -293,7 +298,7 @@ const axioms = [
     <!-- =========================================================
          BAND 01: FLANK AI — FOREFRONT PLATFORM DOSSIER (OPEN & AIRY)
          ========================================================= -->
-    <section id="flank" class="bg-ink-surface text-ink-text border-b border-ink-border">
+    <section id="work" class="bg-ink-surface text-ink-text border-b border-ink-border">
       <div class="page-gutter band-pad">
         <!-- Section Kicker & External Link -->
         <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-ink-border">
@@ -358,12 +363,18 @@ const axioms = [
             {flankPipeline.map((node) => (
               <div class="flex items-stretch min-w-0">
                 <div class="flex-1 min-w-0 border border-ink-border bg-ink-surface p-5 flex flex-col justify-between gap-3">
-                  <span class="font-mono text-[11px] text-ink-subtle">STAGE {node.step}</span>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] text-ink-subtle">STAGE {node.step}</span>
+                    <Icon name={node.icon} class="w-4 h-4 text-ink-subtle" />
+                  </div>
                   <span class="text-sm font-medium text-ink-text">{node.label}</span>
                   <span class="font-mono text-[11px] text-ink-muted">{node.sub}</span>
                 </div>
-                <div class="hidden lg:flex items-center px-3 text-ink-subtle font-mono text-xs select-none" aria-hidden="true">
-                  →
+                <div class="hidden lg:flex items-center px-2 text-ink-subtle select-none" aria-hidden="true">
+                  <svg class="w-5 h-3" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <line x1="0" y1="6" x2="17" y2="6" />
+                    <path d="M13 2.5 17 6l-4 3.5" />
+                  </svg>
                 </div>
               </div>
             ))}
@@ -371,7 +382,10 @@ const axioms = [
             <!-- Stage 04: Branching Decision Boundary -->
             <div class="flex items-stretch min-w-0">
               <div class="flex-1 min-w-0 border border-flank/60 bg-flank/8 p-5 flex flex-col justify-between gap-3">
-                <span class="font-mono text-[11px] text-flank">STAGE 04 // GATE</span>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] text-flank">STAGE 04 // GATE</span>
+                  <Icon name="branch" class="w-4 h-4 text-flank" />
+                </div>
                 <span class="text-sm font-medium text-ink-text">Decision Boundary</span>
                 <div class="pt-1 space-y-1.5 font-mono text-[10px] uppercase tracking-[0.08em]">
                   <div class="flex items-center gap-2 text-live">
@@ -466,8 +480,9 @@ const axioms = [
                 }`}
               >
                 <div class="flex items-center justify-between gap-2 w-full">
-                  <span class={`font-mono text-[11px] tracking-[0.13em] ${idx === 0 ? 'text-ink-subtle' : 'text-paper-subtle'}`} data-tab-index>
-                    {paper.index} // WORKING PAPER
+                  <span class={`inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.13em] ${idx === 0 ? 'text-ink-subtle' : 'text-paper-subtle'}`} data-tab-index>
+                    <Icon name="paper" class="w-3.5 h-3.5 opacity-75" />
+                    <span>{paper.index} // WORKING PAPER</span>
                   </span>
                   <span class={`font-mono text-xs ${idx === 0 ? 'text-ink-text' : 'text-paper-subtle'}`} data-tab-arrow aria-hidden="true">
                     {idx === 0 ? '●' : '→'}
@@ -545,7 +560,10 @@ const axioms = [
                 class="pt-5 border-t border-paper-border flex flex-col justify-between gap-4 hover:border-paper-text transition-colors group min-w-0"
               >
                 <div class="flex items-center justify-between font-mono text-[11px] text-paper-subtle">
-                  <span>{pub.year}</span>
+                  <span class="inline-flex items-center gap-2">
+                    <Icon name={pub.icon} class="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 group-hover:text-paper-text transition-all" />
+                    <span>{pub.year}</span>
+                  </span>
                   <span class="group-hover:translate-x-0.5 transition-transform">↗</span>
                 </div>
                 <p class="text-sm md:text-base font-medium text-paper-text leading-snug">{pub.title}</p>
@@ -618,11 +636,16 @@ const axioms = [
                 <strong class="text-ink-text font-medium">Building reliable systems around models—not training one.</strong> Hands-on labs move cleanly through five operational stages:
               </p>
 
-              <div class="flex flex-wrap gap-2">
-                {courseStages.map((stage) => (
-                  <span class="px-3 py-1.5 bg-ink-surface border border-ink-border font-mono text-[10px] tracking-[0.1em] text-ink-text">
-                    {stage}
-                  </span>
+              <div class="flex flex-wrap items-center gap-y-2">
+                {courseStages.map((stage, idx) => (
+                  <div class="inline-flex items-center">
+                    <span class="px-2.5 py-1.5 bg-ink-surface border border-ink-border font-mono text-[10px] tracking-[0.1em] text-ink-text whitespace-nowrap">
+                      {stage}
+                    </span>
+                    {idx < courseStages.length - 1 && (
+                      <span class="px-1.5 font-mono text-[10px] text-ink-subtle select-none" aria-hidden="true">→</span>
+                    )}
+                  </div>
                 ))}
               </div>
             </div>
@@ -631,9 +654,10 @@ const axioms = [
               <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle">ALSO TAUGHT AT LSE &amp; OXFORD</span>
               <a
                 href="/teaching"
-                class="font-mono text-xs uppercase tracking-[0.12em] text-ink-text hover:text-course transition-colors whitespace-nowrap"
+                class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-text hover:text-course transition-colors whitespace-nowrap"
               >
-                Course &amp; Talks →
+                <Icon name="slides" class="w-3.5 h-3.5 opacity-75" />
+                <span>Course &amp; Talks →</span>
               </a>
             </div>
           </div>
@@ -666,9 +690,10 @@ const axioms = [
                 href="https://github.com/mblukac/hearth"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-mono text-xs uppercase tracking-[0.12em] text-ink-text hover:text-live transition-colors whitespace-nowrap"
+                class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-text hover:text-live transition-colors whitespace-nowrap"
               >
-                GitHub Repo ↗
+                <Icon name="github" class="w-3.5 h-3.5 opacity-80" />
+                <span>GitHub Repo ↗</span>
               </a>
             </div>
           </div>
@@ -694,8 +719,11 @@ const axioms = [
                   decoding="async"
                 />
               </div>
-              <div class="p-5 border-t border-paper-border space-y-1 font-mono text-[11px] uppercase tracking-[0.09em]">
-                <div class="text-paper-text">READING: STREVENS — THE KNOWLEDGE MACHINE</div>
+              <div class="p-5 border-t border-paper-border space-y-1.5 font-mono text-[11px] uppercase tracking-[0.09em]">
+                <div class="flex items-center gap-2 text-paper-text">
+                  <Icon name="book" class="w-3.5 h-3.5 text-paper-subtle" />
+                  <span>READING: STREVENS — THE KNOWLEDGE MACHINE</span>
+                </div>
                 <div class="text-paper-subtle">LONDON ↔ BERLIN / PhD KU LEUVEN / EX-LSE FELLOW &amp; OXFORD INET</div>
               </div>
             </div>
@@ -719,7 +747,10 @@ const axioms = [
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10 pt-10 border-t border-paper-border">
               {axioms.map((ax) => (
                 <div class="space-y-2.5 min-w-0">
-                  <span class="font-mono text-[11px] text-course tracking-[0.13em] block">AXIOM {ax.num}</span>
+                  <span class="inline-flex items-center gap-2 font-mono text-[11px] text-course tracking-[0.13em]">
+                    <span class="w-3.5 h-px bg-course inline-block" aria-hidden="true"></span>
+                    <span>AXIOM {ax.num}</span>
+                  </span>
                   <h3 class="text-base font-semibold text-paper-text leading-snug">{ax.claim}</h3>
                   <p class="text-sm text-paper-muted leading-relaxed">{ax.note}</p>
                 </div>
@@ -783,8 +814,9 @@ const axioms = [
                 href="https://linkedin.com/in/mblukac"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-3.5 border border-ink-border-strong text-ink-text hover:bg-ink-elevated font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                class="group inline-flex items-center gap-2.5 px-5 py-3.5 border border-ink-border-strong text-ink-text hover:bg-ink-elevated font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
               >
+                <Icon name="linkedin" class="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 transition-opacity" />
                 <span>LinkedIn</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -792,8 +824,9 @@ const axioms = [
                 href="https://github.com/mblukac"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-3.5 border border-ink-border-strong text-ink-text hover:bg-ink-elevated font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                class="group inline-flex items-center gap-2.5 px-5 py-3.5 border border-ink-border-strong text-ink-text hover:bg-ink-elevated font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
               >
+                <Icon name="github" class="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 transition-opacity" />
                 <span>GitHub</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -801,8 +834,9 @@ const axioms = [
                 href="https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-3.5 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                class="group inline-flex items-center gap-2.5 px-5 py-3.5 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
               >
+                <Icon name="scholar" class="w-3.5 h-3.5 opacity-75 group-hover:opacity-100 transition-opacity" />
                 <span>Scholar</span>
                 <span aria-hidden="true">↗</span>
               </a>

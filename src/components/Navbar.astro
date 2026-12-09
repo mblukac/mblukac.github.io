@@ -1,10 +1,11 @@
 ---
 import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const navItems = [
-  { index: '01', label: 'Flank', href: '/#flank', match: '' },
+  { index: '01', label: 'Work', href: '/#work', match: '' },
   { index: '02', label: 'Research', href: '/research', match: '/research' },
   { index: '03', label: 'Teaching', href: '/teaching', match: '/teaching' },
   { index: '04', label: 'About', href: '/about', match: '/about' },
@@ -45,6 +46,7 @@ const navItems = [
         href="/#contact"
         class="h-full px-6 flex items-center gap-2 whitespace-nowrap bg-ink-text text-ink hover:bg-white font-mono text-[11px] font-medium uppercase tracking-[0.13em] transition-colors"
       >
+        <Icon name="mail" class="w-3.5 h-3.5 opacity-80" />
         <span>Contact</span>
         <span aria-hidden="true">→</span>
       </a>
@@ -92,7 +94,10 @@ const navItems = [
       href="/#contact"
       class="flex items-center justify-between px-6 py-4 bg-ink-text text-ink font-mono text-xs font-medium uppercase tracking-[0.14em]"
     >
-      <span>05 Contact</span>
+      <span class="inline-flex items-center gap-2.5">
+        <Icon name="mail" class="w-3.5 h-3.5 opacity-80" />
+        <span>05 Contact</span>
+      </span>
       <span aria-hidden="true">→</span>
     </a>
   </div>

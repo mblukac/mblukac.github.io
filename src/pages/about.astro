@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
+import Icon from '../components/Icon.astro';
 
 const timeline = [
   {
@@ -31,7 +32,7 @@ const timeline = [
     role: 'Co-Founder & Chief Scientist',
     company: 'Koios AI, London',
     description:
-      'Founded a voice-AI startup and raised £440k pre-seed led by <a href="https://seedcamp.com/" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4 hover:text-course transition-colors">Seedcamp</a>. Collected a 2,045-participant naturalistic voice dataset and deployed deep-learning Big Five personality prediction models from 90-second speech clips (published in <a href="https://www.nature.com/articles/s41598-024-81047-0" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4 hover:text-course transition-colors">Scientific Reports</a>, 2024).'
+      'Founded a voice-AI startup and raised £440k pre-seed led by <a href="https://seedcamp.com/" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4 hover:text-course transition-colors">Seedcamp</a>. Built a large-scale naturalistic voice dataset and deployed deep-learning Big Five personality prediction models from 90-second speech clips (published in <a href="https://www.nature.com/articles/s41598-024-81047-0" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4 hover:text-course transition-colors">Scientific Reports</a>, 2024).'
   },
   {
     period: 'AUG 2021 – AUG 2024',
@@ -160,12 +161,12 @@ const principles = [
             <!-- Clean Top-Ruled Credential Strip -->
             <div class="pt-6 border-t border-ink-border grid grid-cols-2 sm:grid-cols-4 gap-6 font-mono">
               <div class="min-w-0">
-                <span class="text-[10px] text-ink-subtle block">PRODUCTION</span>
-                <span class="text-xs text-ink-text mt-1.5 block">Flank &amp; Gradient</span>
+                <span class="text-[10px] text-ink-subtle block">INDUSTRY</span>
+                <span class="text-xs text-ink-text mt-1.5 block">Flank, Gradient, QuantCo</span>
               </div>
               <div class="min-w-0">
-                <span class="text-[10px] text-ink-subtle block">FOUNDER / DATA</span>
-                <span class="text-xs text-ink-text mt-1.5 block">Koios &amp; QuantCo</span>
+                <span class="text-[10px] text-ink-subtle block">CO-FOUNDED</span>
+                <span class="text-xs text-ink-text mt-1.5 block">Koios AI</span>
               </div>
               <div class="min-w-0">
                 <span class="text-[10px] text-ink-subtle block">TEACHING</span>
@@ -261,7 +262,10 @@ const principles = [
             {education.map((edu) => (
               <div class="space-y-4 min-w-0">
                 <div class="space-y-2">
-                  <span class="font-mono text-xs text-paper-subtle block">{edu.period}</span>
+                  <span class="inline-flex items-center gap-2 font-mono text-xs text-paper-subtle">
+                    <Icon name="scholar" class="w-3.5 h-3.5 opacity-80" />
+                    <span>{edu.period}</span>
+                  </span>
                   <h3 class="text-xl font-medium text-paper-text">{edu.degree}</h3>
                   <div class="font-mono text-xs uppercase tracking-[0.1em] text-course">{edu.institution}</div>
                 </div>
@@ -302,7 +306,10 @@ const principles = [
         <div class="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
           {principles.map((p) => (
             <div class="space-y-3.5 min-w-0">
-              <span class="font-mono text-xs text-flank tracking-[0.14em] block">PRINCIPLE {p.num}</span>
+              <span class="inline-flex items-center gap-2 font-mono text-xs text-flank tracking-[0.14em]">
+                <span class="w-3.5 h-px bg-flank inline-block" aria-hidden="true"></span>
+                <span>PRINCIPLE {p.num}</span>
+              </span>
               <h3 class="text-lg font-medium text-ink-text">{p.title}</h3>
               <p class="text-sm md:text-base text-ink-muted leading-relaxed">{p.description}</p>
             </div>

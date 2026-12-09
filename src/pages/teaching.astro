@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
+import Icon from '../components/Icon.astro';
 
 const cohorts = [
   { date: 'NOV 2026', institution: 'Harvard IQSS', mode: 'Guest Workshop (In-Person & Online)', status: 'DELIVERED', live: true },
@@ -284,8 +285,9 @@ const speaking = [
               href="https://github.com/mblukac/hearth"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-3 px-6 py-3.5 bg-paper-text text-paper-surface hover:bg-black font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap self-start md:self-auto flex-shrink-0"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-paper-text text-paper-surface hover:bg-black font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap self-start md:self-auto flex-shrink-0"
             >
+              <Icon name="github" class="w-4 h-4 opacity-85" />
               <span>HEARTH ON GITHUB</span>
               <span aria-hidden="true">↗</span>
             </a>
@@ -314,16 +316,25 @@ const speaking = [
 
               <div class="divide-y divide-paper-border border-t border-b border-paper-border text-sm">
                 <div class="py-4">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-course block mb-1">01 DECISION LAYER</span>
-                  <span class="text-paper-text">A dedicated decision model selects each villager’s move from 89 bounded actions.</span>
+                  <span class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-course mb-1">
+                    <Icon name="compass" class="w-3.5 h-3.5" />
+                    <span>01 DECISION LAYER</span>
+                  </span>
+                  <span class="block text-paper-text">A dedicated decision model selects each villager’s move from 89 bounded actions.</span>
                 </div>
                 <div class="py-4">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper-subtle block mb-1">02 LANGUAGE LAYER</span>
-                  <span class="text-paper-text">An LLM generates inner reflection and spoken dialogue conditioned on the chosen move.</span>
+                  <span class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-paper-subtle mb-1">
+                    <Icon name="message" class="w-3.5 h-3.5" />
+                    <span>02 LANGUAGE LAYER</span>
+                  </span>
+                  <span class="block text-paper-text">An LLM generates inner reflection and spoken dialogue conditioned on the chosen move.</span>
                 </div>
                 <div class="py-4">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-paper-subtle block mb-1">03 RULES ENGINE</span>
-                  <span class="text-paper-text">A Python simulation loop enforces time, resources, movement, and rejects illegal actions.</span>
+                  <span class="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-paper-subtle mb-1">
+                    <Icon name="terminal" class="w-3.5 h-3.5" />
+                    <span>03 RULES ENGINE</span>
+                  </span>
+                  <span class="block text-paper-text">A Python simulation loop enforces time, resources, movement, and rejects illegal actions.</span>
                 </div>
               </div>
 

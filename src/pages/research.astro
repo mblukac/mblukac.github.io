@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
 
 const pillars = [
   {
@@ -90,7 +91,14 @@ const workingPapers = [
   }
 ];
 
-const publications = [
+const publications: {
+  year: string;
+  title: string;
+  authors: string;
+  venue: string;
+  summary: string;
+  links: { label: string; href: string; icon?: IconName }[];
+}[] = [
   {
     year: '2026',
     title: 'Web-based surveys',
@@ -99,7 +107,7 @@ const publications = [
     summary:
       'Synthesises modern web-based survey methodology, addressing sampling error, measurement validity, and digital data collection design across the social sciences.',
     links: [
-      { label: 'Chapter', href: 'https://www.sciencedirect.com/science/chapter/referencework/abs/pii/B9780443266294000848?via%3Dihub' }
+      { label: 'Chapter', href: 'https://www.sciencedirect.com/science/chapter/referencework/abs/pii/B9780443266294000848?via%3Dihub', icon: 'book' }
     ]
   },
   {
@@ -212,8 +220,8 @@ const preprints = [
     summary:
       'Provides a systematic simulation analysis of statistical power, Type S, and Type M error in conjoint survey designs, accompanied by an interactive power calculator.',
     links: [
-      { label: 'SocArXiv', href: 'https://osf.io/preprints/socarxiv/spkcy/' },
-      { label: 'Shiny Tool', href: 'https://mblukac.shinyapps.io/conjoints-power-shiny/' }
+      { label: 'SocArXiv', href: 'https://osf.io/preprints/socarxiv/spkcy/', icon: 'paper' as IconName },
+      { label: 'Shiny Tool', href: 'https://mblukac.shinyapps.io/conjoints-power-shiny/', icon: 'window' as IconName }
     ]
   }
 ];
@@ -245,8 +253,9 @@ const preprints = [
               href="https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-3 border border-ink-border-strong text-ink-text hover:bg-ink-text hover:text-ink font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              class="group inline-flex items-center gap-2.5 px-5 py-3 border border-ink-border-strong text-ink-text hover:bg-ink-text hover:text-ink font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
             >
+              <Icon name="scholar" class="w-3.5 h-3.5 opacity-80 group-hover:opacity-100" />
               <span>Google Scholar</span>
               <span aria-hidden="true">↗</span>
             </a>
@@ -254,8 +263,9 @@ const preprints = [
               href="https://orcid.org/0000-0002-1747-3168"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 px-5 py-3 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+              class="group inline-flex items-center gap-2.5 px-5 py-3 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
             >
+              <Icon name="orcid" class="w-3.5 h-3.5 opacity-75 group-hover:opacity-100" />
               <span>ORCID</span>
               <span aria-hidden="true">↗</span>
             </a>
@@ -266,7 +276,10 @@ const preprints = [
         <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
           {pillars.map((pillar) => (
             <div class="flex flex-col gap-3.5 min-w-0">
-              <span class="font-mono text-[11px] uppercase tracking-[0.13em] text-ink-subtle">{pillar.code}</span>
+              <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.13em] text-ink-subtle">
+                <span class="w-3.5 h-px bg-ink-border-strong inline-block" aria-hidden="true"></span>
+                <span>{pillar.code}</span>
+              </span>
               <h2 class="text-lg font-medium text-ink-text">{pillar.title}</h2>
               <p class="text-sm md:text-base text-ink-muted leading-relaxed">{pillar.description}</p>
             </div>
@@ -296,7 +309,10 @@ const preprints = [
               <!-- Left: Visual Exhibition Plate -->
               <div class="lg:col-span-6 min-w-0 p-7 md:p-10 border-b lg:border-b-0 lg:border-r border-paper-border flex flex-col justify-between gap-6 bg-paper/45">
                 <div class="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.13em]">
-                  <span class="text-paper-text font-medium">{paper.index}</span>
+                  <span class="inline-flex items-center gap-1.5 text-paper-text font-medium">
+                    <Icon name="paper" class="w-3.5 h-3.5 text-paper-subtle" />
+                    <span>{paper.index}</span>
+                  </span>
                   <span class="text-course text-right">{paper.status}</span>
                 </div>
 
@@ -353,8 +369,9 @@ const preprints = [
                   {paper.footnote && (
                     <p class="font-mono text-[11px] text-paper-subtle">
                       {paper.footnote}{' '}
-                      <a href="https://github.com/mblukac/psysafe-ai" target="_blank" rel="noopener noreferrer" class="text-paper-text underline underline-offset-4 whitespace-nowrap">
-                        PsySafe repo ↗
+                      <a href="https://github.com/mblukac/psysafe-ai" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-paper-text underline underline-offset-4 whitespace-nowrap hover:opacity-75 transition-opacity">
+                        <Icon name="github" class="w-3 h-3" />
+                        <span>PsySafe repo ↗</span>
                       </a>
                     </p>
                   )}
@@ -402,8 +419,9 @@ const preprints = [
                 href="https://www.nature.com/articles/s41598-024-81047-0"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-3 px-6 py-3.5 bg-ink-text text-ink hover:bg-white font-mono text-xs uppercase tracking-[0.12em] transition-colors"
+                class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-ink-text text-ink hover:bg-white font-mono text-xs uppercase tracking-[0.12em] transition-colors"
               >
+                <Icon name="paper" class="w-3.5 h-3.5 opacity-80" />
                 <span>Read in Scientific Reports</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -415,10 +433,6 @@ const preprints = [
               <div class="pb-4 border-b border-ink-border">
                 <span class="text-[10px] uppercase tracking-[0.14em] text-ink-subtle block mb-1">JOURNAL</span>
                 <span class="text-sm text-ink-text">Scientific Reports, 14, 30149</span>
-              </div>
-              <div class="pb-4 border-b border-ink-border">
-                <span class="text-[10px] uppercase tracking-[0.14em] text-ink-subtle block mb-1">DATASET SCALE</span>
-                <span class="text-sm text-ink-text">2,045 Speakers (90s Clips)</span>
               </div>
               <div>
                 <span class="text-[10px] uppercase tracking-[0.14em] text-ink-subtle block mb-1">ORIGIN</span>
@@ -461,11 +475,11 @@ const preprints = [
                       rel="noopener noreferrer"
                       aria-label={link.label}
                       title={link.label}
-                      class="inline-flex items-center justify-center px-3 py-2 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong transition-colors flex-shrink-0"
+                      class="inline-flex items-center gap-1.5 px-3 py-2 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-[11px] uppercase tracking-[0.1em] transition-colors whitespace-nowrap flex-shrink-0"
                     >
-                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.5 11.5 0 013.003-.404c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
-                      </svg>
+                      <Icon name="github" class="w-3.5 h-3.5" />
+                      <span>Code</span>
+                      <span aria-hidden="true">↗</span>
                     </a>
                   ) : (
                     <a
@@ -474,6 +488,7 @@ const preprints = [
                       rel="noopener noreferrer"
                       class="inline-flex items-center gap-1.5 px-3.5 py-2 border border-ink-border text-ink-muted hover:text-ink-text hover:border-ink-border-strong font-mono text-[11px] uppercase tracking-[0.1em] transition-colors whitespace-nowrap"
                     >
+                      <Icon name={link.icon || 'paper'} class="w-3.5 h-3.5 opacity-70" />
                       <span>{link.label}</span>
                       <span aria-hidden="true">↗</span>
                     </a>
@@ -509,8 +524,9 @@ const preprints = [
                 href="https://mblukac.shinyapps.io/conjoints-power-shiny/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-5 py-3 bg-paper-text text-paper-surface hover:bg-black font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap flex-shrink-0"
+                class="inline-flex items-center gap-2.5 px-5 py-3 bg-paper-text text-paper-surface hover:bg-black font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap flex-shrink-0"
               >
+                <Icon name="window" class="w-3.5 h-3.5 opacity-80" />
                 <span>Launch App</span>
                 <span aria-hidden="true">↗</span>
               </a>
@@ -530,8 +546,14 @@ const preprints = [
                 Built with Alberto Stefanelli so experimental social scientists can calculate statistical power, Type S, and Type M error before fielding conjoint survey designs.
               </p>
               <div class="flex items-center gap-5 font-mono text-xs uppercase tracking-[0.1em] whitespace-nowrap flex-shrink-0">
-                <a href="https://osf.io/preprints/socarxiv/spkcy/" target="_blank" rel="noopener noreferrer" class="text-paper-text hover:underline">Paper ↗</a>
-                <a href="https://github.com/mblukac/conjoints-power-shiny" target="_blank" rel="noopener noreferrer" class="text-paper-text hover:underline">GitHub ↗</a>
+                <a href="https://osf.io/preprints/socarxiv/spkcy/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-paper-text hover:underline">
+                  <Icon name="paper" class="w-3.5 h-3.5 text-paper-subtle" />
+                  <span>Paper ↗</span>
+                </a>
+                <a href="https://github.com/mblukac/conjoints-power-shiny" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-paper-text hover:underline">
+                  <Icon name="github" class="w-3.5 h-3.5 text-paper-subtle" />
+                  <span>GitHub ↗</span>
+                </a>
               </div>
             </div>
           </div>
@@ -554,8 +576,14 @@ const preprints = [
               </p>
             </div>
             <div class="flex items-center justify-between pt-4 border-t border-paper-border font-mono text-xs uppercase tracking-[0.1em]">
-              <a href="https://github.com/mblukac/hearth" target="_blank" rel="noopener noreferrer" class="text-paper-text hover:underline">GitHub ↗</a>
-              <a href="/teaching" class="text-course hover:underline">Course Lab →</a>
+              <a href="https://github.com/mblukac/hearth" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-paper-text hover:underline">
+                <Icon name="github" class="w-3.5 h-3.5 text-paper-subtle" />
+                <span>GitHub ↗</span>
+              </a>
+              <a href="/teaching" class="inline-flex items-center gap-1.5 text-course hover:underline">
+                <Icon name="slides" class="w-3.5 h-3.5 opacity-80" />
+                <span>Course Lab →</span>
+              </a>
             </div>
           </div>
         </div>
@@ -582,9 +610,10 @@ const preprints = [
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="font-mono text-[11px] uppercase tracking-[0.1em] text-paper-text border-b border-paper-text hover:opacity-70 whitespace-nowrap"
+                      class="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-paper-text border-b border-paper-text hover:opacity-70 whitespace-nowrap"
                     >
-                      {link.label} ↗
+                      <Icon name={link.icon} class="w-3 h-3 opacity-75" />
+                      <span>{link.label} ↗</span>
                     </a>
                   ))}
                 </div>

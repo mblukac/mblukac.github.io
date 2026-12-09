@@ -135,7 +135,7 @@
 
 - **Flank AI (Jun 2025 – Present, Berlin & London):** CTO (Mar 2026–), previously Head of Engineering & AI (Jan 2026) and AI Lead (Jun 2025).
 - **Gradient Labs (Sep 2024 – Feb 2025, London):** AI Engineer. Production customer-support agents for regulated banks/fintechs; Python auto-eval cutting human review by 85% at 97% recall; FCA-regulated guardrails (>97% recall on complaints and customer vulnerability).
-- **Koios AI (Apr 2023 – Jun 2025, London):** Co-Founder & Chief Scientist. Voice-AI startup; raised £440k pre-seed led by [Seedcamp](https://seedcamp.com/); 2,045-participant voice study and production Big Five speech models (*Scientific Reports*, 2024).
+- **Koios AI (Apr 2023 – Jun 2025, London):** Co-Founder & Chief Scientist. Voice-AI startup; raised £440k pre-seed led by [Seedcamp](https://seedcamp.com/); large-scale naturalistic voice data collection and production Big Five speech models (*Scientific Reports*, 2024).
 - **QuantCo (Aug 2021 – Aug 2024, London & Berlin):** Research Data Scientist. Led a team of five data scientists on causal inference on survival outcomes (DAGs, matching, meta-learners), RCT design, and steering policy optimisation for a German statutory health insurer (~8.3M insured members).
 - **London School of Economics (LSE) (Aug 2020 – Aug 2021, London):** Fellow in Computational Social Science, Department of Methodology.
 - **University of Oxford, INET (2019 – 2021, Oxford):** Associate, Institute for New Economic Thinking. Research on AI automation and labour markets using occupational proximity networks, GNNs, and embeddings.
