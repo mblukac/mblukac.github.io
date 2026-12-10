@@ -4,7 +4,13 @@ import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import PalantirGridCanvas from '../components/PalantirGridCanvas.astro';
 import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
+import CourseMark from '../components/CourseMark.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
+
+const wmBase = 'https://weightsandmeasures.io';
+const wmHome = `${wmBase}/?ref=personal`;
+const wmApply = `${wmBase}/apply?ref=personal`;
+const wmInstitutions = `${wmBase}/institutions?ref=personal`;
 
 const flankCapabilities = [
   {
@@ -145,9 +151,16 @@ const featuredPublications: { year: string; venue: string; title: string; href: 
   }
 ];
 
-const courseCohorts = [
-  { date: 'NOV 2026', institution: 'Harvard IQSS (Guest Workshop)', status: 'DELIVERED', active: true },
-  { date: '2027', institution: 'Institutional & Lab Workshops', status: 'OPEN', active: false }
+const courseCohorts: {
+  date: string;
+  institution: string;
+  status: string;
+  tone: 'subtle' | 'course' | 'muted';
+  href?: string;
+}[] = [
+  { date: 'NOV 2026', institution: 'Harvard IQSS (Guest Workshop)', status: 'DELIVERED', tone: 'subtle' },
+  { date: 'JAN 2027', institution: 'Cohort 01 — Online Trial (Max 20)', status: 'APPLY ↗', tone: 'course', href: wmApply },
+  { date: '2027', institution: 'Institutional & Lab Workshops', status: 'INQUIRE ↗', tone: 'muted', href: wmInstitutions }
 ];
 
 const courseStages = ['01 REACH', '02 COLLECT', '03 MEASURE', '04 SIMULATE', '05 SHIP'];
@@ -178,7 +191,7 @@ const axioms = [
 
 <Layout
   title="Martin Lukac, PhD — CTO at Flank, Researcher & Instructor"
-  description="Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and creator of the AI Engineering for Social & Behavioural Scientists workshop."
+  description="Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and creator of Weights & Measures (AI Engineering for Social & Behavioural Scientists)."
 >
   <Navbar />
 
@@ -215,7 +228,7 @@ const axioms = [
             </h1>
 
             <p class="text-base sm:text-lg md:text-xl font-light text-ink-muted max-w-xl leading-[1.7]">
-              CTO at <a href="#work" class="text-ink-text border-b border-flank hover:text-flank transition-colors">Flank</a> building autonomous legal agents, empirical researcher studying how AI forecasts and simulates human behaviour, and creator of the <a href="#teaching" class="text-ink-text border-b border-course hover:text-course transition-colors">AI Engineering for Social &amp; Behavioural Scientists</a> workshop, recently taught at Harvard IQSS.
+              CTO at <a href="#work" class="text-ink-text border-b border-flank hover:text-flank transition-colors">Flank</a> building autonomous legal agents, empirical researcher studying how AI forecasts and simulates human behaviour, and creator of <a href={wmHome} target="_blank" rel="noopener noreferrer" class="text-ink-text border-b border-course hover:text-course transition-colors">Weights &amp; Measures</a>, the <em>AI Engineering for Social &amp; Behavioural Scientists</em> course taught at Harvard IQSS, LSE, and Oxford.
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
@@ -313,8 +326,9 @@ const axioms = [
             href="https://flank.ai"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-text border border-ink-border-strong px-5 py-2.5 hover:bg-ink-text hover:text-ink transition-colors whitespace-nowrap"
+            class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-text border border-ink-border-strong px-5 py-2.5 hover:bg-ink-text hover:text-ink transition-colors whitespace-nowrap"
           >
+            <img src="/683c566ff5908465c8f6c6f0_slack logo (1).svg" alt="" aria-hidden="true" class="w-4 h-4 flex-shrink-0" />
             <span>FLANK.AI</span>
             <span aria-hidden="true">↗</span>
           </a>
@@ -580,15 +594,39 @@ const axioms = [
          ========================================================= -->
     <section id="teaching" class="bg-ink text-ink-text border-b border-ink-border">
       <div class="page-gutter band-pad">
+        <!-- Section Kicker & External Course Site Link (mirrors Band 01 Flank bar) -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-ink-border">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-kicker text-course">03 // TEACHING &amp; OPEN LABS</span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 border border-live/40 bg-live/10 font-mono text-[10px] uppercase tracking-[0.14em] text-live">
+              <span class="w-1.5 h-1.5 bg-live signal-dot"></span>
+              COHORT 01 OPEN
+            </span>
+          </div>
+          <a
+            href={wmHome}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.12em] text-ink-text border border-ink-border-strong px-5 py-2.5 hover:bg-ink-text hover:text-ink transition-colors whitespace-nowrap"
+          >
+            <CourseMark class="w-4 h-4" />
+            <span>WEIGHTSANDMEASURES.IO</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
         <!-- Header + Cohort Schedule Ledger -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-14 border-b border-ink-border items-end">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 py-14 md:py-16 border-b border-ink-border items-end">
           <div class="lg:col-span-7 min-w-0 space-y-5">
-            <span class="text-kicker text-course block">03 // TEACHING &amp; OPEN LABS</span>
-            <h2 class="text-section text-ink-text">
+            <div class="flex items-center gap-4">
+              <CourseMark class="w-9 h-9 md:w-10 md:h-10 text-ink-text flex-shrink-0" />
+              <h2 class="text-section text-ink-text leading-none">Weights &amp; Measures</h2>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-[0.12em] text-course">
               AI Engineering for Social &amp; Behavioural Scientists
-            </h2>
+            </p>
             <p class="text-base md:text-lg font-light text-ink-muted max-w-xl leading-relaxed">
-              A five-session hands-on course taking empirical researchers from ad-hoc prompting to reproducible collection, validated measurement, decision models, and multi-agent simulations.
+              A five-session hands-on course and private community taking empirical researchers from ad-hoc prompting to reproducible collection, validated measurement, decision models, and multi-agent simulations.
             </p>
           </div>
 
@@ -596,18 +634,46 @@ const axioms = [
             <div class="border-t border-b border-ink-border divide-y divide-ink-border">
               <div class="py-3 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.13em] text-ink-subtle">
                 <span>COHORT SCHEDULE</span>
-                <span>COURSE SITE IN PROGRESS</span>
+                <a
+                  href={wmHome}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-course hover:text-ink-text transition-colors whitespace-nowrap"
+                >
+                  COURSE SITE ↗
+                </a>
               </div>
               {courseCohorts.map((c) => (
-                <div class="py-3.5 flex items-center justify-between gap-3">
-                  <div class="flex items-baseline gap-4 min-w-0">
-                    <span class="font-mono text-[11px] text-ink-subtle flex-shrink-0">{c.date}</span>
-                    <span class="text-sm font-medium text-ink-text truncate">{c.institution}</span>
+                c.href ? (
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group py-3.5 flex items-center justify-between gap-3 hover:bg-ink-surface/70 -mx-2 px-2 transition-colors"
+                  >
+                    <div class="flex items-baseline gap-4 min-w-0">
+                      <span class="font-mono text-[11px] text-ink-subtle flex-shrink-0">{c.date}</span>
+                      <span class="text-sm font-medium text-ink-text group-hover:text-course transition-colors truncate">{c.institution}</span>
+                    </div>
+                    <span class={`font-mono text-[10px] tracking-[0.12em] flex-shrink-0 ${
+                      c.tone === 'course'
+                        ? 'text-course'
+                        : 'text-ink-muted group-hover:text-ink-text transition-colors'
+                    }`}>
+                      [{c.status}]
+                    </span>
+                  </a>
+                ) : (
+                  <div class="py-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-4 min-w-0">
+                      <span class="font-mono text-[11px] text-ink-subtle flex-shrink-0">{c.date}</span>
+                      <span class="text-sm font-medium text-ink-text truncate">{c.institution}</span>
+                    </div>
+                    <span class="font-mono text-[10px] tracking-[0.12em] flex-shrink-0 text-live">
+                      [{c.status}]
+                    </span>
                   </div>
-                  <span class={`font-mono text-[10px] tracking-[0.12em] flex-shrink-0 ${c.active ? 'text-live' : 'text-course'}`}>
-                    [{c.status}]
-                  </span>
-                </div>
+                )
               ))}
             </div>
           </div>
@@ -651,13 +717,21 @@ const axioms = [
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-ink-border">
-              <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-subtle">ALSO TAUGHT AT LSE &amp; OXFORD</span>
+              <a
+                href={wmHome}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-course hover:text-ink-text transition-colors whitespace-nowrap"
+              >
+                <CourseMark class="w-3.5 h-3.5" />
+                <span>Weights &amp; Measures ↗</span>
+              </a>
               <a
                 href="/teaching"
                 class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-text hover:text-course transition-colors whitespace-nowrap"
               >
                 <Icon name="slides" class="w-3.5 h-3.5 opacity-75" />
-                <span>Course &amp; Talks →</span>
+                <span>Teaching &amp; Talks →</span>
               </a>
             </div>
           </div>

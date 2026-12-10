@@ -1,9 +1,10 @@
 # Martin Lukac, PhD — Complete Dossier
 
-> Chief Technology Officer at Flank AI (London & Berlin), computational social scientist and behavioural AI researcher, and creator of the *AI Engineering for Social & Behavioural Scientists* workshop.
+> Chief Technology Officer at Flank AI (London & Berlin), computational social scientist and behavioural AI researcher, and creator of *Weights & Measures* (*AI Engineering for Social & Behavioural Scientists*).
 
 - Website: https://mblukac.github.io/
 - Flank AI: https://flank.ai
+- Weights & Measures (Course): https://weightsandmeasures.io
 - GitHub: https://github.com/mblukac
 - LinkedIn: https://linkedin.com/in/mblukac
 - Google Scholar: https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en
@@ -24,11 +25,13 @@
 
 ## 2. Teaching & Speaking
 
-### Flagship Workshop: AI Engineering for Social & Behavioural Scientists
-- **Role:** Workshop Designer & Guest Instructor
-- **Sessions:**
+### Flagship Course: Weights & Measures — AI Engineering for Social & Behavioural Scientists
+- **Course site:** https://weightsandmeasures.io (full curriculum, dates, fees, waitlist, and weekly digest)
+- **Role:** Course Creator & Instructor
+- **Sessions & Cohorts:**
   - Harvard Institute for Quantitative Social Science (IQSS) — November 2026 (guest workshop, in-person & online; delivered)
-  - Available for institutional and lab workshops on request.
+  - Cohort 01 — End of January 2027 (online trial cohort, five 90-minute live sessions, max 20 participants; applications at https://weightsandmeasures.io/apply)
+  - Institutional & lab workshops (on campus or online; inquiries at https://weightsandmeasures.io/institutions)
 - **Core thesis:** AI engineering is building reliable systems around a model (prompts, schemas, pipelines, evaluation), not training one from scratch.
 - **Five-stage curriculum:**
   1. **Reach** — Moving from ad-hoc chat prompts to structured API calls, JSON schemas, and reproducible agent harnesses.

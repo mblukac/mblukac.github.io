@@ -3,11 +3,26 @@ import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import ObfuscatedEmail from '../components/ObfuscatedEmail.astro';
+import CourseMark from '../components/CourseMark.astro';
 import Icon from '../components/Icon.astro';
 
-const cohorts = [
-  { date: 'NOV 2026', institution: 'Harvard IQSS', mode: 'Guest Workshop (In-Person & Online)', status: 'DELIVERED', live: true },
-  { date: '2027', institution: 'Institutional & Lab Workshops', mode: 'Available on request', status: 'OPEN', live: false }
+const wmBase = 'https://weightsandmeasures.io';
+const wmHome = `${wmBase}/?ref=personal`;
+const wmApply = `${wmBase}/apply?ref=personal`;
+const wmCurriculum = `${wmBase}/?ref=personal#curriculum`;
+const wmInstitutions = `${wmBase}/institutions?ref=personal`;
+
+const cohorts: {
+  date: string;
+  institution: string;
+  mode: string;
+  status: string;
+  tone: 'live' | 'course' | 'muted';
+  href?: string;
+}[] = [
+  { date: 'NOV 2026', institution: 'Harvard IQSS', mode: 'Guest Workshop (In-Person & Online)', status: 'DELIVERED', tone: 'live' },
+  { date: 'JAN 2027', institution: 'Cohort 01 — Online Trial', mode: '5 × 90 min live, max 20 participants', status: 'APPLY ↗', tone: 'course', href: wmApply },
+  { date: '2027', institution: 'Institutional & Lab Workshops', mode: 'On campus or online, on request', status: 'INQUIRE ↗', tone: 'muted', href: wmInstitutions }
 ];
 
 const syllabusLabs = [
@@ -156,7 +171,7 @@ const speaking = [
 
 <Layout
   title="Teaching & Speaking — Martin Lukac, PhD"
-  description="AI Engineering for Social & Behavioural Scientists guest workshop (Harvard IQSS), the open-source Hearth simulation lab, university teaching at LSE and MPIDR, and selected talks."
+  description="Weights & Measures (AI Engineering for Social & Behavioural Scientists), the open-source Hearth simulation lab, university teaching at Harvard IQSS, LSE and MPIDR, and selected talks."
 >
   <Navbar />
 
@@ -190,38 +205,105 @@ const speaking = [
           <div class="lg:col-span-5 min-w-0 space-y-7">
             <div class="space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.13em]">
-                <span class="text-course">FLAGSHIP COURSE</span>
-                <span class="text-ink-subtle">COURSE SITE IN PROGRESS</span>
+                <span class="inline-flex items-center gap-2 text-course">
+                  <CourseMark class="w-3.5 h-3.5" />
+                  <span>WEIGHTS &amp; MEASURES</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-live">
+                  <span class="w-1.5 h-1.5 bg-live signal-dot"></span>
+                  <span>COHORT 01 OPEN</span>
+                </span>
               </div>
               <h2 class="text-subhead text-ink-text">AI Engineering for Social &amp; Behavioural Scientists</h2>
               <p class="text-base text-ink-muted leading-[1.7]">
-                Five 90-minute hands-on sessions for PhD students, postdocs, and faculty moving from fragile chat prompting to reproducible multimodal collection, validated measurement, decision models, and multi-agent simulation.
+                Five 90-minute hands-on sessions and a private community for social and behavioural scientists, expanded from workshops taught at Harvard IQSS, LSE, and Oxford. Full syllabus, dates, fees, and applications live on Weights &amp; Measures.
               </p>
             </div>
 
             <!-- Open Hairline Cohort Ledger -->
             <div class="border-t border-b border-ink-border divide-y divide-ink-border">
-              <div class="py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle">
-                COHORT SCHEDULE
+              <div class="py-3 flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ink-subtle">
+                <span>COHORT SCHEDULE</span>
+                <a
+                  href={wmHome}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-course hover:text-ink-text transition-colors whitespace-nowrap"
+                >
+                  WEIGHTSANDMEASURES.IO ↗
+                </a>
               </div>
               {cohorts.map((c) => (
-                <div class="py-3.5 flex items-center justify-between gap-3">
-                  <div class="flex items-baseline gap-4 min-w-0">
-                    <span class="font-mono text-[11px] text-ink-subtle flex-shrink-0">{c.date}</span>
-                    <div class="min-w-0">
-                      <div class="text-sm font-medium text-ink-text truncate">{c.institution}</div>
-                      <div class="font-mono text-[10px] text-ink-subtle">{c.mode}</div>
+                c.href ? (
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group py-3.5 flex items-center justify-between gap-3 hover:bg-ink-surface/70 -mx-2 px-2 transition-colors"
+                  >
+                    <div class="flex items-baseline gap-4 min-w-0">
+                      <span class="font-mono text-[11px] text-ink-subtle flex-shrink-0">{c.date}</span>
+                      <div class="min-w-0">
+                        <div class="text-sm font-medium text-ink-text group-hover:text-course transition-colors truncate">{c.institution}</div>
+                        <div class="font-mono text-[10px] text-ink-subtle">{c.mode}</div>
+                      </div>
                     </div>
+                    <span class={`font-mono text-[10px] tracking-[0.12em] flex-shrink-0 ${
+                      c.tone === 'course' ? 'text-course' : 'text-ink-muted group-hover:text-ink-text transition-colors'
+                    }`}>
+                      [{c.status}]
+                    </span>
+                  </a>
+                ) : (
+                  <div class="py-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-baseline gap-4 min-w-0">
+                      <span class="font-mono text-[11px] text-ink-subtle flex-shrink-0">{c.date}</span>
+                      <div class="min-w-0">
+                        <div class="text-sm font-medium text-ink-text truncate">{c.institution}</div>
+                        <div class="font-mono text-[10px] text-ink-subtle">{c.mode}</div>
+                      </div>
+                    </div>
+                    <span class="font-mono text-[10px] tracking-[0.12em] flex-shrink-0 text-live">
+                      [{c.status}]
+                    </span>
                   </div>
-                  <span class={`font-mono text-[10px] tracking-[0.12em] flex-shrink-0 ${c.live ? 'text-live' : 'text-course'}`}>
-                    [{c.status}]
-                  </span>
-                </div>
+                )
               ))}
             </div>
 
-            <div class="pt-2">
-              <ObfuscatedEmail mode="outline" theme="dark" label="INQUIRE ABOUT WORKSHOPS OR TALKS" />
+            <div class="space-y-4 pt-2">
+              <div class="flex flex-wrap items-center gap-3">
+                <a
+                  href={wmHome}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2.5 px-5 py-3 bg-ink-text text-ink hover:bg-white font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                >
+                  <CourseMark class="w-3.5 h-3.5" />
+                  <span>Weights &amp; Measures</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  href={wmApply}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-3 border border-ink-border-strong text-ink-text hover:bg-ink-elevated font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+                >
+                  <span>Apply for Jan 2027</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1">
+                <a
+                  href={wmInstitutions}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-course transition-colors whitespace-nowrap"
+                >
+                  Book for your department ↗
+                </a>
+                <ObfuscatedEmail mode="link" theme="dark" label="Direct email for talks →" />
+              </div>
             </div>
           </div>
         </div>
@@ -240,9 +322,16 @@ const speaking = [
               <span class="text-kicker text-course block">SECTION 03.1 // COURSE ARCHITECTURE</span>
               <h2 class="text-section text-paper-text">Three jobs for a model in research.</h2>
             </div>
-            <p class="font-mono text-xs uppercase tracking-[0.1em] text-paper-subtle">
-              HARVARD IQSS OVERVIEW (5 HANDS-ON LABS)
-            </p>
+            <a
+              href={wmCurriculum}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-paper-text text-paper-surface hover:bg-black font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap self-start md:self-auto flex-shrink-0"
+            >
+              <CourseMark class="w-4 h-4" />
+              <span>FULL SYLLABUS &amp; EXERCISES</span>
+              <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">

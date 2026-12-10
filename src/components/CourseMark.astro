@@ -1,0 +1,24 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'w-4 h-4' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 64 64"
+  aria-hidden="true"
+  class={`inline-block flex-shrink-0 ${className}`}
+>
+  <!-- Weights & Measures — W/M Horizon Ligature (twin to BrandMark ML ligature) -->
+  <path
+    d="M9 10 H15.2 L22 25.5 L28.8 10 H35.2 L42 25.5 L48.8 10 H55 L45.2 29 H38.8 L32 14.5 L25.2 29 H18.8 L9 10 Z"
+    fill="currentColor"
+  />
+  <rect x="9" y="30.6" width="46" height="2.8" fill="#DF5D38" />
+  <path
+    d="M9 54 H15.2 L22 38.5 L28.8 54 H35.2 L42 38.5 L48.8 54 H55 L45.2 35 H38.8 L32 49.5 L25.2 35 H18.8 L9 54 Z"
+    fill="currentColor"
+  />
+</svg>

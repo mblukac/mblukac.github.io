@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import CourseMark from '../components/CourseMark.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 
 const pillars = [
@@ -626,18 +627,30 @@ const preprints = [
 
     <!-- Bottom Obsidian Cross-Link to Teaching -->
     <section class="bg-ink text-ink-text">
-      <div class="page-gutter py-16 md:py-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+      <div class="page-gutter py-16 md:py-20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
         <div class="space-y-2 min-w-0">
           <span class="text-kicker text-course block">NEXT SECTION // 03 TEACHING &amp; SPEAKING</span>
-          <h3 class="text-xl md:text-2xl font-light text-ink-text">AI Engineering for Social &amp; Behavioural Scientists Workshop, Hearth &amp; Talks</h3>
+          <h3 class="text-xl md:text-2xl font-light text-ink-text">Weights &amp; Measures (AI Engineering for Social &amp; Behavioural Scientists), Hearth &amp; Talks</h3>
         </div>
-        <a
-          href="/teaching"
-          class="inline-flex items-center gap-3 px-6 py-3.5 bg-ink-text text-ink hover:bg-white font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap flex-shrink-0"
-        >
-          <span>View Teaching &amp; Talks</span>
-          <span aria-hidden="true">→</span>
-        </a>
+        <div class="flex flex-wrap items-center gap-3 flex-shrink-0">
+          <a
+            href="https://weightsandmeasures.io/?ref=personal"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2.5 px-5 py-3.5 border border-ink-border-strong text-ink-text hover:bg-ink-elevated font-mono text-xs uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+          >
+            <CourseMark class="w-3.5 h-3.5" />
+            <span>Weights &amp; Measures</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="/teaching"
+            class="inline-flex items-center gap-3 px-6 py-3.5 bg-ink-text text-ink hover:bg-white font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors whitespace-nowrap"
+          >
+            <span>View Teaching &amp; Talks</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </div>
     </section>
   </main>

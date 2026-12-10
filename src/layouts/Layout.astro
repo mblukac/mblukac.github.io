@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title,
-  description = 'Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and creator of the AI Engineering for Social & Behavioural Scientists workshop.'
+  description = 'Martin Lukac, PhD — CTO at Flank, computational social scientist and behavioural AI researcher, and creator of Weights & Measures (AI Engineering for Social & Behavioural Scientists).'
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://mblukac.github.io').toString();
@@ -25,7 +25,7 @@ const structuredData = {
       image: 'https://mblukac.github.io/images/profile_headshot.jpg',
       jobTitle: 'Chief Technology Officer',
       description:
-        'CTO at Flank building autonomous legal AI workflows, empirical computational social science and behavioural AI researcher, and creator of the AI Engineering for Social & Behavioural Scientists workshop.',
+        'CTO at Flank building autonomous legal AI workflows, empirical computational social science and behavioural AI researcher, and creator of Weights & Measures (AI Engineering for Social & Behavioural Scientists).',
       worksFor: {
         '@type': 'Organization',
         name: 'Flank AI',
@@ -68,7 +68,8 @@ const structuredData = {
         'https://linkedin.com/in/mblukac',
         'https://scholar.google.be/citations?user=fIYTRDEAAAAJ&hl=en',
         'https://orcid.org/0000-0002-1747-3168',
-        'https://flank.ai'
+        'https://flank.ai',
+        'https://weightsandmeasures.io'
       ]
     },
     {
