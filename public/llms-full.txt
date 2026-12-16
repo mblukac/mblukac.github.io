@@ -30,7 +30,7 @@
 - **Role:** Course Creator & Instructor
 - **Sessions & Cohorts:**
   - Harvard Institute for Quantitative Social Science (IQSS) — November 2026 (guest workshop, in-person & online; delivered)
-  - Cohort 01 — End of January 2027 (online trial cohort, five 90-minute live sessions, max 20 participants; applications at https://weightsandmeasures.io/apply)
+  - Cohort 01 — 2 February to 2 March 2027 (online trial cohort: five 90-minute live sessions on Tuesdays at 17:00 CET, max 20 participants; applications until 24 January 2027 at https://weightsandmeasures.io/apply)
   - Institutional & lab workshops (on campus or online; inquiries at https://weightsandmeasures.io/institutions)
 - **Core thesis:** AI engineering is building reliable systems around a model (prompts, schemas, pipelines, evaluation), not training one from scratch.
 - **Five-stage curriculum:**
